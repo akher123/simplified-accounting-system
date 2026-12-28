@@ -4,7 +4,7 @@
 
 <link href="<%= ResolveUrl("~/Content/voucher-posting.css") %>" rel="stylesheet" />
 
-<div class="erp-page vp-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upVoucherPosting" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
@@ -16,19 +16,17 @@
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="card vp-list-card">
-                <div class="card-header vp-card-caption d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <h2 class="h6 mb-0">Voucher list</h2>
-                    <div class="d-flex flex-wrap align-items-end gap-2">
-                        <div class="vp-list-company">
-                            <asp:Label runat="server" AssociatedControlID="ddlCompany" CssClass="form-label small mb-0">Company</asp:Label>
-                            <asp:DropDownList ID="ddlCompany" runat="server" CssClass="form-select form-select-sm"
-                                AutoPostBack="true" OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged" CausesValidation="false" />
-                        </div>
-                        <asp:Button ID="btnNewVoucher" runat="server" Text="New" CssClass="btn btn-sm btn-primary"
-                            OnClick="btnNewVoucher_Click" CausesValidation="false" />
-                    </div>
+            <div class="erp-toolbar d-flex flex-wrap align-items-end gap-3">
+                <div>
+                    <asp:Label runat="server" AssociatedControlID="ddlCompany" CssClass="form-label">Company</asp:Label>
+                    <asp:DropDownList ID="ddlCompany" runat="server" CssClass="form-select vp-toolbar-company"
+                        AutoPostBack="true" OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged" CausesValidation="false" />
                 </div>
+                <asp:Button ID="btnNewVoucher" runat="server" Text="New voucher" CssClass="btn btn-primary ms-auto"
+                    OnClick="btnNewVoucher_Click" CausesValidation="false" />
+            </div>
+
+            <div class="card">
                 <div class="card-body">
                     <div class="row g-2 mb-3 align-items-end">
                         <div class="col-md-3">
@@ -48,22 +46,26 @@
                                 OnClick="btnSearch_Click" CausesValidation="false" />
                         </div>
                     </div>
-                    <asp:GridView ID="gvVouchers" runat="server" CssClass="table table-striped table-hover align-middle mb-0 vp-grid"
-                        GridLines="None" AutoGenerateColumns="false" DataKeyNames="VoucherId"
-                        OnRowCommand="gvVouchers_RowCommand" EmptyDataText="No vouchers found.">
-                        <Columns>
-                            <asp:BoundField DataField="PostNo" HeaderText="Ref" />
-                            <asp:BoundField DataField="VoucherNo" HeaderText="Voucher" />
-                            <asp:BoundField DataField="TypeCode" HeaderText="Type" />
-                            <asp:BoundField DataField="PostDate" HeaderText="Date" DataFormatString="{0:yyyy-MM-dd}" />
-                            <asp:BoundField DataField="TotalAmount" HeaderText="Amount" DataFormatString="{0:N2}" />
-                            <asp:TemplateField HeaderText="Action">
-                                <ItemTemplate>
-                                    <asp:LinkButton runat="server" CommandName="EditVoucher" CommandArgument='<%# Container.DataItemIndex %>' Text="Open" CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
-                                </ItemTemplate>
-                            </asp:TemplateField>
-                        </Columns>
-                    </asp:GridView>
+                    <div class="table-responsive">
+                        <asp:GridView ID="gvVouchers" runat="server"
+                            CssClass="table table-striped table-hover align-middle"
+                            GridLines="None" AutoGenerateColumns="false" DataKeyNames="VoucherId"
+                            OnRowCommand="gvVouchers_RowCommand" EmptyDataText="No vouchers found."
+                            HeaderStyle-CssClass="table-light">
+                            <Columns>
+                                <asp:BoundField DataField="PostNo" HeaderText="Ref" />
+                                <asp:BoundField DataField="VoucherNo" HeaderText="Voucher" />
+                                <asp:BoundField DataField="TypeCode" HeaderText="Type" />
+                                <asp:BoundField DataField="PostDate" HeaderText="Date" DataFormatString="{0:yyyy-MM-dd}" />
+                                <asp:BoundField DataField="TotalAmount" HeaderText="Amount" DataFormatString="{0:N2}" />
+                                <asp:TemplateField HeaderText="Actions" ItemStyle-CssClass="text-nowrap">
+                                    <ItemTemplate>
+                                        <asp:LinkButton runat="server" CommandName="EditVoucher" CommandArgument='<%# Container.DataItemIndex %>' Text="Open" CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                            </Columns>
+                        </asp:GridView>
+                    </div>
                 </div>
             </div>
 
