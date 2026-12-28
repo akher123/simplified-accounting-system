@@ -36,6 +36,15 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string DeleteCostCenter = "[accounting].DeleteCostCenter";
     }
 
+    internal static class CurrencyStoredProcedures
+    {
+        public const string GetCurrencies = "[accounting].GetCurrencies";
+        public const string GetCurrencyById = "[accounting].GetCurrencyById";
+        public const string CreateCurrency = "[accounting].CreateCurrency";
+        public const string UpdateCurrency = "[accounting].UpdateCurrency";
+        public const string DeleteCurrency = "[accounting].DeleteCurrency";
+    }
+
     internal static class PaymentModeStoredProcedures
     {
         public const string GetPaymentModes = "[accounting].GetPaymentModes";

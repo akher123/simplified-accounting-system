@@ -60,6 +60,7 @@
     <Compile Include="Entities\CostCenter.cs" />
     <Compile Include="Entities\CostCenterGroup.cs" />
     <Compile Include="Entities\CostCenterListItem.cs" />
+    <Compile Include="Entities\Currency.cs" />
     <Compile Include="Entities\PaymentMode.cs" />
     <Compile Include="Entities\VoucherTypePaymentMode.cs" />
     <Compile Include="Entities\VoucherTypePaymentModeListItem.cs" />
@@ -68,6 +69,7 @@
     <Compile Include="Entities\VoucherType.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositry\CompanyRepository.cs" />
+    <Compile Include="Repositry\CurrencyRepository.cs" />
     <Compile Include="Repositry\CostCenterGroupRepository.cs" />
     <Compile Include="Repositry\CostCenterRepository.cs" />
     <Compile Include="Repositry\RoleRepository.cs" />

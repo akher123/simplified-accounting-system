@@ -88,6 +88,8 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
             kernel.Bind<ICostCenterGroupService>().To<CostCenterGroupService>().InRequestScope();
             kernel.Bind<ICostCenterRepository>().To<CostCenterRepository>().InRequestScope();
             kernel.Bind<ICostCenterService>().To<CostCenterService>().InRequestScope();
+            kernel.Bind<ICurrencyRepository>().To<CurrencyRepository>().InRequestScope();
+            kernel.Bind<ICurrencyService>().To<CurrencyService>().InRequestScope();
             kernel.Bind<IPaymentModeRepository>().To<PaymentModeRepository>().InRequestScope();
             kernel.Bind<IPaymentModeService>().To<PaymentModeService>().InRequestScope();
             kernel.Bind<IVoucherTypePaymentModeRepository>().To<VoucherTypePaymentModeRepository>().InRequestScope();
