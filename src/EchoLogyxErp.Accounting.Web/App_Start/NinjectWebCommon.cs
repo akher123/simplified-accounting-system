@@ -12,9 +12,14 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
     using Ninject.Web.Common;
     using Ninject.Web.Common.WebHost;
 
+    using EchoLogyxErp.Accounting.Data.Repositry;
+    using EchoLogyxErp.Accounting.Service.Services;
+
     public static class NinjectWebCommon
     {
         private static readonly Bootstrapper bootstrapper = new Bootstrapper();
+
+        public static IKernel Kernel => bootstrapper.Kernel;
 
         /// <summary>
         /// Starts the application.
@@ -61,6 +66,8 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
         /// <param name="kernel">The kernel.</param>
         private static void RegisterServices(IKernel kernel)
         {
+            kernel.Bind<ISupplierRepository>().To<SupplierRepository>().InRequestScope();
+            kernel.Bind<ISupplierService>().To<SupplierService>().InRequestScope();
         }
     }
 }

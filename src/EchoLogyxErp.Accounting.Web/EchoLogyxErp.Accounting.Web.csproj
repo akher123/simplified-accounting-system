@@ -262,6 +262,16 @@
       <DependentUpon>Web.config</DependentUpon>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EchoLogyxErp.Accounting.Data\EchoLogyxErp.Accounting.Data.csproj">
+      <Project>{5ed9bfdc-8e53-430e-bdf7-838330f1c94f}</Project>
+      <Name>EchoLogyxErp.Accounting.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EchoLogyxErp.Accounting.Service\EchoLogyxErp.Accounting.Service.csproj">
+      <Project>{af59fbb0-8b7f-425b-a2af-f1319173bf92}</Project>
+      <Name>EchoLogyxErp.Accounting.Service</Name>
+    </ProjectReference>
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
