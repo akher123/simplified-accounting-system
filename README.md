@@ -23,6 +23,8 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/UserManagement/02_CreateTable_AppUser.sql`
    - `src/Database/Scripts/UserManagement/03_StoredProcedures_UserManagement.sql`
    - `src/Database/Scripts/UserManagement/04_Seed_RolesAndUsers.sql`
+   - `src/Database/Scripts/ChartOfAccount/01_CreateTables_ChartOfAccount.sql`
+   - `src/Database/Scripts/ChartOfAccount/02_StoredProcedures_ChartOfAccount.sql`
 
 ### Demo users (password for all: `Admin@123`)
 

@@ -47,6 +47,7 @@
     <Compile Include="Services\CompanyService.cs" />
     <Compile Include="Services\CurrencyService.cs" />
     <Compile Include="Services\CostCenterGroupService.cs" />
+    <Compile Include="Services\ChartOfAccountService.cs" />
     <Compile Include="Services\CostCenterService.cs" />
     <Compile Include="Services\RoleService.cs" />
     <Compile Include="Services\SupplierService.cs" />

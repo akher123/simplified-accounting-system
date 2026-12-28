@@ -117,6 +117,8 @@
     <Content Include="About.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Companies.aspx" />
+    <Content Include="ChartOfAccounts.aspx" />
+    <Content Include="Content\chart-of-accounts.css" />
     <Content Include="CostCenters.aspx" />
     <Content Include="Currencies.aspx" />
     <Content Include="Login.aspx" />
@@ -196,6 +198,7 @@
     <Content Include="Scripts\js\users-modal.js" />
     <Content Include="Scripts\js\erp-loading.js" />
     <Content Include="Scripts\js\erp-sidebar.js" />
+    <Content Include="Scripts\js\chart-of-accounts-tree.js" />
     <Content Include="Scripts\js\erp-nav-tree.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -248,6 +251,13 @@
     </Compile>
     <Compile Include="Companies.aspx.designer.cs">
       <DependentUpon>Companies.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartOfAccounts.aspx.cs">
+      <DependentUpon>ChartOfAccounts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartOfAccounts.aspx.designer.cs">
+      <DependentUpon>ChartOfAccounts.aspx</DependentUpon>
     </Compile>
     <Compile Include="CostCenters.aspx.cs">
       <DependentUpon>CostCenters.aspx</DependentUpon>

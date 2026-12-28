@@ -86,4 +86,28 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string UpdateUser = "[accounting].UpdateUser";
         public const string UpdateUserLastLogin = "[accounting].UpdateUserLastLogin";
     }
+
+    internal static class ChartOfAccountStoredProcedures
+    {
+        public const string GetAccountCategories = "[accounting].GetAccountCategories";
+        public const string GetAccountClasses = "[accounting].GetAccountClasses";
+        public const string GetAccountMains = "[accounting].GetAccountMains";
+        public const string GetAccountMaps = "[accounting].GetAccountMaps";
+        public const string GetAccounts = "[accounting].GetAccounts";
+        public const string GetAccountMainById = "[accounting].GetAccountMainById";
+        public const string GetAccountMapById = "[accounting].GetAccountMapById";
+        public const string GetAccountMapByMapCode = "[accounting].GetAccountMapByMapCode";
+        public const string GetAccountById = "[accounting].GetAccountById";
+        public const string AccountMainNameExists = "[accounting].AccountMainNameExists";
+        public const string AccountMapNameExists = "[accounting].AccountMapNameExists";
+        public const string AccountNameExists = "[accounting].AccountNameExists";
+        public const string CreateAccountMain = "[accounting].CreateAccountMain";
+        public const string CreateAccountMap = "[accounting].CreateAccountMap";
+        public const string CreateAccount = "[accounting].CreateAccount";
+        public const string UpdateAccountMain = "[accounting].UpdateAccountMain";
+        public const string UpdateAccountMap = "[accounting].UpdateAccountMap";
+        public const string UpdateAccount = "[accounting].UpdateAccount";
+        public const string AccountHasVoucherLines = "[accounting].AccountHasVoucherLines";
+        public const string DeleteAccount = "[accounting].DeleteAccount";
+    }
 }
