@@ -1,0 +1,55 @@
+.erp-loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+body.erp-loading .erp-loading-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.erp-loading-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--erp-surface, #fff);
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.2);
+}
+
+.erp-loading-spinner {
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--erp-accent, #0d9488);
+}
+
+.erp-loading-text {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--erp-text-muted, #64748b);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .erp-loading-overlay {
+        transition: none;
+    }
+
+    .erp-loading-spinner {
+        animation: none;
+        border-width: 0.2em;
+        border-right-color: transparent;
+    }
+}

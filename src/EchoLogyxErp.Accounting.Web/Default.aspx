@@ -29,6 +29,15 @@
                 </div>
             </div>
         </div>
+        <div class="col-sm-6 col-xl-4">
+            <div class="card erp-dash-card">
+                <div class="card-body">
+                    <h3>Voucher types</h3>
+                    <p>Categories for payment, receipt, and journal vouchers.</p>
+                    <a runat="server" href="~/VoucherTypes" class="btn btn-sm btn-primary">Open</a>
+                </div>
+            </div>
+        </div>
         <asp:PlaceHolder ID="phAdminCard" runat="server" Visible="false">
             <div class="col-sm-6 col-xl-4">
                 <div class="card erp-dash-card">

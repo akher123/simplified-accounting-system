@@ -9,6 +9,15 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string DeleteCompany = "[accounting].DeleteCompany";
     }
 
+    internal static class VoucherTypeStoredProcedures
+    {
+        public const string GetVoucherTypes = "[accounting].GetVoucherTypes";
+        public const string GetVoucherTypeById = "[accounting].GetVoucherTypeById";
+        public const string CreateVoucherType = "[accounting].CreateVoucherType";
+        public const string UpdateVoucherType = "[accounting].UpdateVoucherType";
+        public const string DeleteVoucherType = "[accounting].DeleteVoucherType";
+    }
+
     internal static class SupplierStoredProcedures
     {
         public const string GetSuppliers = "[accounting].GetSuppliers";

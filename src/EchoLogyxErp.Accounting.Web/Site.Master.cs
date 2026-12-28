@@ -70,6 +70,7 @@ namespace EchoLogyxErp.Accounting.Web
             AppendSection(sb, "Master setup");
             AppendNavLink(sb, "Companies", ResolveUrl("~/Companies"), IsActive(current, "companies"), false);
             AppendNavLink(sb, "Suppliers", ResolveUrl("~/Suppliers"), IsActive(current, "suppliers"), false);
+            AppendNavLink(sb, "Voucher types", ResolveUrl("~/VoucherTypes"), IsActive(current, "vouchertypes"), false);
             if (isAdmin)
             {
                 AppendNavLink(sb, "Users", ResolveUrl("~/Users"), IsActive(current, "users"), false);

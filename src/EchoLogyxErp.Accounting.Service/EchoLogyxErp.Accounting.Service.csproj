@@ -48,6 +48,7 @@
     <Compile Include="Services\RoleService.cs" />
     <Compile Include="Services\SupplierService.cs" />
     <Compile Include="Services\UserService.cs" />
+    <Compile Include="Services\VoucherTypeService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\EchoLogyxErp.Accounting.Data\EchoLogyxErp.Accounting.Data.csproj">

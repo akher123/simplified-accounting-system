@@ -9,6 +9,7 @@
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
     <link href="~/Content/erp-theme.css" rel="stylesheet" runat="server" />
     <link href="~/Content/login.css" rel="stylesheet" runat="server" />
+    <link href="~/Content/erp-loading.css" rel="stylesheet" runat="server" />
 </head>
 <body class="login-body erp-body">
     <form id="form1" runat="server" class="login-form-wrap">
@@ -37,6 +38,14 @@
                 <p class="small text-muted mt-3 mb-0">Demo: user <strong>admin</strong>, password <strong>Admin@123</strong></p>
             </div>
         </div>
+
+        <div id="erpLoadingOverlay" class="erp-loading-overlay" aria-hidden="true" role="status" aria-live="polite">
+            <div class="erp-loading-panel">
+                <div class="spinner-border erp-loading-spinner" aria-hidden="true"></div>
+                <p class="erp-loading-text mb-0">Loading&hellip;</p>
+            </div>
+        </div>
     </form>
+    <script src="<%= ResolveUrl("~/Scripts/js/erp-loading.js") %>"></script>
 </body>
 </html>

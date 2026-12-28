@@ -34,9 +34,9 @@
             </Scripts>
         </asp:ScriptManager>
 
-        <div class="erp-app">
+        <div class="erp-app" id="erpApp">
 
-            <aside class="erp-sidebar d-none d-lg-flex" aria-label="Main navigation">
+            <aside id="erpSidebar" class="erp-sidebar d-none d-lg-flex" aria-label="Main navigation">
                 <asp:Literal ID="litSidebarBrand" runat="server" />
                 <asp:Literal ID="litSidebarNav" runat="server" />
             </aside>
@@ -47,7 +47,11 @@
                         <button type="button" class="erp-menu-toggle d-lg-none" data-bs-toggle="offcanvas"
                             data-bs-target="#erpSidebarOffcanvas" aria-controls="erpSidebarOffcanvas"
                             aria-label="Open navigation menu">
-                            <span aria-hidden="true">&#9776;</span>
+                            <span class="erp-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                        </button>
+                        <button type="button" class="erp-menu-toggle d-none d-lg-inline-flex" id="btnErpSidebarToggle"
+                            aria-controls="erpSidebar" aria-expanded="true" aria-label="Toggle navigation menu">
+                            <span class="erp-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
                         </button>
                         <asp:Literal ID="litBreadcrumb" runat="server" Mode="PassThrough" />
                     </div>
@@ -112,9 +116,18 @@
             </div>
         </div>
 
+        <div id="erpLoadingOverlay" class="erp-loading-overlay" aria-hidden="true" role="status" aria-live="polite">
+            <div class="erp-loading-panel">
+                <div class="spinner-border erp-loading-spinner" aria-hidden="true"></div>
+                <p class="erp-loading-text mb-0">Loading&hellip;</p>
+            </div>
+        </div>
+
     </form>
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
+    <script src="<%= ResolveUrl("~/Scripts/js/erp-sidebar.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/js/erp-loading.js") %>"></script>
 </body>
 </html>
