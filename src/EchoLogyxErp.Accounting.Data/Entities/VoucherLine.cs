@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace EchoLogyxErp.Accounting.Data.Entities
+﻿namespace EchoLogyxErp.Accounting.Data.Entities
 {
     public class VoucherLine
     {
@@ -24,7 +18,7 @@ namespace EchoLogyxErp.Accounting.Data.Entities
 
         public string Description { get; set; }
 
-        public decimal ExchangeRate { get; set; }
+        public decimal? ExchangeRate { get; set; }
 
         public string BillNo { get; set; }
 

@@ -87,6 +87,23 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string UpdateUserLastLogin = "[accounting].UpdateUserLastLogin";
     }
 
+    internal static class VoucherStoredProcedures
+    {
+        public const string GetNextVoucherPostNo = "[accounting].GetNextVoucherPostNo";
+        public const string VoucherNoExists = "[accounting].VoucherNoExists";
+        public const string GetVouchers = "[accounting].GetVouchers";
+        public const string GetVoucherById = "[accounting].GetVoucherById";
+        public const string GetVoucherLines = "[accounting].GetVoucherLines";
+        public const string ClearVoucherTempLines = "[accounting].ClearVoucherTempLines";
+        public const string LoadVoucherTempFromVoucher = "[accounting].LoadVoucherTempFromVoucher";
+        public const string GetVoucherTempLines = "[accounting].GetVoucherTempLines";
+        public const string SaveVoucherTempLine = "[accounting].SaveVoucherTempLine";
+        public const string DeleteVoucherTempLine = "[accounting].DeleteVoucherTempLine";
+        public const string SaveVoucher = "[accounting].SaveVoucher";
+        public const string DeleteVoucher = "[accounting].DeleteVoucher";
+        public const string GetPendingBillVouchers = "[accounting].GetPendingBillVouchers";
+    }
+
     internal static class ChartOfAccountStoredProcedures
     {
         public const string GetAccountCategories = "[accounting].GetAccountCategories";

@@ -70,6 +70,7 @@
     <Compile Include="Entities\PaymentMode.cs" />
     <Compile Include="Entities\Voucher.cs" />
     <Compile Include="Entities\VoucherLine.cs" />
+    <Compile Include="Entities\VoucherTempLine.cs" />
     <Compile Include="Entities\VoucherTypePaymentMode.cs" />
     <Compile Include="Entities\VoucherTypePaymentModeListItem.cs" />
     <Compile Include="Entities\Role.cs" />
@@ -86,11 +87,17 @@
     <Compile Include="Repositry\StoredProcedures.cs" />
     <Compile Include="Repositry\SupplierRepository.cs" />
     <Compile Include="Repositry\UserRepository.cs" />
+    <Compile Include="Repositry\VoucherRepository.cs" />
     <Compile Include="Repositry\VoucherTypeRepository.cs" />
     <Compile Include="Repositry\PaymentModeRepository.cs" />
     <Compile Include="Repositry\VoucherTypePaymentModeRepository.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\EchoLogyxErp.Accounting.Shared\EchoLogyxErp.Accounting.Shared.csproj">
+      <Project>{bc1c95d5-d6f0-4b4f-8bf3-1475a4d3d12c}</Project>
+      <Name>EchoLogyxErp.Accounting.Shared</Name>
+    </ProjectReference>
+  </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />

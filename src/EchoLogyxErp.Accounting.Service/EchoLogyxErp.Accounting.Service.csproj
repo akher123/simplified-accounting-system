@@ -52,6 +52,7 @@
     <Compile Include="Services\RoleService.cs" />
     <Compile Include="Services\SupplierService.cs" />
     <Compile Include="Services\UserService.cs" />
+    <Compile Include="Services\VoucherPostingService.cs" />
     <Compile Include="Services\VoucherTypeService.cs" />
     <Compile Include="Services\PaymentModeService.cs" />
     <Compile Include="Services\VoucherTypePaymentModeService.cs" />

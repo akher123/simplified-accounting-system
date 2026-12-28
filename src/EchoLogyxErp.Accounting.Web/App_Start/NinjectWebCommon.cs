@@ -103,6 +103,8 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
             kernel.Bind<IRoleService>().To<RoleService>().InRequestScope();
             kernel.Bind<IUserService>().To<UserService>().InRequestScope();
             kernel.Bind<IAuthService>().To<AuthService>().InRequestScope();
+            kernel.Bind<IVoucherRepository>().To<VoucherRepository>().InRequestScope();
+            kernel.Bind<IVoucherPostingService>().To<VoucherPostingService>().InRequestScope();
         }
     }
 }

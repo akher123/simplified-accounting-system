@@ -1,10 +1,5 @@
-﻿using EchoLogyxErp.Accounting.Data.Enums;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics.Eventing.Reader;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace EchoLogyxErp.Accounting.Data.Entities
 {
@@ -22,7 +17,7 @@ namespace EchoLogyxErp.Accounting.Data.Entities
 
         public DateTime PostDate { get; set; }
 
-        public string VoucherNo { get; set; } 
+        public string VoucherNo { get; set; }
 
         public string Description { get; set; }
 
@@ -32,13 +27,13 @@ namespace EchoLogyxErp.Accounting.Data.Entities
 
         public string ChequeNo { get; set; }
 
-        public DateTime ChequeDate { get; set; }
+        public DateTime? ChequeDate { get; set; }
 
-        public PayType PayType { get; set; }
+        public string PayType { get; set; }
 
         public string AccountName { get; set; }
 
-        public VoucherStatus VoucherStatus { get; set; } = VoucherStatus.Posted;
+        public string VoucherStatus { get; set; } = "Posted";
 
         public long? CreatedBy { get; set; }
 
@@ -48,6 +43,6 @@ namespace EchoLogyxErp.Accounting.Data.Entities
 
         public DateTime? UpdatedDate { get; set; }
 
-        public List<VoucherLine> Lines { get; set; }=new List<VoucherLine>();
+        public List<VoucherLine> Lines { get; set; } = new List<VoucherLine>();
     }
 }
