@@ -4,6 +4,7 @@
 namespace EchoLogyxErp.Accounting.Web.App_Start
 {
     using System;
+    using System.Configuration;
     using System.Web;
 
     using Microsoft.Web.Infrastructure.DynamicModuleHelper;
@@ -12,6 +13,7 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
     using Ninject.Web.Common;
     using Ninject.Web.Common.WebHost;
 
+    using EchoLogyxErp.Accounting.Data.Context;
     using EchoLogyxErp.Accounting.Data.Repositry;
     using EchoLogyxErp.Accounting.Service.Services;
 
@@ -66,6 +68,18 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
         /// <param name="kernel">The kernel.</param>
         private static void RegisterServices(IKernel kernel)
         {
+            var connectionString = ConfigurationManager.ConnectionStrings["EchoLogyxErpAccounting"]?.ConnectionString;
+            if (string.IsNullOrWhiteSpace(connectionString))
+            {
+                throw new InvalidOperationException(
+                    "Connection string 'EchoLogyxErpAccounting' is missing from Web.config.");
+            }
+
+            kernel.Bind<IApplicationDbContext>()
+                .To<ApplicationDbContext>()
+                .InRequestScope()
+                .WithConstructorArgument("connectionString", connectionString);
+
             kernel.Bind<ISupplierRepository>().To<SupplierRepository>().InRequestScope();
             kernel.Bind<ISupplierService>().To<SupplierService>().InRequestScope();
         }
