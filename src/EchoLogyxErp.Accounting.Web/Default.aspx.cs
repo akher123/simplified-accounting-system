@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
 
 namespace EchoLogyxErp.Accounting.Web
 {
@@ -11,7 +7,12 @@ namespace EchoLogyxErp.Accounting.Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (!IsPostBack)
+            {
+                var user = PortalContext.CurrentUser;
+                litWelcomeName.Text = user?.DisplayName ?? "User";
+                phAdminCard.Visible = PortalContext.IsInRole(RoleCodes.SystemAdmin);
+            }
         }
     }
 }

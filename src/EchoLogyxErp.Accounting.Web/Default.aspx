@@ -1,44 +1,81 @@
-﻿<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="EchoLogyxErp.Accounting.Web._Default" %>
+﻿<%@ Page Title="Dashboard" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="EchoLogyxErp.Accounting.Web._Default" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-    <main>
-        <section class="row" aria-labelledby="aspnetTitle">
-            <h1 id="aspnetTitle">ASP.NET</h1>
-            <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS, and JavaScript.</p>
-            <p><a href="http://www.asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-        </section>
+    <section class="erp-dashboard-welcome">
+        <p class="text-uppercase small text-muted mb-1" style="letter-spacing: 0.08em;">Overview</p>
+        <h1>Welcome, <asp:Literal ID="litWelcomeName" runat="server" /></h1>
+        <p class="text-muted mb-0">
+            Simplified Accounts &amp; Finance — supplier bills, vouchers, payments, and RDLC reporting.
+        </p>
+    </section>
 
-        <div class="row">
-            <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-                <h2 id="gettingStartedTitle">Getting started</h2>
-                <p>
-                    ASP.NET Web Forms lets you build dynamic websites using a familiar drag-and-drop, event-driven model.
-                A design surface and hundreds of controls and components let you rapidly build sophisticated, powerful UI-driven sites with data access.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301948">Learn more &raquo;</a>
-                </p>
-            </section>
-            <section class="col-md-4" aria-labelledby="librariesTitle">
-                <h2 id="librariesTitle">Get more libraries</h2>
-                <p>
-                    NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301949">Learn more &raquo;</a>
-                </p>
-            </section>
-            <section class="col-md-4" aria-labelledby="hostingTitle">
-                <h2 id="hostingTitle">Web Hosting</h2>
-                <p>
-                    You can easily find a web hosting company that offers the right mix of features and price for your applications.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301950">Learn more &raquo;</a>
-                </p>
-            </section>
+    <div class="row g-3 g-lg-4">
+        <div class="col-sm-6 col-xl-4">
+            <div class="card erp-dash-card">
+                <div class="card-body">
+                    <h3>Companies</h3>
+                    <p>Legal entities, prefixes, and organization master data.</p>
+                    <a runat="server" href="~/Companies" class="btn btn-sm btn-primary">Open</a>
+                </div>
+            </div>
         </div>
-    </main>
+        <div class="col-sm-6 col-xl-4">
+            <div class="card erp-dash-card">
+                <div class="card-body">
+                    <h3>Suppliers</h3>
+                    <p>Vendor directory for bills and accounts payable.</p>
+                    <a runat="server" href="~/Suppliers" class="btn btn-sm btn-primary">Open</a>
+                </div>
+            </div>
+        </div>
+        <asp:PlaceHolder ID="phAdminCard" runat="server" Visible="false">
+            <div class="col-sm-6 col-xl-4">
+                <div class="card erp-dash-card">
+                    <div class="card-body">
+                        <h3>Users</h3>
+                        <p>Accounts, roles, and access for workflow personas.</p>
+                        <a runat="server" href="~/Users" class="btn btn-sm btn-primary">Open</a>
+                    </div>
+                </div>
+            </div>
+        </asp:PlaceHolder>
+        <div class="col-sm-6 col-xl-4">
+            <div class="card erp-dash-card erp-dash-card-soon">
+                <div class="card-body">
+                    <span class="badge bg-secondary erp-soon-badge mb-2">Coming soon</span>
+                    <h3>Supplier bills</h3>
+                    <p>Create and submit bills from purchase/consumption data.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+            <div class="card erp-dash-card erp-dash-card-soon">
+                <div class="card-body">
+                    <span class="badge bg-secondary erp-soon-badge mb-2">Coming soon</span>
+                    <h3>Vouchers &amp; approval</h3>
+                    <p>Double-entry vouchers and senior executive verification.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+            <div class="card erp-dash-card erp-dash-card-soon">
+                <div class="card-body">
+                    <span class="badge bg-secondary erp-soon-badge mb-2">Coming soon</span>
+                    <h3>Payments</h3>
+                    <p>Full and partial supplier payments with payment vouchers.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+            <div class="card erp-dash-card erp-dash-card-soon">
+                <div class="card-body">
+                    <span class="badge bg-secondary erp-soon-badge mb-2">Coming soon</span>
+                    <h3>Financial reports</h3>
+                    <p>RDLC reports: ledger, aging, trial balance, and registers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </asp:Content>

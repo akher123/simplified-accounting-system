@@ -8,7 +8,9 @@ namespace EchoLogyxErp.Accounting.Web
         protected void Page_Load(object sender, EventArgs e)
         {
             SessionManager.Clear();
-            Response.Redirect("~/Login.aspx");
+            var loginUrl = ResolveUrl("~/Login.aspx");
+            Response.Redirect(loginUrl, false);
+            Context.ApplicationInstance.CompleteRequest();
         }
     }
 }

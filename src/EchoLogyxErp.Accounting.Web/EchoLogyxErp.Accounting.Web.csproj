@@ -139,6 +139,8 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Content\companies.css" />
+    <Content Include="Content\erp-layout.css" />
+    <Content Include="Content\erp-theme.css" />
     <Content Include="Content\login.css" />
     <Content Include="Content\suppliers.css" />
     <Content Include="Content\users.css" />

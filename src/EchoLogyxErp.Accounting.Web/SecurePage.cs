@@ -17,7 +17,8 @@ namespace EchoLogyxErp.Accounting.Web
             }
 
             var returnUrl = HttpUtility.UrlEncode(Request.RawUrl);
-            Response.Redirect("~/Login.aspx?returnUrl=" + returnUrl);
+            var loginUrl = ResolveUrl("~/Login.aspx") + "?returnUrl=" + returnUrl;
+            Response.Redirect(loginUrl);
         }
     }
 }

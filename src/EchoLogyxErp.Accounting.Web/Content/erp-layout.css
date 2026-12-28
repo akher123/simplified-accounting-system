@@ -1,0 +1,299 @@
+.erp-app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Desktop sidebar */
+.erp-sidebar {
+    flex: 0 0 var(--erp-sidebar-width);
+    width: var(--erp-sidebar-width);
+    background: var(--erp-sidebar-bg);
+    color: var(--erp-sidebar-text);
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    overflow-y: auto;
+}
+
+.erp-brand {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.erp-brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.erp-brand-subtitle {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--erp-sidebar-muted);
+    margin: 0.35rem 0 0;
+}
+
+.erp-nav-wrap {
+    padding: 0.75rem 0.75rem 1.5rem;
+    flex: 1;
+}
+
+.erp-nav-section-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--erp-sidebar-muted);
+    padding: 0.75rem 0.75rem 0.35rem;
+    margin: 0;
+}
+
+.erp-nav-link {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    margin: 0.1rem 0;
+    border-radius: 0.375rem;
+    color: var(--erp-sidebar-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.erp-nav-link:hover {
+    background: var(--erp-sidebar-bg-hover);
+    color: #fff;
+}
+
+.erp-nav-link:focus-visible {
+    outline: 2px solid var(--erp-accent);
+    outline-offset: 2px;
+}
+
+.erp-nav-link.active {
+    background: var(--erp-sidebar-active-bg);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--erp-sidebar-active);
+}
+
+.erp-nav-link.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.erp-main {
+    flex: 1;
+    margin-left: var(--erp-sidebar-width);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.erp-topbar {
+    height: var(--erp-topbar-height);
+    background: var(--erp-topbar-bg);
+    border-bottom: 1px solid var(--erp-topbar-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.erp-topbar-end .dropdown-menu {
+    z-index: 1050;
+}
+
+.erp-user-dropdown {
+    position: relative;
+}
+
+.erp-signout-link {
+    font-size: 0.875rem;
+    color: var(--erp-text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+}
+
+.erp-signout-link:hover {
+    color: var(--erp-accent);
+    background: #f1f5f9;
+    text-decoration: none;
+}
+
+.erp-topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.erp-menu-toggle {
+    border: 1px solid var(--erp-topbar-border);
+    background: var(--erp-surface);
+    color: var(--erp-text);
+    border-radius: 0.375rem;
+    padding: 0.35rem 0.55rem;
+    line-height: 1;
+}
+
+.erp-breadcrumb {
+    font-size: 0.875rem;
+    color: var(--erp-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.erp-breadcrumb strong {
+    color: var(--erp-text);
+    font-weight: 600;
+}
+
+.erp-user-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--erp-topbar-border);
+    background: var(--erp-surface);
+    color: var(--erp-text);
+    font-size: 0.875rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 2rem;
+    max-width: 100%;
+}
+
+.erp-user-btn::after {
+    margin-left: 0.25rem;
+}
+
+.erp-user-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--erp-accent);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.erp-role-badge {
+    font-size: 0.65rem;
+    font-weight: 500;
+    background: #e0f2f1 !important;
+    color: #0f766e !important;
+    border: 1px solid #99f6e4;
+}
+
+.erp-content {
+    flex: 1;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.erp-footer {
+    padding: 0.75rem 1.5rem;
+    border-top: 1px solid var(--erp-topbar-border);
+    background: var(--erp-surface);
+    font-size: 0.8rem;
+    color: var(--erp-footer-text);
+}
+
+.erp-footer a {
+    color: var(--erp-text-muted);
+    text-decoration: none;
+}
+
+.erp-footer a:hover {
+    color: var(--erp-accent);
+    text-decoration: underline;
+}
+
+/* Offcanvas mobile sidebar */
+.erp-sidebar-offcanvas.offcanvas {
+    background: var(--erp-sidebar-bg);
+    color: var(--erp-sidebar-text);
+    width: min(var(--erp-sidebar-width), 85vw);
+}
+
+.erp-sidebar-offcanvas .offcanvas-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.erp-sidebar-offcanvas .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Dashboard */
+.erp-dashboard-welcome {
+    margin-bottom: 1.5rem;
+}
+
+.erp-dashboard-welcome h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.erp-dash-card {
+    height: 100%;
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.erp-dash-card:not(.erp-dash-card-soon):hover {
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    transform: translateY(-1px);
+}
+
+.erp-dash-card-soon {
+    opacity: 0.72;
+    background: #f8fafc;
+}
+
+.erp-dash-card .card-body {
+    padding: 1.25rem;
+}
+
+.erp-dash-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.erp-dash-card p {
+    font-size: 0.875rem;
+    color: var(--erp-text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.erp-soon-badge {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+@media (max-width: 991.98px) {
+    .erp-main {
+        margin-left: 0;
+    }
+}

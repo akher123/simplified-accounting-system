@@ -6,7 +6,7 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%: Page.Title %> - My ASP.NET Application</title>
+    <title><%: Page.Title %> - EchoLogyx ERP</title>
 
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/bundles/modernizr") %>
@@ -14,14 +14,12 @@
 
     <webopt:bundlereference runat="server" path="~/Content/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
-
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
-<body>
+<body class="erp-body">
     <form runat="server">
         <asp:ScriptManager runat="server">
             <Scripts>
-                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
-                <%--Framework Scripts--%>
                 <asp:ScriptReference Name="MsAjaxBundle" />
                 <asp:ScriptReference Name="jquery" />
                 <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
@@ -33,48 +31,87 @@
                 <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
                 <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
                 <asp:ScriptReference Name="WebFormsBundle" />
-                <%--Site Scripts--%>
             </Scripts>
         </asp:ScriptManager>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" runat="server" href="~/">Application name</a>
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Companies">Companies</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Suppliers">Suppliers</a></li>
-                        <asp:PlaceHolder ID="phAdminNav" runat="server" Visible="false">
-                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Users">Users</a></li>
+        <div class="erp-app">
+
+            <aside class="erp-sidebar d-none d-lg-flex" aria-label="Main navigation">
+                <asp:Literal ID="litSidebarBrand" runat="server" />
+                <asp:Literal ID="litSidebarNav" runat="server" />
+            </aside>
+
+            <div class="erp-main">
+                <header class="erp-topbar">
+                    <div class="erp-topbar-start">
+                        <button type="button" class="erp-menu-toggle d-lg-none" data-bs-toggle="offcanvas"
+                            data-bs-target="#erpSidebarOffcanvas" aria-controls="erpSidebarOffcanvas"
+                            aria-label="Open navigation menu">
+                            <span aria-hidden="true">&#9776;</span>
+                        </button>
+                        <asp:Literal ID="litBreadcrumb" runat="server" Mode="PassThrough" />
+                    </div>
+                    <div class="erp-topbar-end d-flex align-items-center gap-2">
+                        <asp:PlaceHolder ID="phUserMenu" runat="server" Visible="false">
+                            <asp:HyperLink ID="lnkLogoutTop" runat="server" CssClass="erp-signout-link"
+                                NavigateUrl="~/Logout.aspx" Text="Sign out" />
+                            <div class="dropdown erp-user-dropdown">
+                                <button class="btn erp-user-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false" id="erpUserMenuButton">
+                                    <span class="erp-user-initials" id="erpUserInitials" runat="server"></span>
+                                    <span class="d-none d-sm-inline text-truncate" style="max-width: 8rem;">
+                                        <asp:Literal ID="litUserDisplayName" runat="server" />
+                                    </span>
+                                    <span class="badge rounded-pill erp-role-badge d-none d-md-inline">
+                                        <asp:Literal ID="litUserRoleBadge" runat="server" />
+                                    </span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="erpUserMenuButton">
+                                    <li class="dropdown-header small">
+                                        <asp:Literal ID="litUserMenuHeader" runat="server" />
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <asp:HyperLink ID="lnkLogoutDropdown" runat="server" CssClass="dropdown-item"
+                                            NavigateUrl="~/Logout.aspx" Text="Sign out" />
+                                    </li>
+                                </ul>
+                            </div>
                         </asp:PlaceHolder>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact</a></li>
-                    </ul>
-                    <ul class="navbar-nav align-items-sm-center">
-                        <li class="nav-item">
-                            <asp:Literal ID="litUserGreeting" runat="server" Mode="PassThrough" />
-                        </li>
-                        <li class="nav-item">
-                            <asp:HyperLink ID="lnkLogout" runat="server" CssClass="nav-link" NavigateUrl="~/Logout.aspx" Text="Sign out" Visible="false" />
-                            <asp:HyperLink ID="lnkLogin" runat="server" CssClass="nav-link" NavigateUrl="~/Login.aspx" Text="Sign in" Visible="false" />
-                        </li>
-                    </ul>
-                </div>
+                        <asp:PlaceHolder ID="phGuestMenu" runat="server" Visible="false">
+                            <asp:HyperLink ID="lnkLogin" runat="server" CssClass="btn btn-sm btn-outline-secondary"
+                                NavigateUrl="~/Login.aspx" Text="Sign in" />
+                        </asp:PlaceHolder>
+                    </div>
+                </header>
+
+                <main class="erp-content" id="mainContent">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+
+                <footer class="erp-footer">
+                    <span>
+                        &copy; <%: DateTime.Now.Year %> EchoLogyx ERP &mdash; Accounts &amp; Finance
+                        <span class="mx-2">|</span>
+                        <a runat="server" href="~/About">About</a>
+                        <span class="mx-1">&middot;</span>
+                        <a runat="server" href="~/Contact">Contact</a>
+                    </span>
+                </footer>
             </div>
-        </nav>
-        <div class="container body-content">
-            <asp:ContentPlaceHolder ID="MainContent" runat="server">
-            </asp:ContentPlaceHolder>
-            <hr />
-            <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - My ASP.NET Application</p>
-            </footer>
         </div>
+
+        <div class="offcanvas offcanvas-start erp-sidebar-offcanvas d-lg-none" tabindex="-1"
+            id="erpSidebarOffcanvas" aria-labelledby="erpSidebarOffcanvasLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title text-white" id="erpSidebarOffcanvasLabel">EchoLogyx ERP</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body p-0">
+                <asp:Literal ID="litOffcanvasNav" runat="server" />
+            </div>
+        </div>
+
     </form>
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>

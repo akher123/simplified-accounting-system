@@ -7,13 +7,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sign in - EchoLogyx ERP</title>
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
+    <link href="~/Content/erp-theme.css" rel="stylesheet" runat="server" />
     <link href="~/Content/login.css" rel="stylesheet" runat="server" />
 </head>
-<body class="login-body">
+<body class="login-body erp-body">
     <form id="form1" runat="server" class="login-form-wrap">
+        <div class="login-brand-panel text-center mb-3">
+            <p class="login-product-name mb-0">EchoLogyx ERP</p>
+            <p class="login-product-tagline">Accounts &amp; Finance</p>
+        </div>
         <div class="login-card card shadow">
             <div class="card-body p-4">
-                <p class="login-eyebrow text-muted mb-1">EchoLogyx Accounting</p>
                 <h1 class="h4 mb-3">Sign in</h1>
                 <asp:Label ID="lblError" runat="server" CssClass="alert alert-danger d-block" Visible="false" />
 

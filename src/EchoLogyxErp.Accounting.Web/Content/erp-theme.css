@@ -1,0 +1,35 @@
+:root {
+    --erp-sidebar-bg: #0f172a;
+    --erp-sidebar-bg-hover: #1e293b;
+    --erp-sidebar-text: #e2e8f0;
+    --erp-sidebar-muted: #94a3b8;
+    --erp-sidebar-active: #0d9488;
+    --erp-sidebar-active-bg: rgba(13, 148, 136, 0.18);
+    --erp-accent: #0d9488;
+    --erp-accent-hover: #0f766e;
+    --erp-topbar-bg: #ffffff;
+    --erp-topbar-border: #e2e8f0;
+    --erp-main-bg: #f1f5f9;
+    --erp-surface: #ffffff;
+    --erp-text: #0f172a;
+    --erp-text-muted: #64748b;
+    --erp-footer-text: #94a3b8;
+    --erp-sidebar-width: 260px;
+    --erp-topbar-height: 3.5rem;
+    --erp-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body.erp-body {
+    font-family: var(--erp-font-sans);
+    color: var(--erp-text);
+    background: var(--erp-main-bg);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--erp-accent);
+    --bs-btn-border-color: var(--erp-accent);
+    --bs-btn-hover-bg: var(--erp-accent-hover);
+    --bs-btn-hover-border-color: var(--erp-accent-hover);
+    --bs-btn-active-bg: var(--erp-accent-hover);
+    --bs-btn-active-border-color: var(--erp-accent-hover);
+}

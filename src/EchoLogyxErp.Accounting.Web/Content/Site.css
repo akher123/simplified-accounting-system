@@ -1,21 +1,13 @@
-﻿/* Wrapping element */
-/* Set some basic padding to keep content from hitting the edges */
+﻿/* EchoLogyx ERP — global layout helpers (forms use full Bootstrap width) */
+
 .body-content {
-    margin-top: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
+    margin-top: 0;
+    padding-left: 0;
+    padding-right: 0;
 }
 
-/* Set widths on the form inputs since otherwise they're 100% wide */
-input,
-select,
-textarea {
-    max-width: 280px;
-}
-
-/* Responsive: Portrait tablets and up */
-@media screen and (min-width: 768px) {
-    .body-content {
-        padding: 0;
-    }
+.erp-content .container,
+.erp-content .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
 }

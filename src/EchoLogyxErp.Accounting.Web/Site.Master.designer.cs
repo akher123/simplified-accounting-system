@@ -2,11 +2,20 @@
 {
     public partial class SiteMaster
     {
-        protected global::System.Web.UI.WebControls.PlaceHolder phAdminNav;
-        protected global::System.Web.UI.WebControls.Literal litUserGreeting;
-        protected global::System.Web.UI.WebControls.HyperLink lnkLogout;
-        protected global::System.Web.UI.WebControls.HyperLink lnkLogin;
         protected global::System.Web.UI.WebControls.ContentPlaceHolder HeadContent;
+        protected global::System.Web.UI.WebControls.Literal litSidebarBrand;
+        protected global::System.Web.UI.WebControls.Literal litSidebarNav;
+        protected global::System.Web.UI.WebControls.Literal litBreadcrumb;
+        protected global::System.Web.UI.WebControls.PlaceHolder phUserMenu;
+        protected global::System.Web.UI.WebControls.HyperLink lnkLogoutTop;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl erpUserInitials;
+        protected global::System.Web.UI.WebControls.Literal litUserDisplayName;
+        protected global::System.Web.UI.WebControls.Literal litUserRoleBadge;
+        protected global::System.Web.UI.WebControls.Literal litUserMenuHeader;
+        protected global::System.Web.UI.WebControls.HyperLink lnkLogoutDropdown;
+        protected global::System.Web.UI.WebControls.PlaceHolder phGuestMenu;
+        protected global::System.Web.UI.WebControls.HyperLink lnkLogin;
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+        protected global::System.Web.UI.WebControls.Literal litOffcanvasNav;
     }
 }

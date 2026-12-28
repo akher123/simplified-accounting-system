@@ -11,7 +11,8 @@ namespace EchoLogyxErp.Accounting.Web
         public static void RegisterRoutes(RouteCollection routes)
         {
             var settings = new FriendlyUrlSettings();
-            settings.AutoRedirectMode = RedirectMode.Permanent;
+            // Keep extensionless URLs without 301-stripping .aspx (avoids cached bad redirects on Logout/Login).
+            settings.AutoRedirectMode = RedirectMode.Off;
             routes.EnableFriendlyUrls(settings);
         }
     }

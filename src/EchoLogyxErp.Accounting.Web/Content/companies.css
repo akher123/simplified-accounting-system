@@ -1,11 +1,3 @@
-/* Scoped to Companies page — overrides Site.css max-width on inputs */
-
-.company-page input,
-.company-page select,
-.company-page textarea {
-    max-width: none;
-}
-
 .company-page-header {
     margin-bottom: 1.25rem;
 }

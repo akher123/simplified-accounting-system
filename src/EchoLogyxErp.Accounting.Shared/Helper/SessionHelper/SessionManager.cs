@@ -36,6 +36,7 @@ namespace EchoLogyxErp.Accounting.Shared.Helper.SessionHelper
 
             session.Remove(SessionKeys.PortalUser);
             session.Clear();
+            session.Abandon();
         }
     }
 }

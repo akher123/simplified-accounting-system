@@ -22,7 +22,7 @@ namespace EchoLogyxErp.Accounting.Web
         {
             if (PortalContext.IsAuthenticated)
             {
-                Response.Redirect("~/Default.aspx");
+                Response.Redirect(ResolveUrl("~/Default.aspx"));
             }
         }
 
@@ -49,7 +49,7 @@ namespace EchoLogyxErp.Accounting.Web
                 Response.Redirect(returnUrl);
             }
 
-            Response.Redirect("~/Default.aspx");
+            Response.Redirect(ResolveUrl("~/Default.aspx"));
         }
     }
 }

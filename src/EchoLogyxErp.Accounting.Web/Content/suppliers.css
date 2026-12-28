@@ -1,11 +1,3 @@
-/* Scoped to Suppliers page — overrides Site.css max-width on inputs */
-
-.supplier-page input,
-.supplier-page select,
-.supplier-page textarea {
-    max-width: none;
-}
-
 .supplier-page-header {
     margin-bottom: 1.25rem;
 }
