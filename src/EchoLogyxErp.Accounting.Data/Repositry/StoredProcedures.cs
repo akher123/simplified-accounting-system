@@ -107,6 +107,10 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
     internal static class ReportStoredProcedures
     {
         public const string GetTrialBalanceReport = "[accounting].GetTrialBalanceReport";
+
+        public const string GetVoucherReport = "[accounting].GetVoucherReport";
+
+        public const string GetGeneralLedgerReport = "[accounting].GetGeneralLedgerReport";
     }
 
     internal static class ChartOfAccountStoredProcedures

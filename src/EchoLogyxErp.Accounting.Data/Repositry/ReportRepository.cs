@@ -1,0 +1,49 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using Dapper;
+using EchoLogyxErp.Accounting.Data.Context;
+using EchoLogyxErp.Accounting.Shared.Models;
+
+namespace EchoLogyxErp.Accounting.Data.Repositry
+{
+    public interface IReportRepository
+    {
+        IEnumerable<VoucherReportRow> GetVoucherReport(long companyId, long voucherId);
+
+        IEnumerable<LedgerReportRow> GetGeneralLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate);
+    }
+
+    public sealed class ReportRepository : IReportRepository
+    {
+        private readonly IApplicationDbContext _dbContext;
+
+        public ReportRepository(IApplicationDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
+
+        public IEnumerable<VoucherReportRow> GetVoucherReport(long companyId, long voucherId)
+        {
+            return _dbContext.DbConnection.Query<VoucherReportRow>(
+                ReportStoredProcedures.GetVoucherReport,
+                new { CompanyId = companyId, VoucherId = voucherId },
+                commandType: CommandType.StoredProcedure);
+        }
+
+        public IEnumerable<LedgerReportRow> GetGeneralLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate)
+        {
+            return _dbContext.DbConnection.Query<LedgerReportRow>(
+                ReportStoredProcedures.GetGeneralLedgerReport,
+                new
+                {
+                    CompanyId = companyId,
+                    UserId = userId,
+                    AccountId = accountId,
+                    FromDate = fromDate.Date,
+                    ToDate = toDate.Date
+                },
+                commandType: CommandType.StoredProcedure);
+        }
+    }
+}

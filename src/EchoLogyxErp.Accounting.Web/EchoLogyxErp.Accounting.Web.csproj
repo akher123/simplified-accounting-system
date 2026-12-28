@@ -150,7 +150,16 @@
     <Content Include="VoucherPaymentModes.aspx" />
     <Content Include="VoucherPosting.aspx" />
     <Content Include="TrialBalanceReport.aspx" />
+    <Content Include="GeneralLedgerReport.aspx" />
+    <Content Include="VoucherReportPdf.aspx" />
+    <Content Include="Content\general-ledger-report.css" />
     <Content Include="Reports\TrialBalanceReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\VoucherReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\LedgerReport.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
@@ -235,6 +244,7 @@
     <Content Include="Scripts\js\voucher-types-modal.js" />
     <Content Include="Scripts\js\voucher-posting-modal.js" />
     <Content Include="Scripts\js\voucher-posting.js" />
+    <Content Include="Scripts\js\general-ledger-report.js" />
     <Content Include="Scripts\js\payment-modes-modal.js" />
     <Content Include="Scripts\js\users-modal.js" />
     <Content Include="Scripts\js\erp-loading.js" />
@@ -370,6 +380,21 @@
     <Compile Include="TrialBalanceReport.aspx.designer.cs">
       <DependentUpon>TrialBalanceReport.aspx</DependentUpon>
     </Compile>
+    <Compile Include="GeneralLedgerReport.aspx.cs">
+      <DependentUpon>GeneralLedgerReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GeneralLedgerReport.aspx.designer.cs">
+      <DependentUpon>GeneralLedgerReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherReportPdf.aspx.cs">
+      <DependentUpon>VoucherReportPdf.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VoucherReportPdf.aspx.designer.cs">
+      <DependentUpon>VoucherReportPdf.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Reporting\RdlcPdfExporter.cs" />
     <Compile Include="VoucherPosting.aspx.designer.cs">
       <DependentUpon>VoucherPosting.aspx</DependentUpon>
     </Compile>

@@ -61,6 +61,11 @@
                                 <asp:TemplateField HeaderText="Actions" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
                                         <asp:LinkButton runat="server" CommandName="EditVoucher" CommandArgument='<%# Container.DataItemIndex %>' Text="Open" CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
+                                        <asp:HyperLink runat="server"
+                                            NavigateUrl='<%# "~/VoucherReportPdf.aspx?voucherId=" + Eval("VoucherId") %>'
+                                            Target="_blank"
+                                            CssClass="btn btn-sm btn-outline-secondary ms-1"
+                                            Text="PDF" />
                                     </ItemTemplate>
                                 </asp:TemplateField>
                             </Columns>

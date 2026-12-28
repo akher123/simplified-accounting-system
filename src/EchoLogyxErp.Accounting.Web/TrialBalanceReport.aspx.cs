@@ -35,8 +35,6 @@ namespace EchoLogyxErp.Accounting.Web
                 return;
             }
 
-            lblCompanyName.Text = string.IsNullOrWhiteSpace(user.CompanyName) ? "(No company)" : user.CompanyName;
-
             var today = DateTime.Today;
             txtFromDate.Text = new DateTime(today.Year, today.Month, 1).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             txtToDate.Text = today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);

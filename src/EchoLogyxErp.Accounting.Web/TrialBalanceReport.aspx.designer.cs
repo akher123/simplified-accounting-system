@@ -3,7 +3,6 @@ namespace EchoLogyxErp.Accounting.Web
     public partial class TrialBalanceReport
     {
         protected global::System.Web.UI.WebControls.Label lblMessage;
-        protected global::System.Web.UI.WebControls.Label lblCompanyName;
         protected global::System.Web.UI.WebControls.TextBox txtFromDate;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator valFromDate;
         protected global::System.Web.UI.WebControls.TextBox txtToDate;

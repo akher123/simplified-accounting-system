@@ -1676,7 +1676,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox2</rd:DefaultName>
-          <Left>6.0in</Left>
+          <Left>6in</Left>
           <Height>0.175in</Height>
           <Width>1.25in</Width>
           <ZIndex>4</ZIndex>
@@ -1712,8 +1712,8 @@
         </Border>
       </Style>
     </PageHeader>
-    <PageWidth>8.27in</PageWidth>
     <PageHeight>11.69in</PageHeight>
+    <PageWidth>8.27in</PageWidth>
     <LeftMargin>0.4in</LeftMargin>
     <RightMargin>0.1in</RightMargin>
     <TopMargin>0.2in</TopMargin>
