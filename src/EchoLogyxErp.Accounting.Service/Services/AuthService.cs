@@ -57,6 +57,15 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 };
             }
 
+            if (user.CompanyId <= 0)
+            {
+                return new AuthResult
+                {
+                    Success = false,
+                    ErrorMessage = "Your account is not assigned to a company. Contact an administrator."
+                };
+            }
+
             _userRepository.UpdateLastLogin(user.UserId);
 
             return new AuthResult
@@ -65,6 +74,8 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 User = new PortalUser
                 {
                     UserId = user.UserId,
+                    CompanyId = user.CompanyId,
+                    CompanyName = user.CompanyName ?? string.Empty,
                     UserName = user.UserName,
                     DisplayName = user.DisplayName,
                     RoleCode = user.RoleCode,

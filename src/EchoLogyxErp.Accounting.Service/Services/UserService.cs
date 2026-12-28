@@ -96,6 +96,11 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 throw new ArgumentException("RoleId is required.", nameof(user));
             }
 
+            if (user.CompanyId <= 0)
+            {
+                throw new ArgumentException("CompanyId is required.", nameof(user));
+            }
+
             if (isUpdate)
             {
                 if (user.UpdatedBy <= 0)

@@ -16,6 +16,8 @@ namespace EchoLogyxErp.Accounting.Web
         protected global::System.Web.UI.WebControls.TextBox txtDisplayName;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator valDisplayName;
         protected global::System.Web.UI.WebControls.TextBox txtEmail;
+        protected global::System.Web.UI.WebControls.DropDownList ddlCompany;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valCompany;
         protected global::System.Web.UI.WebControls.DropDownList ddlRole;
         protected global::System.Web.UI.WebControls.RequiredFieldValidator valRole;
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl passwordPanel;

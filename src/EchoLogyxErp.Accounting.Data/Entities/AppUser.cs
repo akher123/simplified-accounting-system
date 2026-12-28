@@ -16,6 +16,10 @@ namespace EchoLogyxErp.Accounting.Data.Entities
 
         public long RoleId { get; set; }
 
+        public long CompanyId { get; set; }
+
+        public string CompanyName { get; set; }
+
         public string RoleCode { get; set; }
 
         public string RoleName { get; set; }

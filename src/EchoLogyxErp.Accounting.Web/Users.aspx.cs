@@ -17,6 +17,9 @@ namespace EchoLogyxErp.Accounting.Web
         [Inject]
         public IRoleService RoleService { get; set; }
 
+        [Inject]
+        public ICompanyService CompanyService { get; set; }
+
         protected void Page_Init(object sender, EventArgs e)
         {
             NinjectWebCommon.Kernel.Inject(this);
@@ -38,6 +41,7 @@ namespace EchoLogyxErp.Accounting.Web
             lblModalSubtitle.Text = "Enter account details and assign a role.";
             ConfigurePasswordPanels(isNew: true);
             BindRoles();
+            BindModalCompanies(null);
             ClearModalFields();
             ShowModal();
         }
@@ -52,6 +56,14 @@ namespace EchoLogyxErp.Accounting.Web
 
             long.TryParse(hfUserId.Value, out var userId);
             var isNew = userId == 0;
+
+            if (!long.TryParse(ddlCompany.SelectedValue, out var companyId) || companyId <= 0)
+            {
+                ShowMessage("Please select a company.", isError: true);
+                ShowModal();
+                return;
+            }
+
             if (isNew && string.IsNullOrWhiteSpace(txtPassword.Text))
             {
                 ShowMessage("Password is required for new users.", isError: true);
@@ -71,13 +83,13 @@ namespace EchoLogyxErp.Accounting.Web
                 var actorId = PortalContext.CurrentUser.UserId;
                 if (isNew)
                 {
-                    var user = ReadModalFields(actorId, isNew: true);
+                    var user = ReadModalFields(actorId, companyId, isNew: true);
                     UserService.CreateUser(user, txtPassword.Text);
                     ShowMessage("User added.", isError: false);
                 }
                 else
                 {
-                    var user = ReadModalFields(actorId, isNew: false);
+                    var user = ReadModalFields(actorId, companyId, isNew: false);
                     if (!UserService.UpdateUser(user, txtPassword.Text, chkResetPassword.Checked))
                     {
                         ShowMessage("User could not be updated.", isError: true);
@@ -130,6 +142,7 @@ namespace EchoLogyxErp.Accounting.Web
             lblModalSubtitle.Text = "Update details or reset password.";
             ConfigurePasswordPanels(isNew: false);
             BindRoles();
+            BindModalCompanies(user.CompanyId.ToString());
             LoadModalFields(user);
             ShowModal();
         }
@@ -150,7 +163,28 @@ namespace EchoLogyxErp.Accounting.Web
             }
         }
 
-        private AppUser ReadModalFields(long actorId, bool isNew)
+        private void BindModalCompanies(string selectedCompanyId)
+        {
+            ddlCompany.Items.Clear();
+            ddlCompany.Items.Add(new ListItem("-- Select company --", string.Empty));
+            foreach (var company in CompanyService.GetCompanies())
+            {
+                ddlCompany.Items.Add(new ListItem(
+                    string.Format("{0} — {1}", company.CompanyCode, company.CompanyName),
+                    company.CompanyId.ToString()));
+            }
+
+            if (!string.IsNullOrEmpty(selectedCompanyId))
+            {
+                var item = ddlCompany.Items.FindByValue(selectedCompanyId);
+                if (item != null)
+                {
+                    ddlCompany.SelectedValue = selectedCompanyId;
+                }
+            }
+        }
+
+        private AppUser ReadModalFields(long actorId, long companyId, bool isNew)
         {
             long.TryParse(hfUserId.Value, out var id);
             long.TryParse(hfCreatedBy.Value, out var createdBy);
@@ -163,6 +197,7 @@ namespace EchoLogyxErp.Accounting.Web
                 DisplayName = txtDisplayName.Text.Trim(),
                 Email = NullIfEmpty(txtEmail.Text),
                 RoleId = roleId,
+                CompanyId = companyId,
                 IsActive = chkIsActive.Checked,
                 CreatedBy = isNew ? actorId : createdBy,
                 UpdatedBy = actorId
@@ -192,6 +227,10 @@ namespace EchoLogyxErp.Accounting.Web
             chkIsActive.Checked = true;
             chkResetPassword.Checked = false;
             ddlRole.SelectedIndex = 0;
+            if (ddlCompany.Items.Count > 0)
+            {
+                ddlCompany.SelectedIndex = 0;
+            }
         }
 
         private void ConfigurePasswordPanels(bool isNew)

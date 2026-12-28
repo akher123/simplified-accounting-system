@@ -62,6 +62,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             parameters.Add("@Email", user.Email);
             parameters.Add("@PasswordHash", user.PasswordHash);
             parameters.Add("@RoleId", user.RoleId);
+            parameters.Add("@CompanyId", user.CompanyId);
             parameters.Add("@IsActive", user.IsActive);
             parameters.Add("@CreatedBy", user.CreatedBy);
             parameters.Add("@UserId", dbType: DbType.Int64, direction: ParameterDirection.Output);
@@ -84,6 +85,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             parameters.Add("@PasswordHash", user.PasswordHash);
             parameters.Add("@UpdatePassword", updatePassword);
             parameters.Add("@RoleId", user.RoleId);
+            parameters.Add("@CompanyId", user.CompanyId);
             parameters.Add("@IsActive", user.IsActive);
             parameters.Add("@UpdatedBy", user.UpdatedBy);
             parameters.Add("@Success", dbType: DbType.Boolean, direction: ParameterDirection.Output);

@@ -32,6 +32,7 @@
                             <Columns>
                                 <asp:BoundField DataField="UserName" HeaderText="User name" />
                                 <asp:BoundField DataField="DisplayName" HeaderText="Display name" />
+                                <asp:BoundField DataField="CompanyName" HeaderText="Company" />
                                 <asp:BoundField DataField="RoleName" HeaderText="Role" />
                                 <asp:BoundField DataField="Email" HeaderText="Email" />
                                 <asp:TemplateField HeaderText="Active">
@@ -95,6 +96,15 @@
                                 <div class="col-md-6">
                                     <asp:Label runat="server" AssociatedControlID="txtEmail" CssClass="form-label">Email</asp:Label>
                                     <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" MaxLength="256" TextMode="Email" />
+                                </div>
+                                <div class="col-md-6">
+                                    <asp:Label runat="server" AssociatedControlID="ddlCompany" CssClass="form-label">
+                                        Company <span class="text-danger">*</span>
+                                    </asp:Label>
+                                    <asp:DropDownList ID="ddlCompany" runat="server" CssClass="form-select" />
+                                    <asp:RequiredFieldValidator ID="valCompany" runat="server" ControlToValidate="ddlCompany"
+                                        InitialValue="" ValidationGroup="UserModal" CssClass="text-danger small field-validation-error" Display="Dynamic"
+                                        ErrorMessage="Company is required." />
                                 </div>
                                 <div class="col-md-6">
                                     <asp:Label runat="server" AssociatedControlID="ddlRole" CssClass="form-label">
