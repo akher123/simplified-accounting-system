@@ -1,0 +1,84 @@
+/* Scoped to Suppliers page — overrides Site.css max-width on inputs */
+
+.supplier-page input,
+.supplier-page select,
+.supplier-page textarea {
+    max-width: none;
+}
+
+.supplier-page-header {
+    margin-bottom: 1.25rem;
+}
+
+.supplier-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+}
+
+.supplier-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.supplier-lead {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.supplier-toolbar {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.supplier-card {
+    border: 1px solid #dee2e6;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.04);
+}
+
+.supplier-card .table {
+    margin-bottom: 0;
+}
+
+.supplier-modal-header {
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 1rem;
+}
+
+.supplier-modal-subtitle {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin: 0.25rem 0 0;
+    font-weight: normal;
+}
+
+.supplier-form-section {
+    margin-bottom: 1.25rem;
+}
+
+.supplier-form-section:last-child {
+    margin-bottom: 0;
+}
+
+.supplier-section-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid #eee;
+}
+
+.supplier-page .field-validation-error {
+    display: block;
+    margin-top: 0.25rem;
+}
