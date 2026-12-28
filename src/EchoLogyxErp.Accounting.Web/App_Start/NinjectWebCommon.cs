@@ -80,6 +80,8 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
                 .InRequestScope()
                 .WithConstructorArgument("connectionString", connectionString);
 
+            kernel.Bind<ICompanyRepository>().To<CompanyRepository>().InRequestScope();
+            kernel.Bind<ICompanyService>().To<CompanyService>().InRequestScope();
             kernel.Bind<ISupplierRepository>().To<SupplierRepository>().InRequestScope();
             kernel.Bind<ISupplierService>().To<SupplierService>().InRequestScope();
         }
