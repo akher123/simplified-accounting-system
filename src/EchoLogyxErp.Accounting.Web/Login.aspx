@@ -1,0 +1,38 @@
+<%@ Page Title="Sign in" Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="EchoLogyxErp.Accounting.Web.Login" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in - EchoLogyx ERP</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
+    <link href="~/Content/login.css" rel="stylesheet" runat="server" />
+</head>
+<body class="login-body">
+    <form id="form1" runat="server" class="login-form-wrap">
+        <div class="login-card card shadow">
+            <div class="card-body p-4">
+                <p class="login-eyebrow text-muted mb-1">EchoLogyx Accounting</p>
+                <h1 class="h4 mb-3">Sign in</h1>
+                <asp:Label ID="lblError" runat="server" CssClass="alert alert-danger d-block" Visible="false" />
+
+                <div class="mb-3">
+                    <asp:Label runat="server" AssociatedControlID="txtUserName" CssClass="form-label">User name</asp:Label>
+                    <asp:TextBox ID="txtUserName" runat="server" CssClass="form-control" autocomplete="username" />
+                    <asp:RequiredFieldValidator ID="valUserName" runat="server" ControlToValidate="txtUserName"
+                        CssClass="text-danger small" Display="Dynamic" ErrorMessage="User name is required." />
+                </div>
+                <div class="mb-3">
+                    <asp:Label runat="server" AssociatedControlID="txtPassword" CssClass="form-label">Password</asp:Label>
+                    <asp:TextBox ID="txtPassword" runat="server" CssClass="form-control" TextMode="Password" autocomplete="current-password" />
+                    <asp:RequiredFieldValidator ID="valPassword" runat="server" ControlToValidate="txtPassword"
+                        CssClass="text-danger small" Display="Dynamic" ErrorMessage="Password is required." />
+                </div>
+                <asp:Button ID="btnLogin" runat="server" Text="Sign in" CssClass="btn btn-primary w-100" OnClick="btnLogin_Click" />
+                <p class="small text-muted mt-3 mb-0">Demo: user <strong>admin</strong>, password <strong>Admin@123</strong></p>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

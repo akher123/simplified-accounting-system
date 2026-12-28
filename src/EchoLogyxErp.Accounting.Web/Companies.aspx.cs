@@ -3,15 +3,14 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Data.Entities;
 using EchoLogyxErp.Accounting.Service.Services;
+using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Ninject;
 
 namespace EchoLogyxErp.Accounting.Web
 {
-    public partial class Companies : Page
+    public partial class Companies : SecurePage
     {
-        private const long PlaceholderUserId = 1;
-
         [Inject]
         public ICompanyService CompanyService { get; set; }
 
@@ -136,8 +135,8 @@ namespace EchoLogyxErp.Accounting.Web
                 Description = NullIfEmpty(txtDescription.Text),
                 Prefix = NullIfEmpty(txtPrefix.Text),
                 Address = NullIfEmpty(txtAddress.Text),
-                CreatedBy = isNew ? PlaceholderUserId : createdBy,
-                UpdatedBy = PlaceholderUserId
+                CreatedBy = isNew ? PortalContext.CurrentUser.UserId : createdBy,
+                UpdatedBy = PortalContext.CurrentUser.UserId
             };
         }
 

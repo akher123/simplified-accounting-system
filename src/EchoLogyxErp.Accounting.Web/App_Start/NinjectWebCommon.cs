@@ -84,6 +84,11 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
             kernel.Bind<ICompanyService>().To<CompanyService>().InRequestScope();
             kernel.Bind<ISupplierRepository>().To<SupplierRepository>().InRequestScope();
             kernel.Bind<ISupplierService>().To<SupplierService>().InRequestScope();
+            kernel.Bind<IRoleRepository>().To<RoleRepository>().InRequestScope();
+            kernel.Bind<IUserRepository>().To<UserRepository>().InRequestScope();
+            kernel.Bind<IRoleService>().To<RoleService>().InRequestScope();
+            kernel.Bind<IUserService>().To<UserService>().InRequestScope();
+            kernel.Bind<IAuthService>().To<AuthService>().InRequestScope();
         }
     }
 }

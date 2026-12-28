@@ -8,7 +8,7 @@ using Ninject;
 
 namespace EchoLogyxErp.Accounting.Web
 {
-    public partial class Suppliers : Page
+    public partial class Suppliers : SecurePage
     {
         [Inject]
         public ISupplierService SupplierService { get; set; }

@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 
 namespace EchoLogyxErp.Accounting.Web
 {
-    public partial class Contact : Page
+    public partial class Contact : SecurePage
     {
         protected void Page_Load(object sender, EventArgs e)
         {

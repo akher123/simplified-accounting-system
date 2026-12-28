@@ -17,4 +17,20 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string UpdateSupplier = "[accounting].UpdateSupplier";
         public const string DeleteSupplier = "[accounting].DeleteSupplier";
     }
+
+    internal static class RoleStoredProcedures
+    {
+        public const string GetRoles = "[accounting].GetRoles";
+        public const string GetRoleById = "[accounting].GetRoleById";
+    }
+
+    internal static class UserStoredProcedures
+    {
+        public const string GetUsers = "[accounting].GetUsers";
+        public const string GetUserById = "[accounting].GetUserById";
+        public const string GetUserByUserName = "[accounting].GetUserByUserName";
+        public const string CreateUser = "[accounting].CreateUser";
+        public const string UpdateUser = "[accounting].UpdateUser";
+        public const string UpdateUserLastLogin = "[accounting].UpdateUserLastLogin";
+    }
 }

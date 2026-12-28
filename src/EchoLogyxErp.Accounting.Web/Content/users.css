@@ -1,0 +1,35 @@
+.user-page-header {
+    margin-bottom: 1.5rem;
+}
+
+.user-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+}
+
+.user-title {
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.user-lead {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.user-card {
+    border: 0;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+}
+
+.user-modal-header {
+    border-bottom: 1px solid #e9ecef;
+}
+
+.user-modal-subtitle {
+    font-size: 0.875rem;
+    color: #6c757d;
+}

@@ -1,2 +1,57 @@
-# simplified-accounting-system
-Develop a simplified Accounts &amp; Finance module focusing on Supplier Bill Management, Accounting Voucher  Management, Payment Processing, and Financial Reporting. 
+# Simplified Accounting System
+
+Accounts & Finance module (supplier bills, vouchers, payments, RDLC reporting) — assignment work in progress.
+
+## Technologies (Web Forms stack)
+
+- ASP.NET Web Forms (.NET Framework 4.7.2)
+- SQL Server, Dapper, stored procedures
+- Ninject, Bootstrap 5
+
+ASP.NET Core REST API will be added separately for workflow endpoints; **user login and user master data use Web Forms + session**, not the Core API.
+
+## Database setup
+
+1. Create/use database **EchoLogyxErp** (see `src/EchoLogyxErp.Accounting.Web/Web.config` connection string `EchoLogyxErpAccounting`).
+2. Run scripts in order:
+   - `src/Database/Scripts/Company/00_CreateSchema_Accounting.sql`
+   - `src/Database/Scripts/Company/01_CreateTable_Company.sql` (optional, for companies)
+   - `src/Database/Scripts/Company/02_StoredProcedures_Company.sql`
+   - `src/Database/Scripts/Supplier/01_CreateTable_Supplier.sql` (optional)
+   - `src/Database/Scripts/Supplier/02_StoredProcedures_Supplier.sql`
+   - `src/Database/Scripts/UserManagement/01_CreateTable_Role.sql`
+   - `src/Database/Scripts/UserManagement/02_CreateTable_AppUser.sql`
+   - `src/Database/Scripts/UserManagement/03_StoredProcedures_UserManagement.sql`
+   - `src/Database/Scripts/UserManagement/04_Seed_RolesAndUsers.sql`
+
+### Demo users (password for all: `Admin@123`)
+
+| User name   | Role |
+|------------|------|
+| admin      | System Administrator |
+| preparer1  | Bill Preparer |
+| exec1      | Accountant Executive |
+| clerk1     | Voucher Clerk |
+| senior1    | Accountant Senior Executive |
+| manager1   | Account Manager |
+
+## Run the Web application
+
+1. Open `src/EchoLogyxErp.slnx` in Visual Studio.
+2. Restore NuGet packages for `EchoLogyxErp.Accounting.Web`.
+3. Set **EchoLogyxErp.Accounting.Web** as startup project and run (IIS Express).
+4. Browse to **Login** — unauthenticated requests redirect to `Login.aspx`.
+5. Sign in as `admin` to manage users under **Users**.
+
+## User management implementation
+
+- **Auth:** Session-based `PortalUser` in `EchoLogyxErp.Accounting.Shared` (`SessionManager` / `PortalContext`).
+- **Security:** `SecurePage` requires login; `AdminPage` requires role `SYS_ADMIN`.
+- **Passwords:** PBKDF2 hashing in `EchoLogyxErp.Accounting.Service.Security.PasswordHasher`.
+- **Audit:** Company create/update uses the signed-in user id for `CreatedBy` / `UpdatedBy`.
+
+## Assumptions
+
+- Demo passwords and single role per user.
+- Roles are seeded; admins assign users to roles via **Users** screen.
+- Inactive users cannot sign in.

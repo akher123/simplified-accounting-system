@@ -55,12 +55,16 @@
   <ItemGroup>
     <Compile Include="Context\ApplicationDbContext.cs" />
     <Compile Include="Context\IApplicationDbContext.cs" />
+    <Compile Include="Entities\AppUser.cs" />
     <Compile Include="Entities\Company.cs" />
+    <Compile Include="Entities\Role.cs" />
     <Compile Include="Entities\Supplier.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositry\CompanyRepository.cs" />
+    <Compile Include="Repositry\RoleRepository.cs" />
     <Compile Include="Repositry\StoredProcedures.cs" />
     <Compile Include="Repositry\SupplierRepository.cs" />
+    <Compile Include="Repositry\UserRepository.cs" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
