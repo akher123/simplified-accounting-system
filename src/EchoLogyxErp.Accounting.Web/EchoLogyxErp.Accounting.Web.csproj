@@ -196,6 +196,7 @@
     <Content Include="Scripts\js\users-modal.js" />
     <Content Include="Scripts\js\erp-loading.js" />
     <Content Include="Scripts\js\erp-sidebar.js" />
+    <Content Include="Scripts\js\erp-nav-tree.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />

@@ -64,45 +64,106 @@ namespace EchoLogyxErp.Accounting.Web
             var current = GetNormalizedPath();
             var sb = new StringBuilder();
 
-            AppendSection(sb, "Overview");
-            AppendNavLink(sb, "Dashboard", ResolveUrl("~/"), IsActive(current, "default.aspx", "/"), false);
+            var adminActive = IsActive(current, "users", "costcenters");
 
-            AppendSection(sb, "Master setup");
-            AppendNavLink(sb, "Companies", ResolveUrl("~/Companies"), IsActive(current, "companies"), false);
-            AppendNavLink(sb, "Suppliers", ResolveUrl("~/Suppliers"), IsActive(current, "suppliers"), false);
-            AppendNavLink(sb, "Voucher types", ResolveUrl("~/VoucherTypes"), IsActive(current, "vouchertypes"), false);
-            AppendNavLink(sb, "Currencies", ResolveUrl("~/Currencies"), IsActive(current, "currencies"), false);
-            AppendNavLink(sb, "Payment modes", ResolveUrl("~/PaymentModes"), IsActive(current, "paymentmodes"), false);
-            AppendNavLink(sb, "Voucher payment mapping", ResolveUrl("~/VoucherPaymentModes"), IsActive(current, "voucherpaymentmodes"), false);
+            AppendNavTreeStart(sb);
+
+            AppendNavTreeLink(sb, "Dashboard", ResolveUrl("~/"), IsActive(current, "default.aspx", "/"), false);
+
+            AppendNavGroupStart(sb, "master-setup", "Master setup", expanded: true);
+            AppendNavTreeLink(sb, "Companies", ResolveUrl("~/Companies"), IsActive(current, "companies"), false);
+            AppendNavTreeLink(sb, "Suppliers", ResolveUrl("~/Suppliers"), IsActive(current, "suppliers"), false);
+            AppendNavTreeLink(sb, "Voucher types", ResolveUrl("~/VoucherTypes"), IsActive(current, "vouchertypes"), false);
+            AppendNavTreeLink(sb, "Currencies", ResolveUrl("~/Currencies"), IsActive(current, "currencies"), false);
+            AppendNavTreeLink(sb, "Payment modes", ResolveUrl("~/PaymentModes"), IsActive(current, "paymentmodes"), false);
+            AppendNavTreeLink(sb, "Voucher payment mapping", ResolveUrl("~/VoucherPaymentModes"), IsActive(current, "voucherpaymentmodes"), false);
+            AppendNavGroupEnd(sb);
+
             if (isAdmin)
             {
-                AppendNavLink(sb, "Users", ResolveUrl("~/Users"), IsActive(current, "users"), false);
-                AppendNavLink(sb, "Cost centers", ResolveUrl("~/CostCenters"), IsActive(current, "costcenters"), false);
+                AppendNavGroupStart(sb, "administration", "Administration", expanded: adminActive);
+                AppendNavTreeLink(sb, "Users", ResolveUrl("~/Users"), IsActive(current, "users"), false);
+                AppendNavTreeLink(sb, "Cost centers", ResolveUrl("~/CostCenters"), IsActive(current, "costcenters"), false);
+                AppendNavGroupEnd(sb);
             }
 
-            AppendSection(sb, "Operations");
-            // Future: role-filter e.g. BILL_PREPARER for supplier bills only.
-            AppendNavLink(sb, "Supplier bills", "#", false, true, "Bill creation and submission");
-            AppendNavLink(sb, "Bill verification", "#", false, true, "Accountant Executive review");
-            AppendNavLink(sb, "Accounting vouchers", "#", false, true, "Double-entry vouchers");
-            AppendNavLink(sb, "Voucher approval", "#", false, true, "Senior executive approval");
-            AppendNavLink(sb, "Supplier payments", "#", false, true, "Payment processing");
+            AppendNavGroupStart(sb, "operations", "Operations", expanded: false);
+            AppendNavTreeLink(sb, "Supplier bills", "#", false, true, "Bill creation and submission");
+            AppendNavTreeLink(sb, "Bill verification", "#", false, true, "Accountant Executive review");
+            AppendNavTreeLink(sb, "Accounting vouchers", "#", false, true, "Double-entry vouchers");
+            AppendNavTreeLink(sb, "Voucher approval", "#", false, true, "Senior executive approval");
+            AppendNavTreeLink(sb, "Supplier payments", "#", false, true, "Payment processing");
+            AppendNavGroupEnd(sb);
 
-            AppendSection(sb, "Reports (RDLC)");
-            AppendNavLink(sb, "Supplier ledger", "#", false, true, "Supplier ledger statement");
-            AppendNavLink(sb, "AP aging", "#", false, true, "Accounts payable aging");
-            AppendNavLink(sb, "General ledger", "#", false, true, "General ledger report");
-            AppendNavLink(sb, "Trial balance", "#", false, true, "Trial balance");
-            AppendNavLink(sb, "Payment register", "#", false, true, "Supplier payment register");
+            AppendNavGroupStart(sb, "reports", "Reports", expanded: false);
+            AppendNavTreeLink(sb, "Supplier ledger", "#", false, true, "Supplier ledger statement");
+            AppendNavTreeLink(sb, "AP aging", "#", false, true, "Accounts payable aging");
+            AppendNavTreeLink(sb, "General ledger", "#", false, true, "General ledger report");
+            AppendNavTreeLink(sb, "Trial balance", "#", false, true, "Trial balance");
+            AppendNavTreeLink(sb, "Payment register", "#", false, true, "Supplier payment register");
+            AppendNavGroupEnd(sb);
+
+            AppendNavTreeEnd(sb);
 
             return sb.ToString();
         }
 
-        private static void AppendSection(StringBuilder sb, string label)
+        private static void AppendNavTreeStart(StringBuilder sb)
         {
-            sb.Append("<p class=\"erp-nav-section-label\">");
+            sb.Append("<ul class=\"erp-nav-tree\">");
+        }
+
+        private static void AppendNavTreeEnd(StringBuilder sb)
+        {
+            sb.Append("</ul>");
+        }
+
+        private static void AppendNavTreeLink(
+            StringBuilder sb,
+            string text,
+            string href,
+            bool active,
+            bool disabled = false,
+            string title = null)
+        {
+            sb.Append("<li class=\"erp-nav-tree-item\">");
+            AppendNavLink(sb, text, href, active, disabled, title);
+            sb.Append("</li>");
+        }
+
+        private static void AppendNavGroupStart(StringBuilder sb, string groupId, string label, bool expanded)
+        {
+            var expandedAttr = expanded ? "true" : "false";
+            var collapsedClass = expanded ? string.Empty : " erp-nav-group-collapsed";
+
+            sb.Append("<li class=\"erp-nav-group");
+            sb.Append(collapsedClass);
+            sb.Append("\" data-nav-group=\"");
+            sb.Append(HttpUtility.HtmlAttributeEncode(groupId));
+            sb.Append("\">");
+
+            sb.Append("<button type=\"button\" class=\"erp-nav-group-toggle\" data-nav-group=\"");
+            sb.Append(HttpUtility.HtmlAttributeEncode(groupId));
+            sb.Append("\" aria-expanded=\"");
+            sb.Append(expandedAttr);
+            sb.Append("\" aria-controls=\"erp-nav-group-");
+            sb.Append(HttpUtility.HtmlAttributeEncode(groupId));
+            sb.Append("\">");
+
+            sb.Append("<span class=\"erp-nav-group-label\">");
             sb.Append(HttpUtility.HtmlEncode(label));
-            sb.Append("</p>");
+            sb.Append("</span>");
+            sb.Append("<span class=\"erp-nav-chevron\" aria-hidden=\"true\"></span>");
+            sb.Append("</button>");
+
+            sb.Append("<ul class=\"erp-nav-group-items\" id=\"erp-nav-group-");
+            sb.Append(HttpUtility.HtmlAttributeEncode(groupId));
+            sb.Append("\">");
+        }
+
+        private static void AppendNavGroupEnd(StringBuilder sb)
+        {
+            sb.Append("</ul></li>");
         }
 
         private static void AppendNavLink(

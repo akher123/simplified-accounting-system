@@ -128,6 +128,7 @@
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
     <script src="<%= ResolveUrl("~/Scripts/js/erp-sidebar.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/js/erp-nav-tree.js") %>"></script>
     <script src="<%= ResolveUrl("~/Scripts/js/erp-loading.js") %>"></script>
 </body>
 </html>
