@@ -104,6 +104,11 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string GetPendingBillVouchers = "[accounting].GetPendingBillVouchers";
     }
 
+    internal static class ReportStoredProcedures
+    {
+        public const string GetTrialBalanceReport = "[accounting].GetTrialBalanceReport";
+    }
+
     internal static class ChartOfAccountStoredProcedures
     {
         public const string GetAccountCategories = "[accounting].GetAccountCategories";

@@ -13,7 +13,8 @@ namespace EchoLogyxErp.Accounting.Web
     {
         void Application_Start(object sender, EventArgs e)
         {
-            // Code that runs on application startup
+            SqlServerTypes.Utilities.LoadNativeAssemblies(Server.MapPath("~/bin"));
+
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }

@@ -90,6 +90,7 @@
     <Compile Include="Repositry\VoucherRepository.cs" />
     <Compile Include="Repositry\VoucherTypeRepository.cs" />
     <Compile Include="Repositry\PaymentModeRepository.cs" />
+    <Compile Include="Repositry\TrialBalanceReportRepository.cs" />
     <Compile Include="Repositry\VoucherTypePaymentModeRepository.cs" />
   </ItemGroup>
   <ItemGroup>

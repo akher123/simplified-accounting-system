@@ -29,6 +29,7 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/Voucher/01_CreateTables_Voucher.sql`
    - `src/Database/Scripts/Voucher/02_StoredProcedures_Voucher.sql`
    - `src/Database/Scripts/Voucher/03_Seed_VoucherTypes.sql` (if BV/CP/CR types are not already present)
+   - `src/Database/Scripts/Reports/01_StoredProcedure_TrialBalanceReport.sql` (trial balance RDLC data)
 
 ### Demo users (password for all: `Admin@123`)
 

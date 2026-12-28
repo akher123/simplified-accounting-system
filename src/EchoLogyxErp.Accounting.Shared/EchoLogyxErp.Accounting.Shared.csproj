@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\ChartOfAccountTreeNode.cs" />
+    <Compile Include="Models\TrialBalanceReportRow.cs" />
     <Compile Include="Models\VoucherModels.cs" />
     <Compile Include="Helper\SessionHelper\HttpContextHelper.cs" />
     <Compile Include="Helper\SessionHelper\PortalContext.cs" />
