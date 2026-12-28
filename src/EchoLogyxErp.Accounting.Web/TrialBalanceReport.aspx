@@ -5,11 +5,11 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-    <div class="tb-page">
-        <header class="mb-4">
-            <p class="text-muted small mb-1">Reports</p>
-            <h1 class="h3 mb-1">Trial balance</h1>
-            <p class="text-muted mb-0">Choose a period for your signed-in company, then preview the report below.</p>
+    <div class="erp-page">
+        <header class="erp-page-header">
+            <p class="erp-page-kicker">Reports</p>
+            <h1 class="erp-page-title">Trial balance</h1>
+            <p class="erp-page-lead">Choose a period for your signed-in company, then preview the report below.</p>
         </header>
 
         <asp:Label ID="lblMessage" runat="server" CssClass="alert alert-warning d-block" Visible="false" />

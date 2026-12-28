@@ -2,21 +2,19 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-<link href="<%= ResolveUrl("~/Content/payment-modes.css") %>" rel="stylesheet" />
-
-<div class="payment-mode-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upPaymentModes" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="payment-mode-page-header">
-                <p class="payment-mode-eyebrow">Master setup</p>
-                <h1 class="payment-mode-title">Payment modes</h1>
-                <p class="payment-mode-lead">Define how payments are made (cash, cheque, bank, etc.) per company.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Master setup</p>
+                <h1 class="erp-page-title">Payment modes</h1>
+                <p class="erp-page-lead">Define how payments are made (cash, cheque, bank, etc.) per company.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="payment-mode-toolbar d-flex flex-wrap align-items-end gap-3">
+            <div class="erp-toolbar d-flex flex-wrap align-items-end gap-3">
                 <div class="flex-grow-1">
                     <asp:Label runat="server" AssociatedControlID="ddlFilterCompany" CssClass="form-label">Company</asp:Label>
                     <asp:DropDownList ID="ddlFilterCompany" runat="server" CssClass="form-select"
@@ -27,7 +25,7 @@
                     OnClick="btnAdd_Click" CausesValidation="false" />
             </div>
 
-            <div class="card payment-mode-card">
+            <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvPaymentModes" runat="server"
@@ -65,7 +63,7 @@
                                 <h5 class="modal-title mb-0" id="paymentModeModalLabel">
                                     <asp:Label ID="lblModalTitle" runat="server" Text="Add payment mode" />
                                 </h5>
-                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="payment-mode-modal-subtitle d-block"
+                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="erp-modal-subtitle d-block"
                                     Text="Select company and enter mode details." />
                             </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -77,8 +75,8 @@
                                 CssClass="alert alert-danger mb-3" ValidationGroup="PaymentModeModal"
                                 HeaderText="Please fix the following:" />
 
-                            <div class="payment-mode-form-section">
-                                <h6 class="payment-mode-section-title">Company</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Company</h6>
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <asp:Label runat="server" AssociatedControlID="ddlModalCompany" CssClass="form-label">
@@ -93,8 +91,8 @@
                                 </div>
                             </div>
 
-                            <div class="payment-mode-form-section">
-                                <h6 class="payment-mode-section-title">Details</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Details</h6>
                                 <div class="row g-3">
                                     <div class="col-md-4">
                                         <asp:Label runat="server" AssociatedControlID="txtModeCode" CssClass="form-label">

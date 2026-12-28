@@ -4,19 +4,19 @@
 
 <link href="<%= ResolveUrl("~/Content/voucher-payment-modes.css") %>" rel="stylesheet" />
 
-<div class="vpm-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upVoucherPaymentModes" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="vpm-page-header">
-                <p class="vpm-eyebrow">Master setup</p>
-                <h1 class="vpm-title">Voucher payment mapping</h1>
-                <p class="vpm-lead">Choose which payment modes are allowed for each voucher type within a company.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Master setup</p>
+                <h1 class="erp-page-title">Voucher payment mapping</h1>
+                <p class="erp-page-lead">Choose which payment modes are allowed for each voucher type within a company.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="vpm-toolbar">
+            <div class="erp-toolbar d-flex flex-wrap align-items-end gap-3">
                 <div class="row g-3 align-items-end">
                     <div class="col-md-6">
                         <asp:Label runat="server" AssociatedControlID="ddlFilterCompany" CssClass="form-label">Company</asp:Label>
@@ -33,7 +33,7 @@
                 </div>
             </div>
 
-            <div class="card vpm-card mb-3">
+            <div class="card mb-3">
                 <div class="card-body">
                     <p class="text-muted small mb-3">
                         Checked payment modes will be available when posting the selected voucher type for this company.
@@ -60,7 +60,7 @@
                 </div>
             </div>
 
-            <div class="card vpm-card">
+            <div class="card">
                 <div class="card-header bg-white">
                     <h2 class="h6 mb-0">Current mappings (this company)</h2>
                 </div>

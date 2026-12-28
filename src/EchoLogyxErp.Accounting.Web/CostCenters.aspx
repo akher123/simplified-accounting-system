@@ -2,21 +2,19 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-<link href="<%= ResolveUrl("~/Content/cost-centers.css") %>" rel="stylesheet" />
-
-<div class="cost-center-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upCostCenters" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="cost-center-page-header">
-                <p class="cost-center-eyebrow">Administration</p>
-                <h1 class="cost-center-title">Cost centers</h1>
-                <p class="cost-center-lead">Manage cost centers and assign them to groups within each company.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Administration</p>
+                <h1 class="erp-page-title">Cost centers</h1>
+                <p class="erp-page-lead">Manage cost centers and assign them to groups within each company.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="cost-center-toolbar d-flex flex-wrap align-items-end gap-3">
+            <div class="erp-toolbar d-flex flex-wrap align-items-end gap-3">
                 <div class="flex-grow-1">
                     <asp:Label runat="server" AssociatedControlID="ddlFilterCompany" CssClass="form-label">Company</asp:Label>
                     <asp:DropDownList ID="ddlFilterCompany" runat="server" CssClass="form-select"
@@ -27,7 +25,7 @@
                     OnClick="btnAdd_Click" CausesValidation="false" />
             </div>
 
-            <div class="card cost-center-card">
+            <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvCostCenters" runat="server"
@@ -65,7 +63,7 @@
                                 <h5 class="modal-title mb-0" id="costCenterModalLabel">
                                     <asp:Label ID="lblModalTitle" runat="server" Text="Add cost center" />
                                 </h5>
-                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="cost-center-modal-subtitle d-block"
+                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="erp-modal-subtitle d-block"
                                     Text="Select company and group, then enter the cost center name." />
                             </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -77,8 +75,8 @@
                                 CssClass="alert alert-danger mb-3" ValidationGroup="CostCenterModal"
                                 HeaderText="Please fix the following:" />
 
-                            <div class="cost-center-form-section">
-                                <h6 class="cost-center-section-title">Assignment</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Assignment</h6>
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <asp:Label runat="server" AssociatedControlID="ddlModalCompany" CssClass="form-label">
@@ -105,8 +103,8 @@
                                 </div>
                             </div>
 
-                            <div class="cost-center-form-section">
-                                <h6 class="cost-center-section-title">Details</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Details</h6>
                                 <div class="row g-3">
                                     <div class="col-md-4">
                                         <asp:Label runat="server" AssociatedControlID="txtCostCenterCode" CssClass="form-label">Code</asp:Label>

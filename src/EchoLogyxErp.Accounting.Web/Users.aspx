@@ -2,26 +2,24 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-<link href="<%= ResolveUrl("~/Content/users.css") %>" rel="stylesheet" />
-
-<div class="user-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upUsers" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="user-page-header">
-                <p class="user-eyebrow">Administration</p>
-                <h1 class="user-title">Users</h1>
-                <p class="user-lead">Manage application accounts and roles.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Administration</p>
+                <h1 class="erp-page-title">Users</h1>
+                <p class="erp-page-lead">Manage application accounts and roles.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="user-toolbar d-flex flex-wrap align-items-center gap-3">
+            <div class="erp-toolbar d-flex flex-wrap align-items-center gap-3">
                 <asp:Button ID="btnAdd" runat="server" Text="Add user" CssClass="btn btn-primary ms-auto"
                     OnClick="btnAdd_Click" CausesValidation="false" />
             </div>
 
-            <div class="card user-card">
+            <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvUsers" runat="server"
@@ -61,7 +59,7 @@
                                 <h5 class="modal-title mb-0" id="userModalLabel">
                                     <asp:Label ID="lblModalTitle" runat="server" Text="Add user" />
                                 </h5>
-                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="user-modal-subtitle d-block"
+                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="erp-modal-subtitle d-block"
                                     Text="Enter account details and assign a role." />
                             </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

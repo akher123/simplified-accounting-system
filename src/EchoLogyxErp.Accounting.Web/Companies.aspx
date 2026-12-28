@@ -2,26 +2,24 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-<link href="<%= ResolveUrl("~/Content/companies.css") %>" rel="stylesheet" />
-
-<div class="company-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upCompanies" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="company-page-header">
-                <p class="company-eyebrow">Organization</p>
-                <h1 class="company-title">Companies</h1>
-                <p class="company-lead">Manage legal entities and prefixes used across accounting.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Organization</p>
+                <h1 class="erp-page-title">Companies</h1>
+                <p class="erp-page-lead">Manage legal entities and prefixes used across accounting.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="company-toolbar d-flex flex-wrap align-items-center gap-3">
+            <div class="erp-toolbar">
                 <asp:Button ID="btnAdd" runat="server" Text="Add company" CssClass="btn btn-primary ms-auto"
                     OnClick="btnAdd_Click" CausesValidation="false" />
             </div>
 
-            <div class="card company-card">
+            <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvCompanies" runat="server"
@@ -59,7 +57,7 @@
                                 <h5 class="modal-title mb-0" id="companyModalLabel">
                                     <asp:Label ID="lblModalTitle" runat="server" Text="Add company" />
                                 </h5>
-                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="company-modal-subtitle d-block"
+                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="erp-modal-subtitle d-block"
                                     Text="Enter company identity and location." />
                             </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -72,8 +70,8 @@
                                 CssClass="alert alert-danger mb-3" ValidationGroup="CompanyModal"
                                 HeaderText="Please fix the following:" />
 
-                            <div class="company-form-section">
-                                <h6 class="company-section-title">Identity</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Identity</h6>
                                 <div class="row g-3">
                                     <div class="col-md-4">
                                         <asp:Label runat="server" AssociatedControlID="txtCompanyCode" CssClass="form-label">
@@ -103,8 +101,8 @@
                                 </div>
                             </div>
 
-                            <div class="company-form-section">
-                                <h6 class="company-section-title">Details</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Details</h6>
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <asp:Label runat="server" AssociatedControlID="txtDescription" CssClass="form-label">Description</asp:Label>
@@ -114,8 +112,8 @@
                                 </div>
                             </div>
 
-                            <div class="company-form-section">
-                                <h6 class="company-section-title">Location</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Location</h6>
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <asp:Label runat="server" AssociatedControlID="txtAddress" CssClass="form-label">Address</asp:Label>

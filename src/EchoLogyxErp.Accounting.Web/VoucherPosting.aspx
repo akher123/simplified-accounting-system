@@ -4,19 +4,19 @@
 
 <link href="<%= ResolveUrl("~/Content/voucher-posting.css") %>" rel="stylesheet" />
 
-<div class="vp-page">
+<div class="erp-page vp-page">
     <asp:UpdatePanel ID="upVoucherPosting" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="vp-page-header">
-                <p class="text-muted small mb-1">Operations</p>
-                <h1 class="vp-title">Voucher posting</h1>
-                <p class="vp-lead">Search the voucher list, then create or open entries in the voucher form.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Operations</p>
+                <h1 class="erp-page-title">Voucher posting</h1>
+                <p class="erp-page-lead">Search the voucher list, then create or open entries in the voucher form.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="card vp-card vp-list-card">
+            <div class="card vp-list-card">
                 <div class="card-header vp-card-caption d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <h2 class="h6 mb-0">Voucher list</h2>
                     <div class="d-flex flex-wrap align-items-end gap-2">

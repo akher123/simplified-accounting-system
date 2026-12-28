@@ -2,26 +2,24 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-<link href="<%= ResolveUrl("~/Content/voucher-types.css") %>" rel="stylesheet" />
-
-<div class="voucher-type-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upVoucherTypes" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="voucher-type-page-header">
-                <p class="voucher-type-eyebrow">Master setup</p>
-                <h1 class="voucher-type-title">Voucher types</h1>
-                <p class="voucher-type-lead">Define voucher categories used in accounting entries.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Master setup</p>
+                <h1 class="erp-page-title">Voucher types</h1>
+                <p class="erp-page-lead">Define voucher categories used in accounting entries.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="voucher-type-toolbar d-flex flex-wrap align-items-center gap-3">
+            <div class="erp-toolbar d-flex flex-wrap align-items-center gap-3">
                 <asp:Button ID="btnAdd" runat="server" Text="Add voucher type" CssClass="btn btn-primary ms-auto"
                     OnClick="btnAdd_Click" CausesValidation="false" />
             </div>
 
-            <div class="card voucher-type-card">
+            <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvVoucherTypes" runat="server"
@@ -58,7 +56,7 @@
                                 <h5 class="modal-title mb-0" id="voucherTypeModalLabel">
                                     <asp:Label ID="lblModalTitle" runat="server" Text="Add voucher type" />
                                 </h5>
-                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="voucher-type-modal-subtitle d-block"
+                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="erp-modal-subtitle d-block"
                                     Text="Enter type code, name, and optional remarks." />
                             </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -70,8 +68,8 @@
                                 CssClass="alert alert-danger mb-3" ValidationGroup="VoucherTypeModal"
                                 HeaderText="Please fix the following:" />
 
-                            <div class="voucher-type-form-section">
-                                <h6 class="voucher-type-section-title">Identity</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Identity</h6>
                                 <div class="row g-3">
                                     <div class="col-md-4">
                                         <asp:Label runat="server" AssociatedControlID="txtTypeCode" CssClass="form-label">
@@ -96,8 +94,8 @@
                                 </div>
                             </div>
 
-                            <div class="voucher-type-form-section">
-                                <h6 class="voucher-type-section-title">Details</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Details</h6>
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <asp:Label runat="server" AssociatedControlID="txtRemarks" CssClass="form-label">Remarks</asp:Label>

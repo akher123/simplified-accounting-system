@@ -11,7 +11,7 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 var user = PortalContext.CurrentUser;
                 litWelcomeName.Text = user?.DisplayName ?? "User";
-                phAdminCard.Visible = PortalContext.IsInRole(RoleCodes.SystemAdmin);
+                phAdminRow.Visible = PortalContext.IsInRole(RoleCodes.SystemAdmin);
             }
         }
     }

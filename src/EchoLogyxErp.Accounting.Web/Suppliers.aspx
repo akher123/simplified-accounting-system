@@ -2,21 +2,19 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-<link href="<%= ResolveUrl("~/Content/suppliers.css") %>" rel="stylesheet" />
-
-<div class="supplier-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upSuppliers" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="supplier-page-header">
-                <p class="supplier-eyebrow">Purchasing</p>
-                <h1 class="supplier-title">Suppliers</h1>
-                <p class="supplier-lead">Manage vendor contacts and locations used in purchasing.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Purchasing</p>
+                <h1 class="erp-page-title">Suppliers</h1>
+                <p class="erp-page-lead">Manage vendor contacts and locations used in purchasing.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="supplier-toolbar d-flex flex-wrap align-items-center gap-3">
+            <div class="erp-toolbar d-flex flex-wrap align-items-center gap-3">
                 <div class="form-check mb-0">
                     <asp:CheckBox ID="chkIncludeInactive" runat="server" CssClass="form-check-input"
                         AutoPostBack="true" OnCheckedChanged="chkIncludeInactive_CheckedChanged" />
@@ -26,7 +24,7 @@
                     OnClick="btnAdd_Click" CausesValidation="false" />
             </div>
 
-            <div class="card supplier-card">
+            <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvSuppliers" runat="server"
@@ -65,7 +63,7 @@
                                 <h5 class="modal-title mb-0" id="supplierModalLabel">
                                     <asp:Label ID="lblModalTitle" runat="server" Text="Add supplier" />
                                 </h5>
-                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="supplier-modal-subtitle d-block"
+                                <asp:Label ID="lblModalSubtitle" runat="server" CssClass="erp-modal-subtitle d-block"
                                     Text="Enter company and contact details." />
                             </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -77,8 +75,8 @@
                                 CssClass="alert alert-danger mb-3" ValidationGroup="SupplierModal"
                                 HeaderText="Please fix the following:" />
 
-                            <div class="supplier-form-section">
-                                <h6 class="supplier-section-title">Company</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Company</h6>
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <asp:Label runat="server" AssociatedControlID="txtSupplierName" CssClass="form-label">
@@ -93,8 +91,8 @@
                                 </div>
                             </div>
 
-                            <div class="supplier-form-section">
-                                <h6 class="supplier-section-title">Contact</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Contact</h6>
                                 <div class="row g-3">
                                     <div class="col-md-6">
                                         <asp:Label runat="server" AssociatedControlID="txtContactPerson" CssClass="form-label">Contact person</asp:Label>
@@ -118,8 +116,8 @@
                                 </div>
                             </div>
 
-                            <div class="supplier-form-section">
-                                <h6 class="supplier-section-title">Location</h6>
+                            <div class="erp-form-section">
+                                <h6 class="erp-section-title">Location</h6>
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <asp:Label runat="server" AssociatedControlID="txtAddress" CssClass="form-label">Street address</asp:Label>

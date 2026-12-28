@@ -4,19 +4,19 @@
 
 <link href="<%= ResolveUrl("~/Content/chart-of-accounts.css") %>" rel="stylesheet" />
 
-<div class="coa-page">
+<div class="erp-page">
     <asp:UpdatePanel ID="upChartOfAccounts" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
-            <header class="coa-page-header">
-                <p class="coa-eyebrow">Master setup</p>
-                <h1 class="coa-title">Chart of accounts</h1>
-                <p class="coa-lead">Unilayer account hierarchy: main groups, map classes, and GL heads.</p>
+            <header class="erp-page-header">
+                <p class="erp-page-kicker">Master setup</p>
+                <h1 class="erp-page-title">Chart of accounts</h1>
+                <p class="erp-page-lead">Unilayer account hierarchy: main groups, map classes, and GL heads.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
 
-            <div class="coa-toolbar d-flex flex-wrap align-items-end gap-3">
+            <div class="erp-toolbar d-flex flex-wrap align-items-end gap-3">
                 <div class="flex-grow-1">
                     <asp:Label runat="server" AssociatedControlID="ddlFilterCompany" CssClass="form-label">Company</asp:Label>
                     <asp:DropDownList ID="ddlFilterCompany" runat="server" CssClass="form-select"
@@ -37,18 +37,18 @@
 
             <div class="row g-3">
                 <div class="col-lg-6">
-                    <div class="coa-panel">
-                        <div class="coa-panel-header">Chart of accounts</div>
-                        <div class="coa-panel-body">
+                    <div class="erp-panel">
+                        <div class="erp-panel-header">Chart of accounts</div>
+                        <div class="erp-panel-body coa-panel-scroll">
                             <input type="search" id="coaTreeSearch" class="form-control coa-tree-search" placeholder="Search accounts" autocomplete="off" />
                             <div id="coaTreeHost"></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <div class="coa-panel">
-                        <div class="coa-panel-header">Account entry</div>
-                        <div class="coa-panel-body">
+                    <div class="erp-panel">
+                        <div class="erp-panel-header">Account entry</div>
+                        <div class="erp-panel-body coa-panel-scroll">
                             <div class="mb-3">
                                 <asp:Label runat="server" AssociatedControlID="txtParentCode" CssClass="form-label">Parent</asp:Label>
                                 <asp:TextBox ID="txtParentCode" runat="server" CssClass="form-control coa-form-readonly" ReadOnly="true" />

@@ -53,7 +53,9 @@ namespace EchoLogyxErp.Accounting.Web
         {
             return
                 "<div class=\"erp-brand\">" +
-                "<p class=\"erp-brand-title\">EchoLogyx ERP</p>" +
+                "<p class=\"erp-brand-title\">" +
+                "<span class=\"erp-brand-word-echo\">Echo</span><span class=\"erp-brand-word-logyx\">Logyx</span>" +
+                "<span class=\"erp-brand-title-suffix\"> ERP</span></p>" +
                 "<p class=\"erp-brand-subtitle\">Accounts &amp; Finance</p>" +
                 "</div>";
         }

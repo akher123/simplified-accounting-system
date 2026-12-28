@@ -13,11 +13,11 @@
 </head>
 <body class="login-body erp-body">
     <form id="form1" runat="server" class="login-form-wrap">
-        <div class="login-brand-panel text-center mb-3">
-            <p class="login-product-name mb-0">EchoLogyx ERP</p>
+        <div class="login-brand-panel">
+            <p class="login-product-name mb-0"><span class="erp-brand-word-echo">Echo</span><span class="erp-brand-word-logyx">Logyx</span><span class="erp-brand-title-suffix"> ERP</span></p>
             <p class="login-product-tagline">Accounts &amp; Finance</p>
         </div>
-        <div class="login-card card shadow">
+        <div class="login-card card">
             <div class="card-body p-4">
                 <h1 class="h4 mb-3">Sign in</h1>
                 <asp:Label ID="lblError" runat="server" CssClass="alert alert-danger d-block" Visible="false" />

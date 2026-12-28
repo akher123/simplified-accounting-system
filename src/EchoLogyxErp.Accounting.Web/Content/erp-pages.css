@@ -1,0 +1,90 @@
+/* Shared master-data / admin page chrome */
+
+.erp-page {
+    max-width: none;
+}
+
+.erp-page-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--erp-border);
+}
+
+.erp-page-kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--erp-text-muted);
+    margin-bottom: 0.15rem;
+}
+
+.erp-page-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.erp-page-lead {
+    font-size: 0.875rem;
+    color: var(--erp-text-muted);
+    margin-bottom: 0;
+}
+
+.erp-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius);
+}
+
+.erp-panel {
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius);
+    background: var(--erp-surface);
+    height: 100%;
+}
+
+.erp-panel-header {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--erp-border);
+    font-weight: 600;
+    font-size: 0.875rem;
+    background: var(--erp-table-header-bg);
+}
+
+.erp-panel-body {
+    padding: 0.75rem;
+}
+
+.erp-form-section {
+    margin-bottom: 1rem;
+}
+
+.erp-form-section:last-child {
+    margin-bottom: 0;
+}
+
+.erp-section-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--erp-text-muted);
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--erp-border);
+}
+
+.erp-modal-subtitle {
+    font-size: 0.875rem;
+    color: var(--erp-text-muted);
+    margin: 0.25rem 0 0;
+    font-weight: normal;
+}
+
+.erp-page .field-validation-error {
+    display: block;
+    margin-top: 0.25rem;
+}

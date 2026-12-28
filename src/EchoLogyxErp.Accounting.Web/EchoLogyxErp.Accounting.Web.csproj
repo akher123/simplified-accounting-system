@@ -187,6 +187,7 @@
     <Content Include="Content\cost-centers.css" />
     <Content Include="Content\currencies.css" />
     <Content Include="Content\erp-layout.css" />
+    <Content Include="Content\erp-pages.css" />
     <Content Include="Content\erp-loading.css" />
     <Content Include="Content\erp-theme.css" />
     <Content Include="Content\login.css" />

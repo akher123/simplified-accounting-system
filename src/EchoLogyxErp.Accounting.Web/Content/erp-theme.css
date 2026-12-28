@@ -1,26 +1,54 @@
 :root {
-    --erp-sidebar-bg: #0f172a;
-    --erp-sidebar-bg-hover: #1e293b;
-    --erp-sidebar-text: #e2e8f0;
-    --erp-sidebar-muted: #94a3b8;
-    --erp-sidebar-active: #0d9488;
-    --erp-sidebar-active-bg: rgba(13, 148, 136, 0.18);
-    --erp-accent: #0d9488;
-    --erp-accent-hover: #0f766e;
+    --erp-brand: #fa4b00;
+    --erp-accent: var(--erp-brand);
+    --erp-accent-hover: #e04400;
+    --erp-accent-active: #c93d00;
+    --erp-focus-ring: rgba(250, 75, 0, 0.28);
+    --erp-brand-soft: #fff5f1;
+    --erp-brand-soft-border: rgba(250, 75, 0, 0.15);
+
+    --erp-sidebar-bg: #fbfaf9;
+    --erp-sidebar-bg-hover: #f3f1f1;
+    --erp-sidebar-text: #0c0a09;
+    --erp-sidebar-muted: #7c6d67;
+    --erp-sidebar-active-bg: rgba(250, 75, 0, 0.08);
+    --erp-sidebar-active-border: #fa4b00;
+
     --erp-topbar-bg: #ffffff;
-    --erp-topbar-border: #e2e8f0;
-    --erp-main-bg: #f1f5f9;
+    --erp-topbar-border: #e8e4e3;
+    --erp-main-bg: #f9f9f9;
     --erp-surface: #ffffff;
-    --erp-text: #0f172a;
-    --erp-text-muted: #64748b;
-    --erp-footer-text: #94a3b8;
-    --erp-sidebar-width: 260px;
-    --erp-topbar-height: 3.5rem;
-    --erp-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --erp-border: #e8e4e3;
+    --erp-border-strong: #d8d2d0;
+
+    --erp-text: #0c0a09;
+    --erp-text-muted: #7c6d67;
+    --erp-footer-bg: #0c0a09;
+    --erp-footer-text: #f3f1f1;
+    --erp-table-header-bg: #f3f1f1;
+
+    --erp-sidebar-width: 220px;
+    --erp-topbar-height: 3rem;
+    --erp-radius: 3px;
+    --erp-font-sans: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, sans-serif;
+
+    --bs-body-font-family: var(--erp-font-sans);
+    --bs-body-font-size: 0.9375rem;
+    --bs-body-color: var(--erp-text);
+    --bs-body-bg: var(--erp-main-bg);
+    --bs-border-color: var(--erp-border);
+    --bs-border-radius: var(--erp-radius);
+    --bs-border-radius-sm: var(--erp-radius);
+    --bs-border-radius-lg: var(--erp-radius);
+    --bs-link-color: var(--erp-accent);
+    --bs-link-hover-color: var(--erp-accent-hover);
+    --bs-primary: var(--erp-accent);
+    --bs-primary-rgb: 250, 75, 0;
 }
 
 body.erp-body {
     font-family: var(--erp-font-sans);
+    font-size: 0.9375rem;
     color: var(--erp-text);
     background: var(--erp-main-bg);
 }
@@ -30,6 +58,53 @@ body.erp-body {
     --bs-btn-border-color: var(--erp-accent);
     --bs-btn-hover-bg: var(--erp-accent-hover);
     --bs-btn-hover-border-color: var(--erp-accent-hover);
-    --bs-btn-active-bg: var(--erp-accent-hover);
-    --bs-btn-active-border-color: var(--erp-accent-hover);
+    --bs-btn-active-bg: var(--erp-accent-active);
+    --bs-btn-active-border-color: var(--erp-accent-active);
+    --bs-btn-focus-shadow-rgb: 250, 75, 0;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--erp-accent);
+    --bs-btn-border-color: var(--erp-accent);
+    --bs-btn-hover-bg: var(--erp-accent);
+    --bs-btn-hover-border-color: var(--erp-accent);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--erp-accent);
+    box-shadow: 0 0 0 0.2rem var(--erp-focus-ring);
+}
+
+.erp-brand-accent {
+    color: var(--erp-brand);
+}
+
+.erp-brand-word-echo {
+    color: var(--erp-text);
+}
+
+.erp-brand-word-logyx {
+    color: var(--erp-brand);
+}
+
+.erp-brand-title-suffix {
+    color: var(--erp-text);
+    font-weight: 600;
+}
+
+.erp-content .card {
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius);
+    box-shadow: none;
+}
+
+.erp-content .table > thead {
+    --bs-table-bg: var(--erp-table-header-bg);
+}
+
+.erp-content .table > thead th {
+    border-bottom: 1px solid var(--erp-border-strong);
+    font-weight: 600;
+    font-size: 0.8125rem;
 }
