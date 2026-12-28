@@ -18,6 +18,41 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string DeleteVoucherType = "[accounting].DeleteVoucherType";
     }
 
+    internal static class CostCenterGroupStoredProcedures
+    {
+        public const string GetCostCenterGroups = "[accounting].GetCostCenterGroups";
+        public const string GetCostCenterGroupById = "[accounting].GetCostCenterGroupById";
+        public const string CreateCostCenterGroup = "[accounting].CreateCostCenterGroup";
+        public const string UpdateCostCenterGroup = "[accounting].UpdateCostCenterGroup";
+        public const string DeleteCostCenterGroup = "[accounting].DeleteCostCenterGroup";
+    }
+
+    internal static class CostCenterStoredProcedures
+    {
+        public const string GetCostCenters = "[accounting].GetCostCenters";
+        public const string GetCostCenterById = "[accounting].GetCostCenterById";
+        public const string CreateCostCenter = "[accounting].CreateCostCenter";
+        public const string UpdateCostCenter = "[accounting].UpdateCostCenter";
+        public const string DeleteCostCenter = "[accounting].DeleteCostCenter";
+    }
+
+    internal static class PaymentModeStoredProcedures
+    {
+        public const string GetPaymentModes = "[accounting].GetPaymentModes";
+        public const string GetPaymentModeById = "[accounting].GetPaymentModeById";
+        public const string CreatePaymentMode = "[accounting].CreatePaymentMode";
+        public const string UpdatePaymentMode = "[accounting].UpdatePaymentMode";
+        public const string DeletePaymentMode = "[accounting].DeletePaymentMode";
+    }
+
+    internal static class VoucherTypePaymentModeStoredProcedures
+    {
+        public const string GetVoucherTypePaymentModes = "[accounting].GetVoucherTypePaymentModes";
+        public const string GetMappedPaymentModeIds = "[accounting].GetMappedPaymentModeIds";
+        public const string SetVoucherTypePaymentModes = "[accounting].SetVoucherTypePaymentModes";
+        public const string DeleteVoucherTypePaymentMode = "[accounting].DeleteVoucherTypePaymentMode";
+    }
+
     internal static class SupplierStoredProcedures
     {
         public const string GetSuppliers = "[accounting].GetSuppliers";

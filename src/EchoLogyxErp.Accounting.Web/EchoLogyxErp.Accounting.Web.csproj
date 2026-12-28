@@ -117,11 +117,14 @@
     <Content Include="About.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Companies.aspx" />
+    <Content Include="CostCenters.aspx" />
     <Content Include="Login.aspx" />
     <Content Include="Logout.aspx" />
     <Content Include="Suppliers.aspx" />
     <Content Include="Users.aspx" />
     <Content Include="VoucherTypes.aspx" />
+    <Content Include="PaymentModes.aspx" />
+    <Content Include="VoucherPaymentModes.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -140,12 +143,15 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Content\companies.css" />
+    <Content Include="Content\cost-centers.css" />
     <Content Include="Content\erp-layout.css" />
     <Content Include="Content\erp-loading.css" />
     <Content Include="Content\erp-theme.css" />
     <Content Include="Content\login.css" />
     <Content Include="Content\suppliers.css" />
     <Content Include="Content\voucher-types.css" />
+    <Content Include="Content\payment-modes.css" />
+    <Content Include="Content\voucher-payment-modes.css" />
     <Content Include="Content\users.css" />
     <Content Include="Default.aspx" />
     <Content Include="favicon.ico" />
@@ -180,8 +186,10 @@
     <Content Include="Content\bootstrap-grid.css.map" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\js\companies-modal.js" />
+    <Content Include="Scripts\js\cost-centers-modal.js" />
     <Content Include="Scripts\js\suppliers-modal.js" />
     <Content Include="Scripts\js\voucher-types-modal.js" />
+    <Content Include="Scripts\js\payment-modes-modal.js" />
     <Content Include="Scripts\js\users-modal.js" />
     <Content Include="Scripts\js\erp-loading.js" />
     <Content Include="Scripts\js\erp-sidebar.js" />
@@ -237,6 +245,13 @@
     <Compile Include="Companies.aspx.designer.cs">
       <DependentUpon>Companies.aspx</DependentUpon>
     </Compile>
+    <Compile Include="CostCenters.aspx.cs">
+      <DependentUpon>CostCenters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CostCenters.aspx.designer.cs">
+      <DependentUpon>CostCenters.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -267,6 +282,20 @@
     </Compile>
     <Compile Include="VoucherTypes.aspx.designer.cs">
       <DependentUpon>VoucherTypes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentModes.aspx.cs">
+      <DependentUpon>PaymentModes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PaymentModes.aspx.designer.cs">
+      <DependentUpon>PaymentModes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherPaymentModes.aspx.cs">
+      <DependentUpon>VoucherPaymentModes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VoucherPaymentModes.aspx.designer.cs">
+      <DependentUpon>VoucherPaymentModes.aspx</DependentUpon>
     </Compile>
     <Compile Include="Users.aspx.cs">
       <DependentUpon>Users.aspx</DependentUpon>

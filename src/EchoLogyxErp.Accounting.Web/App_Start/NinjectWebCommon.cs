@@ -84,6 +84,14 @@ namespace EchoLogyxErp.Accounting.Web.App_Start
             kernel.Bind<ICompanyService>().To<CompanyService>().InRequestScope();
             kernel.Bind<IVoucherTypeRepository>().To<VoucherTypeRepository>().InRequestScope();
             kernel.Bind<IVoucherTypeService>().To<VoucherTypeService>().InRequestScope();
+            kernel.Bind<ICostCenterGroupRepository>().To<CostCenterGroupRepository>().InRequestScope();
+            kernel.Bind<ICostCenterGroupService>().To<CostCenterGroupService>().InRequestScope();
+            kernel.Bind<ICostCenterRepository>().To<CostCenterRepository>().InRequestScope();
+            kernel.Bind<ICostCenterService>().To<CostCenterService>().InRequestScope();
+            kernel.Bind<IPaymentModeRepository>().To<PaymentModeRepository>().InRequestScope();
+            kernel.Bind<IPaymentModeService>().To<PaymentModeService>().InRequestScope();
+            kernel.Bind<IVoucherTypePaymentModeRepository>().To<VoucherTypePaymentModeRepository>().InRequestScope();
+            kernel.Bind<IVoucherTypePaymentModeService>().To<VoucherTypePaymentModeService>().InRequestScope();
             kernel.Bind<ISupplierRepository>().To<SupplierRepository>().InRequestScope();
             kernel.Bind<ISupplierService>().To<SupplierService>().InRequestScope();
             kernel.Bind<IRoleRepository>().To<RoleRepository>().InRequestScope();

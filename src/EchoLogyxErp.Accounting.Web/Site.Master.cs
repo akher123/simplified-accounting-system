@@ -71,9 +71,12 @@ namespace EchoLogyxErp.Accounting.Web
             AppendNavLink(sb, "Companies", ResolveUrl("~/Companies"), IsActive(current, "companies"), false);
             AppendNavLink(sb, "Suppliers", ResolveUrl("~/Suppliers"), IsActive(current, "suppliers"), false);
             AppendNavLink(sb, "Voucher types", ResolveUrl("~/VoucherTypes"), IsActive(current, "vouchertypes"), false);
+            AppendNavLink(sb, "Payment modes", ResolveUrl("~/PaymentModes"), IsActive(current, "paymentmodes"), false);
+            AppendNavLink(sb, "Voucher payment mapping", ResolveUrl("~/VoucherPaymentModes"), IsActive(current, "voucherpaymentmodes"), false);
             if (isAdmin)
             {
                 AppendNavLink(sb, "Users", ResolveUrl("~/Users"), IsActive(current, "users"), false);
+                AppendNavLink(sb, "Cost centers", ResolveUrl("~/CostCenters"), IsActive(current, "costcenters"), false);
             }
 
             AppendSection(sb, "Operations");

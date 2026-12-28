@@ -45,10 +45,14 @@
     <Compile Include="Security\PasswordHasher.cs" />
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\CompanyService.cs" />
+    <Compile Include="Services\CostCenterGroupService.cs" />
+    <Compile Include="Services\CostCenterService.cs" />
     <Compile Include="Services\RoleService.cs" />
     <Compile Include="Services\SupplierService.cs" />
     <Compile Include="Services\UserService.cs" />
     <Compile Include="Services\VoucherTypeService.cs" />
+    <Compile Include="Services\PaymentModeService.cs" />
+    <Compile Include="Services\VoucherTypePaymentModeService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\EchoLogyxErp.Accounting.Data\EchoLogyxErp.Accounting.Data.csproj">
