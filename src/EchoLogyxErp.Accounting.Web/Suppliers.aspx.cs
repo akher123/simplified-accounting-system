@@ -3,6 +3,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Data.Entities;
 using EchoLogyxErp.Accounting.Service.Services;
+using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Ninject;
 
@@ -45,10 +46,18 @@ namespace EchoLogyxErp.Accounting.Web
 
             try
             {
+                var user = PortalContext.CurrentUser;
+                if (user == null || user.CompanyId <= 0)
+                {
+                    ShowMessage("Your session has no company assigned. Contact an administrator.", isError: true);
+                    ShowModal();
+                    return;
+                }
+
                 var supplier = ReadModalFields();
                 if (supplier.SupplierID == 0)
                 {
-                    SupplierService.CreateSupplier(supplier);
+                    SupplierService.CreateSupplier(supplier, user.CompanyId);
                     ShowMessage("Supplier added.", isError: false);
                 }
                 else
@@ -68,6 +77,11 @@ namespace EchoLogyxErp.Accounting.Web
                 HideModal();
             }
             catch (ArgumentException ex)
+            {
+                ShowMessage(ex.Message, isError: true);
+                ShowModal();
+            }
+            catch (Exception ex)
             {
                 ShowMessage(ex.Message, isError: true);
                 ShowModal();

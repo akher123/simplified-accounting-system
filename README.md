@@ -18,11 +18,17 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/Company/01_CreateTable_Company.sql` (optional, for companies)
    - `src/Database/Scripts/Company/02_StoredProcedures_Company.sql`
    - `src/Database/Scripts/Supplier/01_CreateTable_Supplier.sql` (optional)
-   - `src/Database/Scripts/Supplier/02_StoredProcedures_Supplier.sql`
+   - `src/Database/Scripts/Supplier/03_AlterTable_Supplier_PayableAccount.sql`
+   - `src/Database/Scripts/Supplier/02_StoredProcedures_Supplier.sql` (re-deploy when supplier procs change; auto-creates payable GL on create)
    - `src/Database/Scripts/UserManagement/01_CreateTable_Role.sql`
    - `src/Database/Scripts/UserManagement/02_CreateTable_AppUser.sql`
    - `src/Database/Scripts/UserManagement/03_StoredProcedures_UserManagement.sql`
    - `src/Database/Scripts/UserManagement/04_Seed_RolesAndUsers.sql`
+   - `src/Database/Scripts/MaterialReceive/01_CreateTables_MaterialReceive.sql`
+   - `src/Database/Scripts/MaterialReceive/02_StoredProcedures_MaterialReceive.sql`
+   - `src/Database/Scripts/SupplierBill/01_CreateTables_SupplierBill.sql`
+   - `src/Database/Scripts/SupplierBill/02_StoredProcedures_SupplierBill.sql`
+   - `src/Database/Scripts/MaterialReceive/03_Seed_DemoMaterialReceive.sql` (demo GRN lines for bill preparer)
    - `src/Database/Scripts/ChartOfAccount/01_CreateTables_ChartOfAccount.sql`
    - `src/Database/Scripts/ChartOfAccount/02_StoredProcedures_ChartOfAccount.sql`
    - Voucher types / payment modes / cost centers / currencies scripts under `src/Database/Scripts/` as needed for your environment

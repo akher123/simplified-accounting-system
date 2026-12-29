@@ -11,7 +11,7 @@ namespace EchoLogyxErp.Accounting.Service.Services
 
         Supplier GetSupplierById(int supplierId);
 
-        int CreateSupplier(Supplier supplier);
+        int CreateSupplier(Supplier supplier, long companyId);
 
         bool UpdateSupplier(Supplier supplier);
 
@@ -42,10 +42,16 @@ namespace EchoLogyxErp.Accounting.Service.Services
             return _supplierRepository.GetSupplierById(supplierId);
         }
 
-        public int CreateSupplier(Supplier supplier)
+        public int CreateSupplier(Supplier supplier, long companyId)
         {
             ValidateSupplierForSave(supplier, requireSupplierId: false);
-            return _supplierRepository.CreateSupplier(supplier);
+
+            if (companyId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(companyId));
+            }
+
+            return _supplierRepository.CreateSupplier(supplier, companyId);
         }
 
         public bool UpdateSupplier(Supplier supplier)

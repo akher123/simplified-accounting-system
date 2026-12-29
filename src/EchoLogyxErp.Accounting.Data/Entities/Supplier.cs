@@ -21,6 +21,7 @@ namespace EchoLogyxErp.Accounting.Data.Entities
         public string Country { get; set; }
 
         public DateTime CreatedDate { get; set; }
+        public long? PayableAccountId { get; set; }
 
         public bool IsActive { get; set; }
     }

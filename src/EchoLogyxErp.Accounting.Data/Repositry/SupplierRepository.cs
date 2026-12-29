@@ -12,7 +12,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
 
         Supplier GetSupplierById(int supplierId);
 
-        int CreateSupplier(Supplier supplier);
+        int CreateSupplier(Supplier supplier, long companyId);
 
         bool UpdateSupplier(Supplier supplier);
 
@@ -44,9 +44,10 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                 commandType: CommandType.StoredProcedure);
         }
 
-        public int CreateSupplier(Supplier supplier)
+        public int CreateSupplier(Supplier supplier, long companyId)
         {
             var parameters = new DynamicParameters();
+            parameters.Add("@CompanyId", companyId);
             parameters.Add("@SupplierName", supplier.SupplierName);
             parameters.Add("@ContactPerson", supplier.ContactPerson);
             parameters.Add("@Phone", supplier.Phone);
@@ -55,11 +56,18 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             parameters.Add("@City", supplier.City);
             parameters.Add("@Country", supplier.Country);
             parameters.Add("@SupplierID", dbType: DbType.Int32, direction: ParameterDirection.Output);
+            parameters.Add("@PayableAccountId", dbType: DbType.Int64, direction: ParameterDirection.Output);
 
             _dbContext.DbConnection.Execute(
                 SupplierStoredProcedures.CreateSupplier,
                 parameters,
                 commandType: CommandType.StoredProcedure);
+
+            var payableAccountId = parameters.Get<long>("@PayableAccountId");
+            if (payableAccountId > 0)
+            {
+                supplier.PayableAccountId = payableAccountId;
+            }
 
             return parameters.Get<int>("@SupplierID");
         }
