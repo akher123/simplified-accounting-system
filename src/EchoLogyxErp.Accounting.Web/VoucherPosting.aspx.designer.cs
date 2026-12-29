@@ -15,7 +15,6 @@ namespace EchoLogyxErp.Accounting.Web
         protected global::System.Web.UI.WebControls.HiddenField hfBillReferenceNo;
         protected global::System.Web.UI.WebControls.HiddenField hfBillDetailNo;
         protected global::System.Web.UI.WebControls.HiddenField hfBillKey;
-        protected global::System.Web.UI.WebControls.DropDownList ddlCompany;
         protected global::System.Web.UI.WebControls.TextBox txtPostNo;
         protected global::System.Web.UI.WebControls.TextBox txtPostDate;
         protected global::System.Web.UI.WebControls.DropDownList ddlVoucherType;

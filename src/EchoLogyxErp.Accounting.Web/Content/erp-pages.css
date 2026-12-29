@@ -88,3 +88,15 @@
     display: block;
     margin-top: 0.25rem;
 }
+
+.erp-search-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.erp-btn-search {
+    width: auto;
+    min-width: 4.75rem;
+}

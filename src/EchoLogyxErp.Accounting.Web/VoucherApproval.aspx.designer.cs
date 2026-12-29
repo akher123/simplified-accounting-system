@@ -4,7 +4,6 @@ namespace EchoLogyxErp.Accounting.Web
     {
         protected global::System.Web.UI.UpdatePanel upVoucherApproval;
         protected global::System.Web.UI.WebControls.Label lblMessage;
-        protected global::System.Web.UI.WebControls.DropDownList ddlCompany;
         protected global::System.Web.UI.WebControls.Button btnRefresh;
         protected global::System.Web.UI.WebControls.TextBox txtSearchPostNo;
         protected global::System.Web.UI.WebControls.TextBox txtSearchVoucherNo;

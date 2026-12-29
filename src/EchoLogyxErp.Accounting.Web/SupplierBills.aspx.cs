@@ -19,9 +19,6 @@ namespace EchoLogyxErp.Accounting.Web
         public ISupplierBillService SupplierBillService { get; set; }
 
         [Inject]
-        public ICompanyService CompanyService { get; set; }
-
-        [Inject]
         public ISupplierService SupplierService { get; set; }
 
         protected void Page_Init(object sender, EventArgs e)
@@ -33,27 +30,16 @@ namespace EchoLogyxErp.Accounting.Web
         {
             if (!IsPostBack)
             {
-                BindCompanies();
                 BindSearchSuppliers();
                 BindSearchStatuses();
-                if (PortalContext.CurrentUser?.CompanyId > 0)
+                if (!TryGetSessionCompanyIdSilent(out _))
                 {
-                    ddlCompany.SelectedValue = PortalContext.CurrentUser.CompanyId.ToString();
+                    ShowMessage(NoCompanyAssignedMessage, isError: true);
                 }
-
-                if (TryGetCompanyIdSilent(out _))
+                else
                 {
                     BindBillGrid();
                 }
-            }
-        }
-
-        protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            HideEntryModal();
-            if (TryGetCompanyIdSilent(out _))
-            {
-                BindBillGrid();
             }
         }
 
@@ -148,7 +134,12 @@ namespace EchoLogyxErp.Accounting.Web
                 var billId = SaveBillFromForm();
                 ShowMessage("Bill saved as draft.", isError: false);
                 BindBillGrid();
-                OpenBillForEdit(billId, long.Parse(ddlCompany.SelectedValue));
+                if (!TryGetCompanyId(out var companyId))
+                {
+                    return;
+                }
+
+                OpenBillForEdit(billId, companyId);
             }
             catch (ArgumentException ex)
             {
@@ -377,22 +368,6 @@ namespace EchoLogyxErp.Accounting.Web
             lblEntryTotal.Text = total.ToString("N3");
         }
 
-        private void BindCompanies()
-        {
-            ddlCompany.Items.Clear();
-            foreach (var company in CompanyService.GetCompanies())
-            {
-                ddlCompany.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", company.CompanyCode, company.CompanyName),
-                    company.CompanyId.ToString()));
-            }
-
-            if (ddlCompany.Items.Count == 0)
-            {
-                ddlCompany.Items.Add(new ListItem("-- No companies --", string.Empty));
-            }
-        }
-
         private void BindSearchSuppliers()
         {
             ddlSearchSupplier.Items.Clear();
@@ -457,20 +432,18 @@ namespace EchoLogyxErp.Accounting.Web
 
         private bool TryGetCompanyId(out long companyId)
         {
-            companyId = 0;
-            if (long.TryParse(ddlCompany.SelectedValue, out companyId) && companyId > 0)
+            if (TryGetSessionCompanyIdSilent(out companyId))
             {
                 return true;
             }
 
-            ShowMessage("Select a company.", isError: true);
+            ShowMessage(NoCompanyAssignedMessage, isError: true);
             return false;
         }
 
         private bool TryGetCompanyIdSilent(out long companyId)
         {
-            companyId = 0;
-            return long.TryParse(ddlCompany.SelectedValue, out companyId) && companyId > 0;
+            return TryGetSessionCompanyIdSilent(out companyId);
         }
 
         private bool TryGetUserId(out long userId)

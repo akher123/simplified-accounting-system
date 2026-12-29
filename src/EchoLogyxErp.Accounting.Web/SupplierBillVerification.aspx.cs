@@ -21,9 +21,6 @@ namespace EchoLogyxErp.Accounting.Web
         [Inject]
         public ISupplierBillService SupplierBillService { get; set; }
 
-        [Inject]
-        public ICompanyService CompanyService { get; set; }
-
         protected void Page_Init(object sender, EventArgs e)
         {
             NinjectWebCommon.Kernel.Inject(this);
@@ -33,14 +30,13 @@ namespace EchoLogyxErp.Accounting.Web
         {
             if (!IsPostBack)
             {
-                BindCompanies();
+                if (!TryGetSessionCompanyIdSilent(out _))
+                {
+                    ShowMessage(NoCompanyAssignedMessage, isError: true);
+                }
+
                 BindPendingGrid();
             }
-        }
-
-        protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            BindPendingGrid();
         }
 
         protected void btnRefresh_Click(object sender, EventArgs e)
@@ -332,46 +328,20 @@ namespace EchoLogyxErp.Accounting.Web
             gvPending.DataBind();
         }
 
-        private void BindCompanies()
-        {
-            ddlCompany.Items.Clear();
-            foreach (var company in CompanyService.GetCompanies())
-            {
-                ddlCompany.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", company.CompanyCode, company.CompanyName),
-                    company.CompanyId.ToString()));
-            }
-
-            if (ddlCompany.Items.Count == 0)
-            {
-                ddlCompany.Items.Add(new ListItem("-- No companies --", string.Empty));
-            }
-            else if (PortalContext.CurrentUser?.CompanyId > 0)
-            {
-                var value = PortalContext.CurrentUser.CompanyId.ToString();
-                if (ddlCompany.Items.FindByValue(value) != null)
-                {
-                    ddlCompany.SelectedValue = value;
-                }
-            }
-        }
-
         private bool TryGetCompanyId(out long companyId)
         {
-            companyId = 0;
-            if (long.TryParse(ddlCompany.SelectedValue, out companyId) && companyId > 0)
+            if (TryGetSessionCompanyIdSilent(out companyId))
             {
                 return true;
             }
 
-            ShowMessage("Select a company.", isError: true);
+            ShowMessage(NoCompanyAssignedMessage, isError: true);
             return false;
         }
 
         private bool TryGetCompanyIdSilent(out long companyId)
         {
-            companyId = 0;
-            return long.TryParse(ddlCompany.SelectedValue, out companyId) && companyId > 0;
+            return TryGetSessionCompanyIdSilent(out companyId);
         }
 
         private bool TryGetUserId(out long userId)

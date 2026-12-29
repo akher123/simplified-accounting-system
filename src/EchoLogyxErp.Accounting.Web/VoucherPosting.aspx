@@ -9,41 +9,34 @@
         <ContentTemplate>
 
             <header class="erp-page-header">
-                <p class="erp-page-kicker">Operations</p>
                 <h1 class="erp-page-title">Voucher posting</h1>
-                <p class="erp-page-lead">Search the voucher list, then create or open entries in the voucher form.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
-
-            <div class="erp-toolbar d-flex flex-wrap align-items-end gap-3">
-                <div>
-                    <asp:Label runat="server" AssociatedControlID="ddlCompany" CssClass="form-label">Company</asp:Label>
-                    <asp:DropDownList ID="ddlCompany" runat="server" CssClass="form-select vp-toolbar-company"
-                        AutoPostBack="true" OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged" CausesValidation="false" />
-                </div>
-                <asp:Button ID="btnNewVoucher" runat="server" Text="New voucher" CssClass="btn btn-primary ms-auto"
-                    OnClick="btnNewVoucher_Click" CausesValidation="false" />
-            </div>
 
             <div class="card">
                 <div class="card-body">
                     <div class="row g-2 mb-3 align-items-end">
                         <div class="col-md-3">
                             <asp:Label runat="server" AssociatedControlID="txtSearchPostNo" CssClass="form-label">Ref no</asp:Label>
-                            <asp:TextBox ID="txtSearchPostNo" runat="server" CssClass="form-control" placeholder="Ref no" />
+                            <asp:TextBox ID="txtSearchPostNo" runat="server" CssClass="form-control form-control-sm" />
                         </div>
                         <div class="col-md-3">
                             <asp:Label runat="server" AssociatedControlID="txtSearchVoucherNo" CssClass="form-label">Voucher no</asp:Label>
-                            <asp:TextBox ID="txtSearchVoucherNo" runat="server" CssClass="form-control" placeholder="Voucher no" />
+                            <asp:TextBox ID="txtSearchVoucherNo" runat="server" CssClass="form-control form-control-sm" />
                         </div>
                         <div class="col-md-3">
                             <asp:Label runat="server" AssociatedControlID="txtSearchDate" CssClass="form-label">Date</asp:Label>
-                            <asp:TextBox ID="txtSearchDate" runat="server" CssClass="form-control" TextMode="Date" />
+                            <asp:TextBox ID="txtSearchDate" runat="server" CssClass="form-control form-control-sm" TextMode="Date" />
                         </div>
-                        <div class="col-md-3">
-                            <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn btn-primary w-100"
-                                OnClick="btnSearch_Click" CausesValidation="false" />
+                        <div class="col-md-auto">
+                            <asp:Label runat="server" CssClass="form-label d-block" Text="&#160;" />
+                            <div class="erp-search-actions flex-nowrap">
+                                <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn btn-primary btn-sm erp-btn-search"
+                                    OnClick="btnSearch_Click" CausesValidation="false" />
+                                <asp:Button ID="btnNewVoucher" runat="server" Text="New voucher" CssClass="btn btn-primary btn-sm"
+                                    OnClick="btnNewVoucher_Click" CausesValidation="false" />
+                            </div>
                         </div>
                     </div>
                     <div class="table-responsive">

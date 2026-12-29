@@ -20,9 +20,6 @@ namespace EchoLogyxErp.Accounting.Web
         public IMaterialReceiveService MaterialReceiveService { get; set; }
 
         [Inject]
-        public ICompanyService CompanyService { get; set; }
-
-        [Inject]
         public ISupplierService SupplierService { get; set; }
 
         protected void Page_Init(object sender, EventArgs e)
@@ -34,13 +31,11 @@ namespace EchoLogyxErp.Accounting.Web
         {
             if (!IsPostBack)
             {
-                BindCompanies();
-                if (PortalContext.CurrentUser?.CompanyId > 0)
+                if (!TryGetSessionCompanyIdSilent(out _))
                 {
-                    ddlCompany.SelectedValue = PortalContext.CurrentUser.CompanyId.ToString();
+                    ShowMessage(NoCompanyAssignedMessage, isError: true);
                 }
-
-                if (TryGetCompanyIdSilent(out _))
+                else
                 {
                     BindMaterialReceiveGrid();
                 }
@@ -51,39 +46,12 @@ namespace EchoLogyxErp.Accounting.Web
 
         protected void btnNewMRR_Click(object sender, EventArgs e)
         {
-            if (!TryGetCompanyId(out _) || !TryGetUserId(out _))
-            {
-                return;
-            }
-
-            RefreshMasterDropdowns();
-            StartNewMaterialReceive();
-            SetModalTitle(isNew: true);
-            HideModalMessage();
-            ShowEntryModal(clearValidation: true);
+            BeginNewMaterialReceiveEntry();
         }
 
         protected void btnNew_Click(object sender, EventArgs e)
         {
-            if (!TryGetCompanyId(out _) || !TryGetUserId(out _))
-            {
-                return;
-            }
-
-            RefreshMasterDropdowns();
-            StartNewMaterialReceive();
-            SetModalTitle(isNew: true);
-            HideModalMessage();
-            ShowEntryModal(clearValidation: true);
-        }
-
-        protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            HideEntryModal();
-            if (TryGetCompanyIdSilent(out _))
-            {
-                BindMaterialReceiveGrid();
-            }
+            BeginNewMaterialReceiveEntry();
         }
 
         protected void btnSearch_Click(object sender, EventArgs e)
@@ -413,20 +381,18 @@ namespace EchoLogyxErp.Accounting.Web
             BindInventoryAccounts(companyId);
         }
 
-        private void BindCompanies()
+        private void BeginNewMaterialReceiveEntry()
         {
-            ddlCompany.Items.Clear();
-            foreach (var company in CompanyService.GetCompanies())
+            if (!TryGetCompanyId(out _) || !TryGetUserId(out _))
             {
-                ddlCompany.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", company.CompanyCode, company.CompanyName),
-                    company.CompanyId.ToString()));
+                return;
             }
 
-            if (ddlCompany.Items.Count == 0)
-            {
-                ddlCompany.Items.Add(new ListItem("-- No companies --", string.Empty));
-            }
+            RefreshMasterDropdowns();
+            StartNewMaterialReceive();
+            SetModalTitle(isNew: true);
+            HideModalMessage();
+            ShowEntryModal(clearValidation: true);
         }
 
         private void BindSuppliers()
@@ -542,20 +508,18 @@ namespace EchoLogyxErp.Accounting.Web
 
         private bool TryGetCompanyId(out long companyId)
         {
-            companyId = 0;
-            if (long.TryParse(ddlCompany.SelectedValue, out companyId) && companyId > 0)
+            if (TryGetSessionCompanyIdSilent(out companyId))
             {
                 return true;
             }
 
-            ShowMessage("Select a company.", isError: true);
+            ShowMessage(NoCompanyAssignedMessage, isError: true);
             return false;
         }
 
         private bool TryGetCompanyIdSilent(out long companyId)
         {
-            companyId = 0;
-            return long.TryParse(ddlCompany.SelectedValue, out companyId) && companyId > 0;
+            return TryGetSessionCompanyIdSilent(out companyId);
         }
 
         private bool TryGetUserId(out long userId)

@@ -4,51 +4,45 @@
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
 <link href="<%= ResolveUrl("~/Content/material-receive.css") %>" rel="stylesheet" />
+<link href="<%= ResolveUrl("~/Content/voucher-posting.css") %>" rel="stylesheet" />
 
 <div class="erp-page mr-page">
     <asp:UpdatePanel ID="upMaterialReceive" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
 
             <header class="erp-page-header">
-                <p class="erp-page-kicker">Operations</p>
                 <h1 class="erp-page-title">Material receive</h1>
-                <p class="erp-page-lead">Search GRN / MRR entries, then create or open records in the entry form.</p>
             </header>
 
             <asp:Label ID="lblMessage" runat="server" CssClass="alert d-block" Visible="false" />
-
-            <div class="erp-toolbar d-flex flex-wrap align-items-end gap-3">
-                <div>
-                    <asp:Label runat="server" AssociatedControlID="ddlCompany" CssClass="form-label">Company</asp:Label>
-                    <asp:DropDownList ID="ddlCompany" runat="server" CssClass="form-select mr-toolbar-company"
-                        AutoPostBack="true" OnSelectedIndexChanged="ddlCompany_SelectedIndexChanged" CausesValidation="false" />
-                </div>
-                <asp:Button ID="btnNewMRR" runat="server" Text="New MRR" CssClass="btn btn-primary btn-sm ms-auto"
-                    OnClick="btnNewMRR_Click" CausesValidation="false" />
-            </div>
 
             <div class="card">
                 <div class="card-body">
                     <div class="row g-2 mb-3 align-items-end">
                         <div class="col-md-2">
                             <asp:Label runat="server" AssociatedControlID="txtSearchMRRNo" CssClass="form-label">MRR no</asp:Label>
-                            <asp:TextBox ID="txtSearchMRRNo" runat="server" CssClass="form-control" placeholder="MRR no" />
+                            <asp:TextBox ID="txtSearchMRRNo" runat="server" CssClass="form-control form-control-sm" />
                         </div>
                         <div class="col-md-2">
                             <asp:Label runat="server" AssociatedControlID="txtSearchReceiveNo" CssClass="form-label">Receive no</asp:Label>
-                            <asp:TextBox ID="txtSearchReceiveNo" runat="server" CssClass="form-control" placeholder="Receive no" />
+                            <asp:TextBox ID="txtSearchReceiveNo" runat="server" CssClass="form-control form-control-sm" />
                         </div>
                         <div class="col-md-2">
                             <asp:Label runat="server" AssociatedControlID="txtSearchPoNo" CssClass="form-label">PO no</asp:Label>
-                            <asp:TextBox ID="txtSearchPoNo" runat="server" CssClass="form-control" placeholder="PO no" />
+                            <asp:TextBox ID="txtSearchPoNo" runat="server" CssClass="form-control form-control-sm" />
                         </div>
                         <div class="col-md-2">
                             <asp:Label runat="server" AssociatedControlID="txtSearchDate" CssClass="form-label">Date</asp:Label>
-                            <asp:TextBox ID="txtSearchDate" runat="server" CssClass="form-control" TextMode="Date" />
+                            <asp:TextBox ID="txtSearchDate" runat="server" CssClass="form-control form-control-sm" TextMode="Date" />
                         </div>
-                        <div class="col-md-2">
-                            <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn btn-primary btn-sm w-100"
-                                OnClick="btnSearch_Click" CausesValidation="false" />
+                        <div class="col-md-auto">
+                            <asp:Label runat="server" CssClass="form-label d-block" Text="&#160;" />
+                            <div class="erp-search-actions flex-nowrap">
+                                <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn btn-primary btn-sm erp-btn-search"
+                                    OnClick="btnSearch_Click" CausesValidation="false" />
+                                <asp:Button ID="btnNewMRR" runat="server" Text="New MRR" CssClass="btn btn-primary btn-sm"
+                                    OnClick="btnNewMRR_Click" CausesValidation="false" />
+                            </div>
                         </div>
                     </div>
                     <div class="table-responsive">
@@ -63,7 +57,8 @@
                                 <asp:BoundField DataField="PoNo" HeaderText="PO" />
                                 <asp:BoundField DataField="SupplierName" HeaderText="Supplier" />
                                 <asp:BoundField DataField="ReceiveDate" HeaderText="Date" DataFormatString="{0:yyyy-MM-dd}" />
-                                <asp:BoundField DataField="LineTotal" HeaderText="Amount" DataFormatString="{0:N3}" />
+                                <asp:BoundField DataField="LineTotal" HeaderText="Amount" DataFormatString="{0:N3}"
+                                    ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />
                                 <asp:TemplateField HeaderText="Actions" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
                                         <asp:LinkButton runat="server" CommandName="EditMRR" CommandArgument='<%# Container.DataItemIndex %>'
@@ -79,7 +74,7 @@
             <div class="modal fade" id="materialReceiveEntryModal" tabindex="-1" aria-labelledby="materialReceiveEntryModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-xl modal-fullscreen-lg-down modal-dialog-scrollable mr-entry-dialog">
                     <div class="modal-content">
-                        <div class="modal-header py-2">
+                        <div class="modal-header vp-modal-header py-2">
                             <h5 class="modal-title mb-0" id="materialReceiveEntryModalLabel">
                                 <asp:Label ID="lblModalTitle" runat="server" Text="Material receive" />
                             </h5>
@@ -94,7 +89,7 @@
                             <div class="row g-2 mr-entry-split">
                                 <div class="col-lg-5">
                                     <div class="mr-master-card">
-                                        <div class="mr-card-caption">Master</div>
+                                        <div class="mr-card-caption">Receipt details</div>
                                         <div class="mr-card-body">
                                             <div class="mb-1">
                                                 <asp:Label runat="server" AssociatedControlID="txtMRRNo" CssClass="form-label">MRR no</asp:Label>
@@ -222,8 +217,8 @@
                                 OnClick="btnDeleteMRR_Click" CausesValidation="false"
                                 OnClientClick="return confirm('Delete this material receive?');" />
                             <div class="d-flex flex-wrap gap-2">
-                                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
-                                <asp:Button ID="btnNew" runat="server" Text="New" CssClass="btn btn-warning btn-sm"
+                                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                                <asp:Button ID="btnNew" runat="server" Text="Another MRR" CssClass="btn btn-outline-secondary btn-sm"
                                     OnClick="btnNew_Click" CausesValidation="false" />
                                 <asp:Button ID="btnSaveMRR" runat="server" Text="Save" CssClass="btn btn-primary btn-sm"
                                     ValidationGroup="MaterialReceiveEntry" OnClick="btnSaveMRR_Click" />

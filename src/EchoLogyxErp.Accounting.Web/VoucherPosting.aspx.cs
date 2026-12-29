@@ -22,9 +22,6 @@ namespace EchoLogyxErp.Accounting.Web
         public IVoucherPostingService VoucherPostingService { get; set; }
 
         [Inject]
-        public ICompanyService CompanyService { get; set; }
-
-        [Inject]
         public IVoucherTypeService VoucherTypeService { get; set; }
 
         [Inject]
@@ -51,19 +48,14 @@ namespace EchoLogyxErp.Accounting.Web
         {
             if (!IsPostBack)
             {
-                BindCompanies();
                 BindVoucherTypes();
-                if (!TryGetCompanyId(out var companyId))
+                if (!TryGetSessionCompanyIdSilent(out _))
                 {
-                    ShowMessage("No company is assigned to your user. Select a company or contact an administrator.", isError: true);
+                    ShowMessage(NoCompanyAssignedMessage, isError: true);
                     return;
                 }
 
-                ddlCompany.SelectedValue = companyId.ToString();
-                if (TryGetCompanyIdSilent(out _))
-                {
-                    BindVoucherGrid();
-                }
+                BindVoucherGrid();
             }
         }
 
@@ -79,16 +71,6 @@ namespace EchoLogyxErp.Accounting.Web
             StartNewVoucher();
             SetModalTitle(isNew: true);
             ShowEntryModal();
-        }
-
-        protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            HideEntryModal();
-
-            if (TryGetCompanyIdSilent(out _))
-            {
-                BindVoucherGrid();
-            }
         }
 
         protected void ddlVoucherType_SelectedIndexChanged(object sender, EventArgs e)
@@ -514,30 +496,6 @@ namespace EchoLogyxErp.Accounting.Web
             RefreshTypePanels();
         }
 
-        private void BindCompanies()
-        {
-            ddlCompany.Items.Clear();
-            foreach (var company in CompanyService.GetCompanies())
-            {
-                ddlCompany.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", company.CompanyCode, company.CompanyName),
-                    company.CompanyId.ToString()));
-            }
-
-            if (ddlCompany.Items.Count == 0)
-            {
-                ddlCompany.Items.Add(new ListItem("-- No companies --", string.Empty));
-            }
-            else if (PortalContext.CurrentUser?.CompanyId > 0)
-            {
-                var item = ddlCompany.Items.FindByValue(PortalContext.CurrentUser.CompanyId.ToString());
-                if (item != null)
-                {
-                    ddlCompany.SelectedValue = PortalContext.CurrentUser.CompanyId.ToString();
-                }
-            }
-        }
-
         private void BindVoucherTypes()
         {
             ddlVoucherType.Items.Clear();
@@ -870,13 +828,12 @@ namespace EchoLogyxErp.Accounting.Web
 
         private bool TryGetCompanyId(out long companyId)
         {
-            companyId = 0;
-            if (long.TryParse(ddlCompany.SelectedValue, out companyId) && companyId > 0)
+            if (TryGetSessionCompanyIdSilent(out companyId))
             {
                 return true;
             }
 
-            ShowMessage("Select a company.", isError: true);
+            ShowMessage(NoCompanyAssignedMessage, isError: true);
             return false;
         }
 
@@ -930,8 +887,7 @@ namespace EchoLogyxErp.Accounting.Web
 
         private bool TryGetCompanyIdSilent(out long companyId)
         {
-            companyId = 0;
-            return long.TryParse(ddlCompany.SelectedValue, out companyId) && companyId > 0;
+            return TryGetSessionCompanyIdSilent(out companyId);
         }
     }
 }
