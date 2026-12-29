@@ -53,6 +53,7 @@
     <Compile Include="Helper\SessionHelper\PortalUser.cs" />
     <Compile Include="Helper\SessionHelper\RoleCodes.cs" />
     <Compile Include="Helper\VoucherStatusCodes.cs" />
+    <Compile Include="Helper\SupplierBillStatusCodes.cs" />
     <Compile Include="Helper\SessionHelper\SessionKeys.cs" />
     <Compile Include="Helper\SessionHelper\SessionManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

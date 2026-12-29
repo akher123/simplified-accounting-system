@@ -115,6 +115,18 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string GetSupplierLedgerReport = "[accounting].GetSupplierLedgerReport";
     }
 
+    internal static class SupplierBillStoredProcedures
+    {
+        public const string GetNextSupplierBillNo = "[accounting].GetNextSupplierBillNo";
+        public const string GetSupplierBills = "[accounting].GetSupplierBills";
+        public const string GetSupplierBillById = "[accounting].GetSupplierBillById";
+        public const string GetSupplierBillDetails = "[accounting].GetSupplierBillDetails";
+        public const string GetBillableMaterialReceives = "[accounting].GetBillableMaterialReceives";
+        public const string SaveSupplierBill = "[accounting].SaveSupplierBill";
+        public const string SubmitSupplierBill = "[accounting].SubmitSupplierBill";
+        public const string VerifySupplierBill = "[accounting].VerifySupplierBill";
+    }
+
     internal static class MaterialReceiveStoredProcedures
     {
         public const string GetNextMRRNo = "[inventory].GetNextMRRNo";

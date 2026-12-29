@@ -1,0 +1,81 @@
+.sb-page .sb-toolbar-company {
+    min-width: 12rem;
+}
+
+.sb-entry-dialog {
+    max-width: 1140px;
+}
+
+.sb-mrr-grid .form-check-input {
+    cursor: pointer;
+}
+
+.sb-status-chip {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.sb-review-dl {
+    display: grid;
+    grid-template-columns: minmax(6rem, 38%) 1fr;
+    gap: 0.35rem 0.75rem;
+    font-size: 0.8125rem;
+}
+
+.sb-review-dl dt {
+    margin: 0;
+    font-weight: 600;
+    color: var(--erp-text-muted);
+}
+
+.sb-review-dl dd {
+    margin: 0;
+    color: var(--erp-text);
+    word-break: break-word;
+}
+
+.sb-review-total {
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+.sb-review-store-summary {
+    line-height: 1.35;
+}
+
+.sb-review-remarks {
+    white-space: pre-wrap;
+}
+
+.sb-review-lines-wrap {
+    max-height: min(50vh, 22rem);
+    overflow-y: auto;
+}
+
+.sb-review-cell-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    line-height: 1.25;
+    font-size: 0.8125rem;
+}
+
+.sb-review-cell-muted {
+    font-size: 0.75rem;
+    color: var(--erp-text-muted);
+}
+
+.sb-review-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sb-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+}

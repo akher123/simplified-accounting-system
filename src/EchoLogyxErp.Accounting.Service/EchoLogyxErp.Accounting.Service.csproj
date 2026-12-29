@@ -51,6 +51,7 @@
     <Compile Include="Services\CostCenterService.cs" />
     <Compile Include="Services\RoleService.cs" />
     <Compile Include="Services\MaterialReceiveService.cs" />
+    <Compile Include="Services\SupplierBillService.cs" />
     <Compile Include="Services\SupplierService.cs" />
     <Compile Include="Services\UserService.cs" />
     <Compile Include="Services\VoucherPostingService.cs" />

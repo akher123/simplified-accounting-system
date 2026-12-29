@@ -92,8 +92,8 @@ namespace EchoLogyxErp.Accounting.Web
 
             AppendNavGroupStart(sb, "operations", "Operations", expanded: false);
             AppendNavTreeLink(sb, "Material receive", ResolveUrl("~/MaterialReceive"), IsActive(current, "materialreceive"), false);
-            AppendNavTreeLink(sb, "Supplier bills", "#", false, true, "Bill creation and submission");
-            AppendNavTreeLink(sb, "Bill verification", "#", false, true, "Accountant Executive review");
+            AppendNavTreeLink(sb, "Supplier bills", ResolveUrl("~/SupplierBills"), IsActive(current, "supplierbills"), false, "Bill creation and submission");
+            AppendNavTreeLink(sb, "Bill verification", ResolveUrl("~/SupplierBillVerification"), IsActive(current, "supplierbillverification"), false, "Accountant Executive review");
             AppendNavTreeLink(sb, "Accounting vouchers", ResolveUrl("~/VoucherPosting"), IsActive(current, "voucherposting"), false);
             AppendNavTreeLink(sb, "Voucher approval", ResolveUrl("~/VoucherApproval"), IsActive(current, "voucherapproval"), false);
             AppendNavTreeLink(sb, "Supplier payments", "#", false, true, "Payment processing");
