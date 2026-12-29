@@ -22,6 +22,12 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             DateTime? toDate,
             string voucherStatus,
             string voucherTypeCodes);
+
+        IEnumerable<ApAgingMovementRow> GetApAgingGlMovements(
+            long companyId,
+            long userId,
+            DateTime asOfDate,
+            int? supplierId);
     }
 
     public sealed class ReportRepository : IReportRepository
@@ -89,6 +95,24 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                     ToDate = toDate?.Date,
                     VoucherStatus = voucherStatus,
                     VoucherTypeCodes = voucherTypeCodes
+                },
+                commandType: CommandType.StoredProcedure);
+        }
+
+        public IEnumerable<ApAgingMovementRow> GetApAgingGlMovements(
+            long companyId,
+            long userId,
+            DateTime asOfDate,
+            int? supplierId)
+        {
+            return _dbContext.DbConnection.Query<ApAgingMovementRow>(
+                ReportStoredProcedures.GetApAgingGlMovements,
+                new
+                {
+                    CompanyId = companyId,
+                    UserId = userId,
+                    AsOfDate = asOfDate.Date,
+                    SupplierId = supplierId
                 },
                 commandType: CommandType.StoredProcedure);
         }

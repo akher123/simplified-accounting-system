@@ -20,6 +20,12 @@ namespace EchoLogyxErp.Accounting.Service.Services
             DateTime? toDate,
             string voucherStatus = "Approved",
             string voucherTypeCodes = "CP,BP,LCP");
+
+        IReadOnlyList<ApAgingReportRow> GetApAgingReport(
+            long companyId,
+            long userId,
+            DateTime asOfDate,
+            int? supplierId = null);
     }
 
     public sealed class ReportService : IReportService
@@ -126,6 +132,26 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 toDate,
                 voucherStatus,
                 voucherTypeCodes));
+        }
+
+        public IReadOnlyList<ApAgingReportRow> GetApAgingReport(
+            long companyId,
+            long userId,
+            DateTime asOfDate,
+            int? supplierId = null)
+        {
+            if (companyId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(companyId));
+            }
+
+            if (userId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(userId));
+            }
+
+            var movements = _repository.GetApAgingGlMovements(companyId, userId, asOfDate, supplierId);
+            return ApAgingOpenItemAllocator.BuildReportRows(movements);
         }
     }
 }

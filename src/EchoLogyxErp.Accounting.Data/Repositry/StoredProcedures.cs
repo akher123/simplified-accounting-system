@@ -114,6 +114,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string GetGeneralLedgerReport = "[accounting].GetGeneralLedgerReport";
         public const string GetSupplierLedgerReport = "[accounting].GetSupplierLedgerReport";
         public const string GetPaymentRegisterReport = "[accounting].GetPaymentRegisterReport";
+        public const string GetApAgingGlMovements = "[accounting].GetApAgingGlMovements";
     }
 
     internal static class SupplierBillStoredProcedures

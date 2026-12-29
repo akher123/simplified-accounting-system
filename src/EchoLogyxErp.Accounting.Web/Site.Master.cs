@@ -96,12 +96,11 @@ namespace EchoLogyxErp.Accounting.Web
             AppendNavTreeLink(sb, "Bill verification", ResolveUrl("~/SupplierBillVerification"), IsActive(current, "supplierbillverification"), false, "Accountant Executive review");
             AppendNavTreeLink(sb, "Accounting vouchers", ResolveUrl("~/VoucherPosting"), IsActive(current, "voucherposting"), false);
             AppendNavTreeLink(sb, "Voucher approval", ResolveUrl("~/VoucherApproval"), IsActive(current, "voucherapproval"), false);
-            AppendNavTreeLink(sb, "Supplier payments", "#", false, true, "Payment processing");
             AppendNavGroupEnd(sb);
 
             AppendNavGroupStart(sb, "reports", "Reports", expanded: false);
             AppendNavTreeLink(sb, "Supplier ledger", ResolveUrl("~/SupplierLedgerReport"), IsActive(current, "supplierledgerreport"), false, "Supplier ledger statement");
-            AppendNavTreeLink(sb, "AP aging", "#", false, true, "Accounts payable aging");
+            AppendNavTreeLink(sb, "AP aging", ResolveUrl("~/ApAgingReport"), IsActive(current, "apagingreport"), false, "Accounts payable aging");
             AppendNavTreeLink(sb, "General ledger", ResolveUrl("~/GeneralLedgerReport"), IsActive(current, "generalledgerreport"), false, "General ledger report");
             AppendNavTreeLink(sb, "Trial balance", ResolveUrl("~/TrialBalanceReport"), IsActive(current, "trialbalancereport"), false);
             AppendNavTreeLink(sb, "Payment register", ResolveUrl("~/PaymentRegisterReport"), IsActive(current, "paymentregisterreport"), false, "Supplier payment register");

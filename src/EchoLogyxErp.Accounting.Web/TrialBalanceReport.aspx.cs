@@ -80,6 +80,7 @@ namespace EchoLogyxErp.Accounting.Web
                 rvTrialBalance.LocalReport.DataSources.Add(new ReportDataSource(ReportDataSetName, rows));
                 rvTrialBalance.LocalReport.Refresh();
 
+                pnlReportPlaceholder.Visible = false;
                 pnlReport.Visible = true;
                 lblMessage.Visible = false;
             }
@@ -87,6 +88,7 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 ShowMessage(ex.Message);
                 pnlReport.Visible = false;
+                pnlReportPlaceholder.Visible = true;
             }
         }
 

@@ -80,6 +80,7 @@ namespace EchoLogyxErp.Accounting.Web
                 {
                     ShowMessage("No payments found for the selected filters.");
                     pnlReport.Visible = false;
+                    pnlReportPlaceholder.Visible = true;
                     return;
                 }
 
@@ -88,6 +89,7 @@ namespace EchoLogyxErp.Accounting.Web
                 rvPaymentRegister.LocalReport.DataSources.Add(new ReportDataSource(ReportDataSetName, rows));
                 rvPaymentRegister.LocalReport.Refresh();
 
+                pnlReportPlaceholder.Visible = false;
                 pnlReport.Visible = true;
                 lblMessage.Visible = false;
             }
@@ -95,6 +97,7 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 ShowMessage(ex.Message);
                 pnlReport.Visible = false;
+                pnlReportPlaceholder.Visible = true;
             }
         }
 

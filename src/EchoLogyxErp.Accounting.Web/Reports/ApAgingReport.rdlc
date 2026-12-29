@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <Body>
+    <ReportItems>
+      <Textbox Name="TxtCompany">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!COMP_NAME.Value, "ApAgingReportDataSet")</Value>
+                <Style>
+                  <FontSize>12pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.1in</Top>
+        <Left>0.1in</Left>
+        <Height>0.25in</Height>
+        <Width>7.3in</Width>
+        <Style />
+      </Textbox>
+      <Textbox Name="TxtAddress">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!COMP_ADDRESS.Value, "ApAgingReportDataSet")</Value>
+                <Style>
+                  <FontSize>9pt</FontSize>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.35in</Top>
+        <Left>0.1in</Left>
+        <Height>0.2in</Height>
+        <Width>7.3in</Width>
+        <Style />
+      </Textbox>
+      <Textbox Name="TxtTitle">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Accounts Payable Aging</Value>
+                <Style>
+                  <FontSize>11pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.6in</Top>
+        <Left>0.1in</Left>
+        <Height>0.25in</Height>
+        <Width>7.3in</Width>
+        <Style />
+      </Textbox>
+      <Textbox Name="TxtAsOf">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=First(Fields!AS_OF_LABEL.Value, "ApAgingReportDataSet")</Value>
+                <Style>
+                  <FontSize>9pt</FontSize>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <Top>0.85in</Top>
+        <Left>0.1in</Left>
+        <Height>0.2in</Height>
+        <Width>7.3in</Width>
+        <Style />
+      </Textbox>
+      <Tablix Name="TblAging">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn><Width>0.85in</Width></TablixColumn>
+            <TablixColumn><Width>1.75in</Width></TablixColumn>
+            <TablixColumn><Width>0.85in</Width></TablixColumn>
+            <TablixColumn><Width>0.85in</Width></TablixColumn>
+            <TablixColumn><Width>0.85in</Width></TablixColumn>
+            <TablixColumn><Width>0.85in</Width></TablixColumn>
+            <TablixColumn><Width>0.95in</Width></TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.25in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="HCode"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Supplier Code</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>Gainsboro</BackgroundColor><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HName"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Supplier Name</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>Gainsboro</BackgroundColor><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H030"><Paragraphs><Paragraph><TextRuns><TextRun><Value>0-30</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>Gainsboro</BackgroundColor><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H3160"><Paragraphs><Paragraph><TextRuns><TextRun><Value>31-60</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>Gainsboro</BackgroundColor><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H6190"><Paragraphs><Paragraph><TextRuns><TextRun><Value>61-90</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>Gainsboro</BackgroundColor><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="H90"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Over 90</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>Gainsboro</BackgroundColor><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="HTotal"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Total Payable</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><BackgroundColor>Gainsboro</BackgroundColor><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.22in</Height>
+              <TablixCells>
+                <TablixCell><CellContents><Textbox Name="DCode"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!SUPPLIER_CODE.Value</Value><Style><FontSize>8pt</FontSize><FontWeight>=IIF(Fields!SUPPLIER_CODE.Value="TOTAL","Bold","Normal")</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><PaddingLeft>2pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DName"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!SUPPLIER_NAME.Value</Value><Style><FontSize>8pt</FontSize><FontWeight>=IIF(Fields!SUPPLIER_CODE.Value="TOTAL","Bold","Normal")</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><PaddingLeft>2pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DA030"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!AMT_0_30.Value</Value><Style><FontSize>8pt</FontSize><Format>N2</Format><FontWeight>=IIF(Fields!SUPPLIER_CODE.Value="TOTAL","Bold","Normal")</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DA3160"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!AMT_31_60.Value</Value><Style><FontSize>8pt</FontSize><Format>N2</Format><FontWeight>=IIF(Fields!SUPPLIER_CODE.Value="TOTAL","Bold","Normal")</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DA6190"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!AMT_61_90.Value</Value><Style><FontSize>8pt</FontSize><Format>N2</Format><FontWeight>=IIF(Fields!SUPPLIER_CODE.Value="TOTAL","Bold","Normal")</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DA90"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!AMT_OVER_90.Value</Value><Style><FontSize>8pt</FontSize><Format>N2</Format><FontWeight>=IIF(Fields!SUPPLIER_CODE.Value="TOTAL","Bold","Normal")</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                <TablixCell><CellContents><Textbox Name="DTotal"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!TOTAL_PAYABLE.Value</Value><Style><FontSize>8pt</FontSize><Format>N2</Format><FontWeight>=IIF(Fields!SUPPLIER_CODE.Value="TOTAL","Bold","Normal")</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style></Border><PaddingRight>2pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+              <RepeatOnNewPage>true</RepeatOnNewPage>
+            </TablixMember>
+            <TablixMember />
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>ApAgingReportDataSet</DataSetName>
+        <Top>1.15in</Top>
+        <Left>0.1in</Left>
+        <Height>0.47in</Height>
+        <Width>6.95in</Width>
+      </Tablix>
+    </ReportItems>
+    <Height>2in</Height>
+    <Style />
+  </Body>
+  <Width>7.5in</Width>
+  <Page>
+    <PageHeight>11in</PageHeight>
+    <PageWidth>8.5in</PageWidth>
+    <LeftMargin>0.5in</LeftMargin>
+    <RightMargin>0.5in</RightMargin>
+    <TopMargin>0.5in</TopMargin>
+    <BottomMargin>0.5in</BottomMargin>
+    <Style />
+  </Page>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="AccountingDataSet">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>a1b2c3d4-e5f6-7890-abcd-ef1234567890</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="ApAgingReportDataSet">
+      <Query>
+        <DataSourceName>AccountingDataSet</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="COMP_NAME"><DataField>COMP_NAME</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="COMP_ADDRESS"><DataField>COMP_ADDRESS</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="AS_OF_DATE"><DataField>AS_OF_DATE</DataField><rd:TypeName>System.DateTime</rd:TypeName></Field>
+        <Field Name="AS_OF_LABEL"><DataField>AS_OF_LABEL</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="USER_ID"><DataField>USER_ID</DataField><rd:TypeName>System.Int64</rd:TypeName></Field>
+        <Field Name="SUPPLIER_CODE"><DataField>SUPPLIER_CODE</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="SUPPLIER_NAME"><DataField>SUPPLIER_NAME</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="AMT_0_30"><DataField>AMT_0_30</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="AMT_31_60"><DataField>AMT_31_60</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="AMT_61_90"><DataField>AMT_61_90</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="AMT_OVER_90"><DataField>AMT_OVER_90</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="TOTAL_PAYABLE"><DataField>TOTAL_PAYABLE</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>a9e8f7c6-b5a4-3210-fedc-ba9876543210</rd:ReportID>
+</Report>

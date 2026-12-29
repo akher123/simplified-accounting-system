@@ -157,6 +157,7 @@
     <Content Include="GeneralLedgerReport.aspx" />
     <Content Include="SupplierLedgerReport.aspx" />
     <Content Include="PaymentRegisterReport.aspx" />
+    <Content Include="ApAgingReport.aspx" />
     <Content Include="VoucherReportPdf.aspx" />
     <Content Include="Content\general-ledger-report.css" />
     <Content Include="Reports\TrialBalanceReport.rdlc">
@@ -172,6 +173,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Reports\PaymentRegisterReport.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\ApAgingReport.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
@@ -457,6 +461,13 @@
     </Compile>
     <Compile Include="PaymentRegisterReport.aspx.designer.cs">
       <DependentUpon>PaymentRegisterReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ApAgingReport.aspx.cs">
+      <DependentUpon>ApAgingReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ApAgingReport.aspx.designer.cs">
+      <DependentUpon>ApAgingReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="VoucherReportPdf.aspx.cs">
       <DependentUpon>VoucherReportPdf.aspx</DependentUpon>

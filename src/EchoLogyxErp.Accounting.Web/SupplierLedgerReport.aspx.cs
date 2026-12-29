@@ -98,6 +98,7 @@ namespace EchoLogyxErp.Accounting.Web
                 rvSupplierLedger.LocalReport.DataSources.Add(new ReportDataSource(ReportDataSetName, rows));
                 rvSupplierLedger.LocalReport.Refresh();
 
+                pnlReportPlaceholder.Visible = false;
                 pnlReport.Visible = true;
                 lblMessage.Visible = false;
             }
@@ -105,6 +106,7 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 ShowMessage(ex.Message);
                 pnlReport.Visible = false;
+                pnlReportPlaceholder.Visible = true;
             }
         }
 

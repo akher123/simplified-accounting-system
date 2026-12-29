@@ -60,6 +60,7 @@
     <Compile Include="Services\VoucherTypePaymentModeService.cs" />
     <Compile Include="Services\TrialBalanceReportService.cs" />
     <Compile Include="Services\ReportService.cs" />
+    <Compile Include="Services\ApAgingOpenItemAllocator.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\EchoLogyxErp.Accounting.Data\EchoLogyxErp.Accounting.Data.csproj">

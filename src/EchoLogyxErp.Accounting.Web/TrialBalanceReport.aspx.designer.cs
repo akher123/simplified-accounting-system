@@ -9,6 +9,7 @@ namespace EchoLogyxErp.Accounting.Web
         protected global::System.Web.UI.WebControls.RequiredFieldValidator valToDate;
         protected global::System.Web.UI.WebControls.CompareValidator valDateRange;
         protected global::System.Web.UI.WebControls.Button btnViewReport;
+        protected global::System.Web.UI.WebControls.Panel pnlReportPlaceholder;
         protected global::System.Web.UI.WebControls.Panel pnlReport;
         protected global::Microsoft.Reporting.WebForms.ReportViewer rvTrialBalance;
     }

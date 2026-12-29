@@ -105,6 +105,15 @@ namespace EchoLogyxErp.Accounting.Web
         protected global::System.Web.UI.WebControls.Button btnViewReport;
 
         /// <summary>
+        /// pnlReportPlaceholder control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlReportPlaceholder;
+
+        /// <summary>
         /// pnlReport control.
         /// </summary>
         /// <remarks>
