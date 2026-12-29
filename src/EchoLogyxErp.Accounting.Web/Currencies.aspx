@@ -29,7 +29,7 @@
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvCurrencies" runat="server"
-                            CssClass="table table-striped table-hover align-middle"
+                            CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="CurrencyId"
                             OnRowCommand="gvCurrencies_RowCommand" EmptyDataText="No currencies found."
                             HeaderStyle-CssClass="table-light">

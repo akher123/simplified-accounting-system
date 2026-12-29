@@ -28,7 +28,7 @@
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvSuppliers" runat="server"
-                            CssClass="table table-striped table-hover align-middle"
+                            CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="SupplierID"
                             OnRowCommand="gvSuppliers_RowCommand" EmptyDataText="No suppliers found."
                             HeaderStyle-CssClass="table-light">

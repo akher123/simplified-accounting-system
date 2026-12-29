@@ -29,7 +29,7 @@
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvPaymentModes" runat="server"
-                            CssClass="table table-striped table-hover align-middle"
+                            CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="PaymentModeId"
                             OnRowCommand="gvPaymentModes_RowCommand" EmptyDataText="No payment modes found."
                             HeaderStyle-CssClass="table-light">

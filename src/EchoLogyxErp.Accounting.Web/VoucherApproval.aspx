@@ -43,7 +43,7 @@
                     </div>
                     <div class="table-responsive">
                         <asp:GridView ID="gvPending" runat="server"
-                            CssClass="table table-striped table-hover align-middle"
+                            CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="VoucherId"
                             OnRowCommand="gvPending_RowCommand" EmptyDataText="No vouchers pending approval."
                             HeaderStyle-CssClass="table-light">

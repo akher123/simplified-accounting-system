@@ -23,7 +23,7 @@
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvVoucherTypes" runat="server"
-                            CssClass="table table-striped table-hover align-middle"
+                            CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="VoucherTypeId"
                             OnRowCommand="gvVoucherTypes_RowCommand" EmptyDataText="No voucher types found."
                             HeaderStyle-CssClass="table-light">

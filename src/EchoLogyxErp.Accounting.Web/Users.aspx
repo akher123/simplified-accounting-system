@@ -23,7 +23,7 @@
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvUsers" runat="server"
-                            CssClass="table table-striped table-hover align-middle"
+                            CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="UserId"
                             OnRowCommand="gvUsers_RowCommand" EmptyDataText="No users found."
                             HeaderStyle-CssClass="table-light">

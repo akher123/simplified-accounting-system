@@ -41,7 +41,7 @@
                     </div>
                     <div class="table-responsive">
                         <asp:GridView ID="gvVouchers" runat="server"
-                            CssClass="table table-striped table-hover align-middle"
+                            CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="VoucherId"
                             OnRowCommand="gvVouchers_RowCommand" EmptyDataText="No vouchers found."
                             HeaderStyle-CssClass="table-light">

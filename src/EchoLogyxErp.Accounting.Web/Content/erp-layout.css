@@ -16,7 +16,7 @@
     bottom: 0;
     z-index: 1040;
     overflow-y: auto;
-    border-right: 1px solid var(--erp-border);
+    border-right: 1px solid var(--erp-sidebar-border);
     transition: transform 0.2s ease;
 }
 
@@ -30,12 +30,29 @@
     background: var(--erp-sidebar-bg);
 }
 
+.erp-sidebar .erp-brand,
+.erp-sidebar-offcanvas .erp-brand {
+    border-bottom-color: var(--erp-sidebar-border);
+}
+
 .erp-brand-title {
     font-size: 1rem;
     font-weight: 600;
     color: var(--erp-text);
     margin: 0;
     line-height: 1.25;
+}
+
+.erp-sidebar .erp-brand-title,
+.erp-sidebar-offcanvas .erp-brand-title {
+    color: var(--erp-sidebar-text);
+}
+
+.erp-sidebar .erp-brand-word-echo,
+.erp-sidebar-offcanvas .erp-brand-word-echo,
+.erp-sidebar .erp-brand-title-suffix,
+.erp-sidebar-offcanvas .erp-brand-title-suffix {
+    color: var(--erp-sidebar-text);
 }
 
 .erp-brand-subtitle {
@@ -121,6 +138,11 @@
     border-left: 1px solid var(--erp-border);
 }
 
+.erp-sidebar .erp-nav-group-items,
+.erp-sidebar-offcanvas .erp-nav-group-items {
+    border-left-color: var(--erp-sidebar-border);
+}
+
 .erp-nav-group-collapsed > .erp-nav-group-items {
     display: none;
 }
@@ -162,6 +184,11 @@
     font-weight: 600;
     border-left: 2px solid var(--erp-sidebar-active-border);
     padding-left: calc(0.5rem - 2px);
+}
+
+.erp-sidebar .erp-nav-link.active,
+.erp-sidebar-offcanvas .erp-nav-link.active {
+    color: var(--erp-sidebar-text);
 }
 
 .erp-nav-link.disabled {
@@ -356,16 +383,8 @@
 }
 
 /* Dashboard */
-.erp-dashboard-welcome {
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--erp-border);
-}
-
-.erp-dashboard-welcome h1 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
+.erp-dashboard {
+    padding-top: 0.15rem;
 }
 
 .erp-dash-card {
@@ -374,6 +393,7 @@
     border-radius: var(--erp-radius);
     box-shadow: none;
     background: var(--erp-surface);
+    transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .erp-dash-card-soon {
@@ -382,19 +402,101 @@
 }
 
 .erp-dash-card .card-body {
-    padding: 0.75rem 1rem;
+    padding: 1rem 1.05rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 6.75rem;
 }
 
-.erp-dash-card h3 {
+.erp-dash-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.65rem;
+    border-radius: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--erp-text);
+    background: var(--erp-table-header-bg);
+    border: 1px solid var(--erp-border);
+}
+
+.erp-dashboard-section--operations .erp-dash-icon {
+    background: rgba(13, 110, 253, 0.1);
+    border-color: rgba(13, 110, 253, 0.22);
+}
+
+.erp-dashboard-section--reports .erp-dash-icon {
+    background: rgba(25, 135, 84, 0.1);
+    border-color: rgba(25, 135, 84, 0.22);
+}
+
+.erp-dashboard-section--admin .erp-dash-icon {
+    background: rgba(108, 117, 125, 0.12);
+    border-color: rgba(108, 117, 125, 0.28);
+}
+
+.erp-dash-title {
     font-size: 0.9375rem;
     font-weight: 600;
-    margin-bottom: 0.25rem;
+    margin: 0 0 0.35rem;
+    line-height: 1.3;
+    color: var(--erp-text);
 }
 
-.erp-dash-card p {
+.erp-dash-desc {
     font-size: 0.8125rem;
     color: var(--erp-text-muted);
+    margin: 0;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+.erp-dash-tile {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--erp-radius);
+    cursor: pointer;
+}
+
+.erp-dash-tile:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.erp-dash-tile:hover .erp-dash-card,
+.erp-dash-tile:focus-visible .erp-dash-card {
+    border-color: var(--erp-text-muted);
+    background: var(--erp-table-header-bg);
+}
+
+.erp-dash-tile:focus-visible {
+    outline: 2px solid var(--erp-text-muted);
+    outline-offset: 3px;
+}
+
+.erp-dashboard-section {
+    margin-bottom: 1.5rem;
+}
+
+.erp-dashboard-section:last-child {
     margin-bottom: 0.5rem;
+}
+
+.erp-dashboard-section-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--erp-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--erp-border);
 }
 
 .erp-soon-badge {

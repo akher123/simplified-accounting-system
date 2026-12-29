@@ -67,7 +67,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <asp:GridView ID="gvMappings" runat="server"
-                            CssClass="table table-striped table-hover align-middle mb-0"
+                            CssClass="table table-striped table-hover align-middle table-sm mb-0"
                             GridLines="None" AutoGenerateColumns="false"
                             EmptyDataText="No mappings defined for this company yet.">
                             <Columns>

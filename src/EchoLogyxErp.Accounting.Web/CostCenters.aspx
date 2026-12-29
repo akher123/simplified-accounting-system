@@ -29,7 +29,7 @@
                 <div class="card-body">
                     <div class="table-responsive">
                         <asp:GridView ID="gvCostCenters" runat="server"
-                            CssClass="table table-striped table-hover align-middle"
+                            CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="CostCenterId"
                             OnRowCommand="gvCostCenters_RowCommand" EmptyDataText="No cost centers found."
                             HeaderStyle-CssClass="table-light">

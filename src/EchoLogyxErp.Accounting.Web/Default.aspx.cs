@@ -9,9 +9,7 @@ namespace EchoLogyxErp.Accounting.Web
         {
             if (!IsPostBack)
             {
-                var user = PortalContext.CurrentUser;
-                litWelcomeName.Text = user?.DisplayName ?? "User";
-                phAdminRow.Visible = PortalContext.IsInRole(RoleCodes.SystemAdmin);
+                phAdminDashboard.Visible = PortalContext.IsInRole(RoleCodes.SystemAdmin);
             }
         }
     }
