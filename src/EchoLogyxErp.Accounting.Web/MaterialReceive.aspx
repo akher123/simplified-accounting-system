@@ -104,28 +104,28 @@
                                                 <asp:Label runat="server" AssociatedControlID="txtPoNo" CssClass="form-label">PO no</asp:Label>
                                                 <asp:TextBox ID="txtPoNo" runat="server" CssClass="form-control" />
                                                 <asp:RequiredFieldValidator ID="valPoNo" runat="server" ControlToValidate="txtPoNo"
-                                                    ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small d-block" Display="Dynamic"
+                                                    ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small field-validation-error" Display="Dynamic"
                                                     EnableClientScript="true" ErrorMessage="PO number is required." />
                                             </div>
                                             <div class="mb-1">
                                                 <asp:Label runat="server" AssociatedControlID="ddlSupplier" CssClass="form-label">Supplier</asp:Label>
                                                 <asp:DropDownList ID="ddlSupplier" runat="server" CssClass="form-select" />
                                                 <asp:RequiredFieldValidator ID="valSupplier" runat="server" ControlToValidate="ddlSupplier"
-                                                    InitialValue="" ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small d-block"
+                                                    InitialValue="" ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small field-validation-error"
                                                     Display="Dynamic" EnableClientScript="true" ErrorMessage="Supplier is required." />
                                             </div>
                                             <div class="mb-1">
                                                 <asp:Label runat="server" AssociatedControlID="txtReceiveNo" CssClass="form-label">Receive no</asp:Label>
                                                 <asp:TextBox ID="txtReceiveNo" runat="server" CssClass="form-control" />
                                                 <asp:RequiredFieldValidator ID="valReceiveNo" runat="server" ControlToValidate="txtReceiveNo"
-                                                    ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small d-block" Display="Dynamic"
+                                                    ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small field-validation-error" Display="Dynamic"
                                                     EnableClientScript="true" ErrorMessage="Receive number is required." />
                                             </div>
                                             <div class="mb-1">
                                                 <asp:Label runat="server" AssociatedControlID="txtReceiveDate" CssClass="form-label">Receive date</asp:Label>
                                                 <asp:TextBox ID="txtReceiveDate" runat="server" CssClass="form-control" TextMode="Date" />
                                                 <asp:RequiredFieldValidator ID="valReceiveDate" runat="server" ControlToValidate="txtReceiveDate"
-                                                    ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small d-block" Display="Dynamic"
+                                                    ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small field-validation-error" Display="Dynamic"
                                                     EnableClientScript="true" ErrorMessage="Receive date is required." />
                                             </div>
                                             <div class="mb-1">
@@ -137,10 +137,10 @@
                                                 <asp:TextBox ID="txtBillDate" runat="server" CssClass="form-control" TextMode="Date" />
                                             </div>
                                             <div class="mb-1">
-                                                <asp:Label runat="server" AssociatedControlID="ddlAccount" CssClass="form-label">Inventory account (map 0005)</asp:Label>
+                                                <asp:Label runat="server" AssociatedControlID="ddlAccount" CssClass="form-label">Store</asp:Label>
                                                 <asp:DropDownList ID="ddlAccount" runat="server" CssClass="form-select" />
                                                 <asp:RequiredFieldValidator ID="valAccount" runat="server" ControlToValidate="ddlAccount"
-                                                    InitialValue="" ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small d-block"
+                                                    InitialValue="" ValidationGroup="MaterialReceiveEntry" CssClass="text-danger small field-validation-error"
                                                     Display="Dynamic" EnableClientScript="true" ErrorMessage="Inventory account is required." />
                                             </div>
                                             <div>

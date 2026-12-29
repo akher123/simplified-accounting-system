@@ -60,7 +60,7 @@ namespace EchoLogyxErp.Accounting.Web
             StartNewMaterialReceive();
             SetModalTitle(isNew: true);
             HideModalMessage();
-            ShowEntryModal();
+            ShowEntryModal(clearValidation: true);
         }
 
         protected void btnNew_Click(object sender, EventArgs e)
@@ -74,7 +74,7 @@ namespace EchoLogyxErp.Accounting.Web
             StartNewMaterialReceive();
             SetModalTitle(isNew: true);
             HideModalMessage();
-            ShowEntryModal();
+            ShowEntryModal(clearValidation: true);
         }
 
         protected void ddlCompany_SelectedIndexChanged(object sender, EventArgs e)
@@ -137,7 +137,7 @@ namespace EchoLogyxErp.Accounting.Web
                 ClearLineEntry();
                 BindTempGrid();
                 HideModalMessage();
-                ShowEntryModal();
+                ShowEntryModal(clearValidation: true);
             }
             catch (ArgumentException ex)
             {
@@ -149,7 +149,7 @@ namespace EchoLogyxErp.Accounting.Web
         protected void btnCancelLineEdit_Click(object sender, EventArgs e)
         {
             ClearLineEntry();
-            ShowEntryModal();
+            ShowEntryModal(clearValidation: true);
         }
 
         protected void btnSaveMRR_Click(object sender, EventArgs e)
@@ -328,7 +328,7 @@ namespace EchoLogyxErp.Accounting.Web
             btnDeleteMRR.Visible = true;
             HideModalMessage();
             SetModalTitle(isNew: false, header.MRRNo);
-            ShowEntryModal();
+            ShowEntryModal(clearValidation: true);
         }
 
         protected void gvTempLines_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -353,7 +353,7 @@ namespace EchoLogyxErp.Accounting.Web
                 MaterialReceiveService.DeleteTempLine(tempLineId, companyId, userId);
                 BindTempGrid();
                 ClearLineEntry();
-                ShowEntryModal();
+                ShowEntryModal(clearValidation: true);
                 return;
             }
 
@@ -366,7 +366,7 @@ namespace EchoLogyxErp.Accounting.Web
                 txtRate.Text = line.Rate.ToString("G29", CultureInfo.InvariantCulture);
                 txtLineAmount.Text = line.Amount.ToString("N3", CultureInfo.InvariantCulture);
                 btnCancelLineEdit.Visible = true;
-                ShowEntryModal();
+                ShowEntryModal(clearValidation: true);
             }
         }
 
@@ -617,13 +617,33 @@ namespace EchoLogyxErp.Accounting.Web
             }
         }
 
-        private void ShowEntryModal()
+        private void ResetEntryValidation()
         {
+            foreach (BaseValidator validator in Page.Validators)
+            {
+                if (validator.ValidationGroup == "MaterialReceiveEntry")
+                {
+                    validator.IsValid = true;
+                }
+            }
+        }
+
+        private void ShowEntryModal(bool clearValidation = false)
+        {
+            if (clearValidation)
+            {
+                ResetEntryValidation();
+            }
+
+            var script = clearValidation
+                ? "materialReceiveModalShow();materialReceiveModalResetValidation();"
+                : "materialReceiveModalShow();";
+
             ScriptManager.RegisterStartupScript(
                 upMaterialReceive,
                 upMaterialReceive.GetType(),
-                "showMaterialReceiveModal",
-                "materialReceiveModalShow();",
+                "showMaterialReceiveModal" + DateTime.UtcNow.Ticks,
+                script,
                 true);
         }
 

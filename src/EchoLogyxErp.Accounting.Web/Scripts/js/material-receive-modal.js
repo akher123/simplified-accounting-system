@@ -25,3 +25,15 @@ function materialReceiveModalShow() {
         bootstrap.Modal.getOrCreateInstance(el).show();
     }
 }
+
+function materialReceiveModalResetValidation() {
+    if (typeof Page_Validators !== "undefined") {
+        for (var i = 0; i < Page_Validators.length; i++) {
+            var v = Page_Validators[i];
+            if (v.validationGroup === "MaterialReceiveEntry") {
+                v.isvalid = true;
+                ValidatorUpdateDisplay(v);
+            }
+        }
+    }
+}
