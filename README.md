@@ -34,6 +34,7 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/Reports/02_fn_amount_in_words.sql`
    - `src/Database/Scripts/Reports/03_StoredProcedure_GetVoucherReport.sql` (voucher print RDLC data)
    - `src/Database/Scripts/Reports/04_StoredProcedure_GetGeneralLedgerReport.sql` (general ledger RDLC data)
+   - `src/Database/Scripts/Reports/05_StoredProcedure_GetSupplierLedgerReport.sql` (supplier ledger RDLC data)
 
 ### Demo users (password for all: `Admin@123`)
 

@@ -112,6 +112,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string GetVoucherReport = "[accounting].GetVoucherReport";
 
         public const string GetGeneralLedgerReport = "[accounting].GetGeneralLedgerReport";
+        public const string GetSupplierLedgerReport = "[accounting].GetSupplierLedgerReport";
     }
 
     internal static class ChartOfAccountStoredProcedures

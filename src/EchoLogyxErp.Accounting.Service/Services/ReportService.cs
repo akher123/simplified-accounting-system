@@ -10,6 +10,8 @@ namespace EchoLogyxErp.Accounting.Service.Services
         IReadOnlyList<VoucherReportRow> GetVoucherReport(long companyId, long voucherId);
 
         IReadOnlyList<LedgerReportRow> GetGeneralLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate);
+
+        IReadOnlyList<SupplierLedgerReportRow> GetSupplierLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate);
     }
 
     public sealed class ReportService : IReportService
@@ -59,6 +61,31 @@ namespace EchoLogyxErp.Accounting.Service.Services
             }
 
             return new List<LedgerReportRow>(_repository.GetGeneralLedgerReport(companyId, userId, accountId, fromDate, toDate));
+        }
+
+        public IReadOnlyList<SupplierLedgerReportRow> GetSupplierLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate)
+        {
+            if (companyId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(companyId));
+            }
+
+            if (userId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(userId));
+            }
+
+            if (accountId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(accountId));
+            }
+
+            if (fromDate.Date > toDate.Date)
+            {
+                throw new ArgumentException("From date cannot be after to date.");
+            }
+
+            return new List<SupplierLedgerReportRow>(_repository.GetSupplierLedgerReport(companyId, userId, accountId, fromDate, toDate));
         }
     }
 }
