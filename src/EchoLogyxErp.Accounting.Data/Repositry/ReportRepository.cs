@@ -44,7 +44,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             return _dbContext.DbConnection.Query<VoucherReportRow>(
                 ReportStoredProcedures.GetVoucherReport,
                 new { CompanyId = companyId, VoucherId = voucherId },
-                commandType: CommandType.StoredProcedure);
+                commandType: CommandType.StoredProcedure,
+                commandTimeout: _dbContext.ReportCommandTimeout);
         }
 
         public IEnumerable<LedgerReportRow> GetGeneralLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate)
@@ -59,7 +60,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                     FromDate = fromDate.Date,
                     ToDate = toDate.Date
                 },
-                commandType: CommandType.StoredProcedure);
+                commandType: CommandType.StoredProcedure,
+                commandTimeout: _dbContext.ReportCommandTimeout);
         }
 
         public IEnumerable<SupplierLedgerReportRow> GetSupplierLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate)
@@ -74,7 +76,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                     FromDate = fromDate.Date,
                     ToDate = toDate.Date
                 },
-                commandType: CommandType.StoredProcedure);
+                commandType: CommandType.StoredProcedure,
+                commandTimeout: _dbContext.ReportCommandTimeout);
         }
 
         public IEnumerable<PaymentRegisterReportRow> GetPaymentRegisterReport(
@@ -96,7 +99,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                     VoucherStatus = voucherStatus,
                     VoucherTypeCodes = voucherTypeCodes
                 },
-                commandType: CommandType.StoredProcedure);
+                commandType: CommandType.StoredProcedure,
+                commandTimeout: _dbContext.ReportCommandTimeout);
         }
 
         public IEnumerable<ApAgingMovementRow> GetApAgingGlMovements(
@@ -114,7 +118,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                     AsOfDate = asOfDate.Date,
                     SupplierId = supplierId
                 },
-                commandType: CommandType.StoredProcedure);
+                commandType: CommandType.StoredProcedure,
+                commandTimeout: _dbContext.ReportCommandTimeout);
         }
     }
 }

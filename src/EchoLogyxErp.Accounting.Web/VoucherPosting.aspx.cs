@@ -530,42 +530,11 @@ namespace EchoLogyxErp.Accounting.Web
                 return;
             }
 
-            var tree = ChartOfAccountService.GetChartOfAccount(companyId);
-            foreach (var node in FlattenGlAccounts(tree))
+            foreach (var account in ChartOfAccountService.GetGlAccounts(companyId))
             {
-                ddlAccount.Items.Add(new ListItem(string.Format("{0} — {1}", node.Code, node.Name), node.RecordId.ToString()));
-            }
-        }
-
-        private static IEnumerable<ChartOfAccountTreeNode> FlattenGlAccounts(IReadOnlyList<ChartOfAccountTreeNode> roots)
-        {
-            foreach (var root in roots)
-            {
-                foreach (var gl in Walk(root))
-                {
-                    yield return gl;
-                }
-            }
-        }
-
-        private static IEnumerable<ChartOfAccountTreeNode> Walk(ChartOfAccountTreeNode node)
-        {
-            if (string.Equals(node.ControlCode, "G", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return node;
-            }
-
-            if (node.Items == null)
-            {
-                yield break;
-            }
-
-            foreach (var child in node.Items)
-            {
-                foreach (var gl in Walk(child))
-                {
-                    yield return gl;
-                }
+                ddlAccount.Items.Add(new ListItem(
+                    string.Format("{0} — {1}", account.AccountCode, account.AccountName),
+                    account.AccountId.ToString()));
             }
         }
 
@@ -621,7 +590,7 @@ namespace EchoLogyxErp.Accounting.Web
             gvTempLines.DataSource = lines;
             gvTempLines.DataBind();
 
-            var balance = VoucherPostingService.GetTempBalance(companyId, userId);
+            var balance = VoucherPostingService.ComputeTempBalance(lines);
             lblDebitTotal.Text = balance.DebitTotal.ToString("N3");
             lblCreditTotal.Text = balance.CreditTotal.ToString("N3");
             lblBalanceStatus.Text = balance.IsBalanced ? "Balanced" : "Out of balance";

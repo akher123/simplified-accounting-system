@@ -24,18 +24,25 @@ namespace EchoLogyxErp.Accounting.Data.Context
             _dbConnection = dbConnection ?? throw new ArgumentNullException(nameof(dbConnection));
         }
 
+        public int DefaultCommandTimeout => 30;
+
+        public int ReportCommandTimeout => 120;
+
         public IDbConnection DbConnection
         {
             get
             {
                 ThrowIfDisposed();
-                if (_dbConnection.State != ConnectionState.Open)
-                {
-                    _dbConnection.Open();
-                }
-
+                EnsureConnectionOpen();
                 return _dbConnection;
             }
+        }
+
+        public IDbTransaction BeginTransaction()
+        {
+            ThrowIfDisposed();
+            EnsureConnectionOpen();
+            return _dbConnection.BeginTransaction();
         }
 
         public void Dispose()
@@ -51,12 +58,30 @@ namespace EchoLogyxErp.Accounting.Data.Context
                 return;
             }
 
-            if (disposing)
+            if (disposing && _dbConnection != null)
             {
-                _dbConnection?.Dispose();
+                if (_dbConnection.State != ConnectionState.Closed)
+                {
+                    _dbConnection.Close();
+                }
+
+                _dbConnection.Dispose();
             }
 
             _disposed = true;
+        }
+
+        private void EnsureConnectionOpen()
+        {
+            if (_dbConnection.State == ConnectionState.Broken)
+            {
+                _dbConnection.Close();
+            }
+
+            if (_dbConnection.State != ConnectionState.Open)
+            {
+                _dbConnection.Open();
+            }
         }
 
         private void ThrowIfDisposed()

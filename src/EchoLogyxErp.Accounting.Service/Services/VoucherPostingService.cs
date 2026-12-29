@@ -25,6 +25,8 @@ namespace EchoLogyxErp.Accounting.Service.Services
 
         VoucherTempBalance GetTempBalance(long companyId, long userId);
 
+        VoucherTempBalance ComputeTempBalance(IReadOnlyList<VoucherTempLineListItem> lines);
+
         void ClearTempLines(long companyId, long userId);
 
         void BeginEditVoucher(long voucherId, long companyId, long userId);
@@ -141,7 +143,16 @@ namespace EchoLogyxErp.Accounting.Service.Services
 
         public VoucherTempBalance GetTempBalance(long companyId, long userId)
         {
-            var lines = GetTempLines(companyId, userId).ToList();
+            return ComputeTempBalance(GetTempLines(companyId, userId).ToList());
+        }
+
+        public VoucherTempBalance ComputeTempBalance(IReadOnlyList<VoucherTempLineListItem> lines)
+        {
+            if (lines == null)
+            {
+                throw new ArgumentNullException(nameof(lines));
+            }
+
             var debitTotal = Math.Round(lines.Sum(x => x.DebitAmount), 2);
             var creditTotal = Math.Round(lines.Sum(x => x.CreditAmount), 2);
             var diff = Math.Round(debitTotal - creditTotal, 2);

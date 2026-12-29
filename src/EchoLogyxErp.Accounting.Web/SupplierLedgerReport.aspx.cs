@@ -45,7 +45,7 @@ namespace EchoLogyxErp.Accounting.Web
                 txtToDate.Text = today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             }
 
-            if (user.CompanyId > 0)
+            if (!IsPostBack && user.CompanyId > 0)
             {
                 RegisterAccountScript(user.CompanyId);
             }

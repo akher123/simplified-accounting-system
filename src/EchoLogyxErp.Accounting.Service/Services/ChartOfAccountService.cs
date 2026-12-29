@@ -19,6 +19,8 @@ namespace EchoLogyxErp.Accounting.Service.Services
 
         IReadOnlyList<AccountListItem> GetGlAccountsByAccountMain(long companyId, long accountMainId, string searchText = null);
 
+        IReadOnlyList<AccountListItem> GetGlAccounts(long companyId);
+
         bool IsAccountUnderMain(long companyId, long accountId, long accountMainId);
     }
 
@@ -40,14 +42,11 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 throw new ArgumentOutOfRangeException(nameof(companyId));
             }
 
-            var categories = _repository.GetCategories(companyId).ToList();
-            var classes = _repository.GetClasses(companyId).ToList();
-            var mains = _repository.GetMains(companyId).ToList();
-            var maps = _repository.GetMaps(companyId).ToList();
-            var accounts = _repository.GetAccounts(companyId).ToList();
+            var data = _repository.LoadChartOfAccountData(companyId);
+            var lookups = ChartOfAccountLookups.Create(data.Classes, data.Mains, data.Maps, data.Accounts);
 
             var roots = new List<ChartOfAccountTreeNode>();
-            foreach (var category in categories)
+            foreach (var category in data.Categories)
             {
                 var categoryNode = new ChartOfAccountTreeNode
                 {
@@ -60,9 +59,8 @@ namespace EchoLogyxErp.Accounting.Service.Services
                     Expanded = true
                 };
 
-                categoryNode.Items = classes
-                    .Where(c => c.AccountCategoryId == category.AccountCategoryId)
-                    .Select(ac => BuildClassNode(ac, mains, maps, accounts))
+                categoryNode.Items = lookups.ClassesByCategory[category.AccountCategoryId]
+                    .Select(ac => BuildClassNode(ac, lookups))
                     .ToList();
 
                 roots.Add(categoryNode);
@@ -202,11 +200,71 @@ namespace EchoLogyxErp.Accounting.Service.Services
             }
         }
 
-        private static ChartOfAccountTreeNode BuildClassNode(
-            AccountClassListItem ac,
-            List<AccountMainListItem> mains,
-            List<AccountMapListItem> maps,
-            List<AccountListItem> accounts)
+        private sealed class ChartOfAccountLookups
+        {
+            public ILookup<long, AccountClassListItem> ClassesByCategory { get; private set; }
+
+            public ILookup<long, AccountMainListItem> MainsByClass { get; private set; }
+
+            public ILookup<MapParentKey, AccountMapListItem> MapsByParent { get; private set; }
+
+            public ILookup<long, AccountListItem> AccountsByMap { get; private set; }
+
+            public static ChartOfAccountLookups Create(
+                List<AccountClassListItem> classes,
+                List<AccountMainListItem> mains,
+                List<AccountMapListItem> maps,
+                List<AccountListItem> accounts)
+            {
+                return new ChartOfAccountLookups
+                {
+                    ClassesByCategory = classes.ToLookup(c => c.AccountCategoryId),
+                    MainsByClass = mains.ToLookup(m => m.AccountClassId),
+                    MapsByParent = maps.ToLookup(m => new MapParentKey(m.AccountMainId, NormalizeParentMapCode(m.ParentMapCode))),
+                    AccountsByMap = accounts.ToLookup(a => a.AccountMapId)
+                };
+            }
+        }
+
+        private readonly struct MapParentKey : IEquatable<MapParentKey>
+        {
+            public MapParentKey(long accountMainId, string parentMapCode)
+            {
+                AccountMainId = accountMainId;
+                ParentMapCode = parentMapCode ?? string.Empty;
+            }
+
+            public long AccountMainId { get; }
+
+            public string ParentMapCode { get; }
+
+            public bool Equals(MapParentKey other)
+            {
+                return AccountMainId == other.AccountMainId
+                    && string.Equals(ParentMapCode, other.ParentMapCode, StringComparison.OrdinalIgnoreCase);
+            }
+
+            public override bool Equals(object obj)
+            {
+                return obj is MapParentKey other && Equals(other);
+            }
+
+            public override int GetHashCode()
+            {
+                unchecked
+                {
+                    return (AccountMainId.GetHashCode() * 397)
+                        ^ StringComparer.OrdinalIgnoreCase.GetHashCode(ParentMapCode ?? string.Empty);
+                }
+            }
+        }
+
+        private static string NormalizeParentMapCode(string parentMapCode)
+        {
+            return string.IsNullOrEmpty(parentMapCode) ? "0000" : parentMapCode;
+        }
+
+        private static ChartOfAccountTreeNode BuildClassNode(AccountClassListItem ac, ChartOfAccountLookups lookups)
         {
             return new ChartOfAccountTreeNode
             {
@@ -217,17 +275,13 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 Text = ac.ClassName,
                 Name = ac.ClassName,
                 Expanded = false,
-                Items = mains
-                    .Where(m => m.AccountClassId == ac.AccountClassId)
-                    .Select(mc => BuildMainNode(mc, maps, accounts))
+                Items = lookups.MainsByClass[ac.AccountClassId]
+                    .Select(mc => BuildMainNode(mc, lookups))
                     .ToList()
             };
         }
 
-        private static ChartOfAccountTreeNode BuildMainNode(
-            AccountMainListItem mc,
-            List<AccountMapListItem> maps,
-            List<AccountListItem> accounts)
+        private static ChartOfAccountTreeNode BuildMainNode(AccountMainListItem mc, ChartOfAccountLookups lookups)
         {
             var prefix = mc.ClassCode + mc.MainCode;
             return new ChartOfAccountTreeNode
@@ -239,13 +293,12 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 Text = mc.MainName,
                 Name = mc.MainName,
                 Expanded = false,
-                Items = BuildMapChildren(maps, accounts, mc.AccountMainId, mc.ClassCode, mc.MainCode, "0000", new HashSet<string>())
+                Items = BuildMapChildren(lookups, mc.AccountMainId, mc.ClassCode, mc.MainCode, "0000", new HashSet<string>())
             };
         }
 
         private static List<ChartOfAccountTreeNode> BuildMapChildren(
-            List<AccountMapListItem> maps,
-            List<AccountListItem> accounts,
+            ChartOfAccountLookups lookups,
             long accountMainId,
             string classCode,
             string mainCode,
@@ -253,23 +306,19 @@ namespace EchoLogyxErp.Accounting.Service.Services
             HashSet<string> visited)
         {
             var prefix = classCode + mainCode;
-            var children = maps
-                .Where(m => m.AccountMainId == accountMainId && string.Equals(m.ParentMapCode, parentMapCode, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
+            var parentKey = new MapParentKey(accountMainId, parentMapCode);
             var nodes = new List<ChartOfAccountTreeNode>();
-            foreach (var map in children)
+            foreach (var map in lookups.MapsByParent[parentKey])
             {
                 List<ChartOfAccountTreeNode> childMaps = new List<ChartOfAccountTreeNode>();
                 if (!string.IsNullOrEmpty(map.MapCode) && visited.Add(map.MapCode))
                 {
-                    childMaps = BuildMapChildren(maps, accounts, accountMainId, classCode, mainCode, map.MapCode, visited);
+                    childMaps = BuildMapChildren(lookups, accountMainId, classCode, mainCode, map.MapCode, visited);
                     visited.Remove(map.MapCode);
                 }
 
                 var glHeads = childMaps.Count == 0
-                    ? accounts
-                        .Where(a => a.AccountMapId == map.AccountMapId)
+                    ? lookups.AccountsByMap[map.AccountMapId]
                         .Select(sc => new ChartOfAccountTreeNode
                         {
                             RecordId = sc.AccountId,
@@ -509,6 +558,19 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 .ToList();
 
             return accounts;
+        }
+
+        public IReadOnlyList<AccountListItem> GetGlAccounts(long companyId)
+        {
+            if (companyId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(companyId));
+            }
+
+            return _repository
+                .GetAccounts(companyId)
+                .OrderBy(a => a.AccountCode)
+                .ToList();
         }
 
         public bool IsAccountUnderMain(long companyId, long accountId, long accountMainId)

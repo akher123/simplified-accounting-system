@@ -464,7 +464,7 @@ namespace EchoLogyxErp.Accounting.Web
             var lines = MaterialReceiveService.GetTempLines(companyId, userId).ToList();
             gvTempLines.DataSource = lines;
             gvTempLines.DataBind();
-            lblLineTotal.Text = MaterialReceiveService.GetTempLineTotal(companyId, userId).ToString("N3");
+            lblLineTotal.Text = lines.Sum(x => x.Amount).ToString("N3");
         }
 
         private void ClearLineEntry()

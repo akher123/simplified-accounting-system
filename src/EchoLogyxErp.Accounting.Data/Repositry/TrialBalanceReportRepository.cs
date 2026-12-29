@@ -32,7 +32,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                     FromDate = fromDate.Date,
                     ToDate = toDate.Date
                 },
-                commandType: CommandType.StoredProcedure);
+                commandType: CommandType.StoredProcedure,
+                commandTimeout: _dbContext.ReportCommandTimeout);
         }
     }
 }

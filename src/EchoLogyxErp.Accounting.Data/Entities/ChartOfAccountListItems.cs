@@ -93,4 +93,17 @@ namespace EchoLogyxErp.Accounting.Data.Entities
 
         public string ClassCode { get; set; }
     }
+
+    public sealed class ChartOfAccountDataBundle
+    {
+        public System.Collections.Generic.List<AccountCategoryListItem> Categories { get; set; }
+
+        public System.Collections.Generic.List<AccountClassListItem> Classes { get; set; }
+
+        public System.Collections.Generic.List<AccountMainListItem> Mains { get; set; }
+
+        public System.Collections.Generic.List<AccountMapListItem> Maps { get; set; }
+
+        public System.Collections.Generic.List<AccountListItem> Accounts { get; set; }
+    }
 }

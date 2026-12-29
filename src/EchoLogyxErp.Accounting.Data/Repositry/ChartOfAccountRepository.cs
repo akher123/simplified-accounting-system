@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using Dapper;
 using EchoLogyxErp.Accounting.Data.Context;
 using EchoLogyxErp.Accounting.Data.Entities;
@@ -18,6 +19,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         IEnumerable<AccountMapListItem> GetMaps(long companyId);
 
         IEnumerable<AccountListItem> GetAccounts(long companyId);
+
+        ChartOfAccountDataBundle LoadChartOfAccountData(long companyId);
 
         IEnumerable<AccountListItem> GetGlAccountsByAccountMain(long companyId, long accountMainId, string searchText);
 
@@ -99,6 +102,31 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                 ChartOfAccountStoredProcedures.GetAccounts,
                 new { CompanyId = companyId },
                 commandType: CommandType.StoredProcedure);
+        }
+
+        public ChartOfAccountDataBundle LoadChartOfAccountData(long companyId)
+        {
+            const string batch = @"
+EXEC " + ChartOfAccountStoredProcedures.GetAccountCategories + @" @CompanyId;
+EXEC " + ChartOfAccountStoredProcedures.GetAccountClasses + @" @CompanyId;
+EXEC " + ChartOfAccountStoredProcedures.GetAccountMains + @" @CompanyId;
+EXEC " + ChartOfAccountStoredProcedures.GetAccountMaps + @" @CompanyId;
+EXEC " + ChartOfAccountStoredProcedures.GetAccounts + @" @CompanyId;";
+
+            using (var multi = _dbContext.DbConnection.QueryMultiple(
+                batch,
+                new { CompanyId = companyId },
+                commandTimeout: _dbContext.DefaultCommandTimeout))
+            {
+                return new ChartOfAccountDataBundle
+                {
+                    Categories = multi.Read<AccountCategoryListItem>().AsList(),
+                    Classes = multi.Read<AccountClassListItem>().AsList(),
+                    Mains = multi.Read<AccountMainListItem>().AsList(),
+                    Maps = multi.Read<AccountMapListItem>().AsList(),
+                    Accounts = multi.Read<AccountListItem>().AsList()
+                };
+            }
         }
 
         public IEnumerable<AccountListItem> GetGlAccountsByAccountMain(long companyId, long accountMainId, string searchText)

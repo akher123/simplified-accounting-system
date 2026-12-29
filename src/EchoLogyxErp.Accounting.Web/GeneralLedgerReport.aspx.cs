@@ -9,7 +9,6 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Service.Services;
 using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
-using EchoLogyxErp.Accounting.Shared.Models;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Microsoft.Reporting.WebForms;
 using Ninject;
@@ -46,7 +45,7 @@ namespace EchoLogyxErp.Accounting.Web
                 txtToDate.Text = today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             }
 
-            if (user.CompanyId > 0)
+            if (!IsPostBack && user.CompanyId > 0)
             {
                 RegisterAccountScript(user.CompanyId);
             }
@@ -118,15 +117,14 @@ namespace EchoLogyxErp.Accounting.Web
 
         private void RegisterAccountScript(long companyId)
         {
-            var accounts = FlattenGlAccounts(ChartOfAccountService.GetChartOfAccount(companyId))
+            var accounts = ChartOfAccountService.GetGlAccounts(companyId)
                 .Select(a => new
                 {
-                    id = a.RecordId,
-                    code = a.Code ?? string.Empty,
-                    name = a.Name ?? string.Empty,
-                    label = string.Format(CultureInfo.InvariantCulture, "{0} — {1}", a.Code, a.Name)
+                    id = a.AccountId,
+                    code = a.AccountCode ?? string.Empty,
+                    name = a.AccountName ?? string.Empty,
+                    label = string.Format(CultureInfo.InvariantCulture, "{0} — {1}", a.AccountCode, a.AccountName)
                 })
-                .OrderBy(a => a.code)
                 .ToList();
 
             var json = new JavaScriptSerializer().Serialize(accounts);
@@ -135,38 +133,6 @@ namespace EchoLogyxErp.Accounting.Web
             script.Append(json);
             script.Append(";");
             Page.ClientScript.RegisterStartupScript(GetType(), "generalLedgerAccounts", script.ToString(), true);
-        }
-
-        private static IEnumerable<ChartOfAccountTreeNode> FlattenGlAccounts(IReadOnlyList<ChartOfAccountTreeNode> roots)
-        {
-            foreach (var root in roots)
-            {
-                foreach (var gl in Walk(root))
-                {
-                    yield return gl;
-                }
-            }
-        }
-
-        private static IEnumerable<ChartOfAccountTreeNode> Walk(ChartOfAccountTreeNode node)
-        {
-            if (string.Equals(node.ControlCode, "G", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return node;
-            }
-
-            if (node.Items == null)
-            {
-                yield break;
-            }
-
-            foreach (var child in node.Items)
-            {
-                foreach (var gl in Walk(child))
-                {
-                    yield return gl;
-                }
-            }
         }
 
         private static bool TryParseDate(string text, out DateTime date)
