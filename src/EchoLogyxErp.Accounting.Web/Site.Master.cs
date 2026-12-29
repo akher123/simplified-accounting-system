@@ -104,7 +104,7 @@ namespace EchoLogyxErp.Accounting.Web
             AppendNavTreeLink(sb, "AP aging", "#", false, true, "Accounts payable aging");
             AppendNavTreeLink(sb, "General ledger", ResolveUrl("~/GeneralLedgerReport"), IsActive(current, "generalledgerreport"), false, "General ledger report");
             AppendNavTreeLink(sb, "Trial balance", ResolveUrl("~/TrialBalanceReport"), IsActive(current, "trialbalancereport"), false);
-            AppendNavTreeLink(sb, "Payment register", "#", false, true, "Supplier payment register");
+            AppendNavTreeLink(sb, "Payment register", ResolveUrl("~/PaymentRegisterReport"), IsActive(current, "paymentregisterreport"), false, "Supplier payment register");
             AppendNavGroupEnd(sb);
 
             AppendNavTreeEnd(sb);

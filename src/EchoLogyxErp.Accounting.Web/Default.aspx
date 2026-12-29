@@ -184,6 +184,17 @@
                         </article>
                     </a>
                 </div>
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <a runat="server" href="~/PaymentRegisterReport" class="erp-dash-tile">
+                        <article class="erp-dash-card h-100">
+                            <div class="card-body">
+                                <span class="erp-dash-icon" aria-hidden="true">PR</span>
+                                <h3 class="erp-dash-title">Payment register</h3>
+                                <p class="erp-dash-desc">Approved CP, BP, and LCP payments.</p>
+                            </div>
+                        </article>
+                    </a>
+                </div>
             </div>
         </section>
 

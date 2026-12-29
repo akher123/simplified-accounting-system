@@ -16,6 +16,10 @@ namespace EchoLogyxErp.Accounting.Service.Services
         void UpdateChartOfAccount(ChartOfAccountSaveCommand command);
 
         void DeleteGlAccount(long companyId, long accountId);
+
+        IReadOnlyList<AccountListItem> GetGlAccountsByAccountMain(long companyId, long accountMainId, string searchText = null);
+
+        bool IsAccountUnderMain(long companyId, long accountId, long accountMainId);
     }
 
     public class ChartOfAccountService : IChartOfAccountService
@@ -485,6 +489,39 @@ namespace EchoLogyxErp.Accounting.Service.Services
         {
             return ReservedCashBankMapCodes.Any(code =>
                 string.Equals(code, mapCode, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public IReadOnlyList<AccountListItem> GetGlAccountsByAccountMain(long companyId, long accountMainId, string searchText = null)
+        {
+            if (companyId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(companyId));
+            }
+
+            if (accountMainId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(accountMainId));
+            }
+
+            var accounts = _repository
+                .GetGlAccountsByAccountMain(companyId, accountMainId, searchText)
+                .OrderBy(a => a.AccountCode)
+                .ToList();
+
+            return accounts;
+        }
+
+        public bool IsAccountUnderMain(long companyId, long accountId, long accountMainId)
+        {
+            if (companyId <= 0 || accountId <= 0 || accountMainId <= 0)
+            {
+                return false;
+            }
+
+            var account = _repository.GetAccountById(accountId);
+            return account != null
+                && account.CompanyId == companyId
+                && account.AccountMainId == accountMainId;
         }
     }
 }

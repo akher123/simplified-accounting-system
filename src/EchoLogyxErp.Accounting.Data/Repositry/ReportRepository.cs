@@ -14,6 +14,14 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         IEnumerable<LedgerReportRow> GetGeneralLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate);
 
         IEnumerable<SupplierLedgerReportRow> GetSupplierLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate);
+
+        IEnumerable<PaymentRegisterReportRow> GetPaymentRegisterReport(
+            long companyId,
+            long userId,
+            DateTime? fromDate,
+            DateTime? toDate,
+            string voucherStatus,
+            string voucherTypeCodes);
     }
 
     public sealed class ReportRepository : IReportRepository
@@ -59,6 +67,28 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                     AccountId = accountId,
                     FromDate = fromDate.Date,
                     ToDate = toDate.Date
+                },
+                commandType: CommandType.StoredProcedure);
+        }
+
+        public IEnumerable<PaymentRegisterReportRow> GetPaymentRegisterReport(
+            long companyId,
+            long userId,
+            DateTime? fromDate,
+            DateTime? toDate,
+            string voucherStatus,
+            string voucherTypeCodes)
+        {
+            return _dbContext.DbConnection.Query<PaymentRegisterReportRow>(
+                ReportStoredProcedures.GetPaymentRegisterReport,
+                new
+                {
+                    CompanyId = companyId,
+                    UserId = userId,
+                    FromDate = fromDate?.Date,
+                    ToDate = toDate?.Date,
+                    VoucherStatus = voucherStatus,
+                    VoucherTypeCodes = voucherTypeCodes
                 },
                 commandType: CommandType.StoredProcedure);
         }

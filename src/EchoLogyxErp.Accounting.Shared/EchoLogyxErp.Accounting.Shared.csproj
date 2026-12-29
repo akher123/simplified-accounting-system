@@ -47,6 +47,7 @@
     <Compile Include="Models\VoucherReportRow.cs" />
     <Compile Include="Models\LedgerReportRow.cs" />
     <Compile Include="Models\SupplierLedgerReportRow.cs" />
+    <Compile Include="Models\PaymentRegisterReportRow.cs" />
     <Compile Include="Models\VoucherModels.cs" />
     <Compile Include="Helper\SessionHelper\HttpContextHelper.cs" />
     <Compile Include="Helper\SessionHelper\PortalContext.cs" />

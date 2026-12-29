@@ -11,7 +11,7 @@
     <header class="erp-page-header">
         <p class="erp-page-kicker">Reports</p>
         <h1 class="erp-page-title">Supplier ledger</h1>
-        <p class="erp-page-lead">Choose a payable account (03/05) and period, then preview the supplier statement below.</p>
+        <p class="erp-page-lead">Choose a payable GL account and period, then preview the supplier statement below.</p>
     </header>
 
     <asp:Label ID="lblMessage" runat="server" CssClass="alert alert-warning d-block" Visible="false" />

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -9,7 +8,6 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Service.Services;
 using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
-using EchoLogyxErp.Accounting.Shared.Models;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Microsoft.Reporting.WebForms;
 using Ninject;
@@ -19,7 +17,7 @@ namespace EchoLogyxErp.Accounting.Web
     public partial class SupplierLedgerReport : SecurePage
     {
         private const string ReportDataSetName = "SupplierLedgerReportDataSet";
-        private static readonly string[] PayableAccountPrefixes = { "03", "05" };
+        private const long PayableAccountMainId = 16;
 
         [Inject]
         public IReportService ReportService { get; set; }
@@ -112,21 +110,29 @@ namespace EchoLogyxErp.Accounting.Web
 
         protected void valAccount_ServerValidate(object source, ServerValidateEventArgs args)
         {
-            args.IsValid = long.TryParse(hfSupplierAccountId.Value, out var accountId) && accountId > 0;
+            if (!long.TryParse(hfSupplierAccountId.Value, out var accountId) || accountId <= 0)
+            {
+                args.IsValid = false;
+                return;
+            }
+
+            var user = PortalContext.CurrentUser;
+            args.IsValid = user != null
+                && user.CompanyId > 0
+                && ChartOfAccountService.IsAccountUnderMain(user.CompanyId, accountId, PayableAccountMainId);
         }
 
         private void RegisterAccountScript(long companyId)
         {
-            var accounts = FlattenGlAccounts(ChartOfAccountService.GetChartOfAccount(companyId))
-                .Where(IsPayableAccount)
+            var accounts = ChartOfAccountService
+                .GetGlAccountsByAccountMain(companyId, PayableAccountMainId)
                 .Select(a => new
                 {
-                    id = a.RecordId,
-                    code = a.Code ?? string.Empty,
-                    name = a.Name ?? string.Empty,
-                    label = string.Format(CultureInfo.InvariantCulture, "{0} — {1}", a.Code, a.Name)
+                    id = a.AccountId,
+                    code = a.AccountCode ?? string.Empty,
+                    name = a.AccountName ?? string.Empty,
+                    label = string.Format(CultureInfo.InvariantCulture, "{0} — {1}", a.AccountCode, a.AccountName)
                 })
-                .OrderBy(a => a.code)
                 .ToList();
 
             var json = new JavaScriptSerializer().Serialize(accounts);
@@ -135,49 +141,6 @@ namespace EchoLogyxErp.Accounting.Web
             script.Append(json);
             script.Append(";");
             Page.ClientScript.RegisterStartupScript(GetType(), "supplierLedgerAccounts", script.ToString(), true);
-        }
-
-        private static bool IsPayableAccount(ChartOfAccountTreeNode node)
-        {
-            var code = node.Code?.Trim();
-            if (string.IsNullOrEmpty(code))
-            {
-                return false;
-            }
-
-            return PayableAccountPrefixes.Any(p => code.StartsWith(p, StringComparison.OrdinalIgnoreCase));
-        }
-
-        private static IEnumerable<ChartOfAccountTreeNode> FlattenGlAccounts(IReadOnlyList<ChartOfAccountTreeNode> roots)
-        {
-            foreach (var root in roots)
-            {
-                foreach (var gl in Walk(root))
-                {
-                    yield return gl;
-                }
-            }
-        }
-
-        private static IEnumerable<ChartOfAccountTreeNode> Walk(ChartOfAccountTreeNode node)
-        {
-            if (string.Equals(node.ControlCode, "G", StringComparison.OrdinalIgnoreCase))
-            {
-                yield return node;
-            }
-
-            if (node.Items == null)
-            {
-                yield break;
-            }
-
-            foreach (var child in node.Items)
-            {
-                foreach (var gl in Walk(child))
-                {
-                    yield return gl;
-                }
-            }
         }
 
         private static bool TryParseDate(string text, out DateTime date)

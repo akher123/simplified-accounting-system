@@ -113,6 +113,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
 
         public const string GetGeneralLedgerReport = "[accounting].GetGeneralLedgerReport";
         public const string GetSupplierLedgerReport = "[accounting].GetSupplierLedgerReport";
+        public const string GetPaymentRegisterReport = "[accounting].GetPaymentRegisterReport";
     }
 
     internal static class SupplierBillStoredProcedures
@@ -156,6 +157,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string GetAccountMains = "[accounting].GetAccountMains";
         public const string GetAccountMaps = "[accounting].GetAccountMaps";
         public const string GetAccounts = "[accounting].GetAccounts";
+        public const string GetGlAccountsByAccountMain = "[accounting].GetGlAccountsByAccountMain";
         public const string GetAccountMainById = "[accounting].GetAccountMainById";
         public const string GetAccountMapById = "[accounting].GetAccountMapById";
         public const string GetAccountMapByMapCode = "[accounting].GetAccountMapByMapCode";

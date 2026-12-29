@@ -36,6 +36,7 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/MaterialReceive/03_Seed_DemoMaterialReceive.sql` (demo GRN lines for bill preparer)
    - `src/Database/Scripts/ChartOfAccount/01_CreateTables_ChartOfAccount.sql`
    - `src/Database/Scripts/ChartOfAccount/02_StoredProcedures_ChartOfAccount.sql`
+   - `src/Database/Scripts/ChartOfAccount/03_StoredProcedure_GetGlAccountsByAccountMain.sql` (report/account autocomplete by AccountMainId)
    - Voucher types / payment modes / cost centers / currencies scripts under `src/Database/Scripts/` as needed for your environment
    - `src/Database/Scripts/Voucher/01_CreateTables_Voucher.sql`
    - `src/Database/Scripts/Voucher/02_StoredProcedures_Voucher.sql`
@@ -46,6 +47,7 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/Reports/03_StoredProcedure_GetVoucherReport.sql` (voucher print RDLC data)
    - `src/Database/Scripts/Reports/04_StoredProcedure_GetGeneralLedgerReport.sql` (general ledger RDLC data)
    - `src/Database/Scripts/Reports/05_StoredProcedure_GetSupplierLedgerReport.sql` (supplier ledger RDLC data)
+   - `src/Database/Scripts/Reports/06_StoredProcedure_GetPaymentRegisterReport.sql` (payment register RDLC data)
 
 ### Demo users (password for all: `Admin@123`)
 

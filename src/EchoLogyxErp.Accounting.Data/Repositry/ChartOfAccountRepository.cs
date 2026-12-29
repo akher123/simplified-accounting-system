@@ -19,6 +19,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
 
         IEnumerable<AccountListItem> GetAccounts(long companyId);
 
+        IEnumerable<AccountListItem> GetGlAccountsByAccountMain(long companyId, long accountMainId, string searchText);
+
         AccountMain GetAccountMainById(long accountMainId);
 
         AccountMap GetAccountMapById(long accountMapId);
@@ -96,6 +98,19 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             return _dbContext.DbConnection.Query<AccountListItem>(
                 ChartOfAccountStoredProcedures.GetAccounts,
                 new { CompanyId = companyId },
+                commandType: CommandType.StoredProcedure);
+        }
+
+        public IEnumerable<AccountListItem> GetGlAccountsByAccountMain(long companyId, long accountMainId, string searchText)
+        {
+            return _dbContext.DbConnection.Query<AccountListItem>(
+                ChartOfAccountStoredProcedures.GetGlAccountsByAccountMain,
+                new
+                {
+                    CompanyId = companyId,
+                    AccountMainId = accountMainId,
+                    SearchText = string.IsNullOrWhiteSpace(searchText) ? null : searchText.Trim()
+                },
                 commandType: CommandType.StoredProcedure);
         }
 

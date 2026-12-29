@@ -12,6 +12,14 @@ namespace EchoLogyxErp.Accounting.Service.Services
         IReadOnlyList<LedgerReportRow> GetGeneralLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate);
 
         IReadOnlyList<SupplierLedgerReportRow> GetSupplierLedgerReport(long companyId, long userId, long accountId, DateTime fromDate, DateTime toDate);
+
+        IReadOnlyList<PaymentRegisterReportRow> GetPaymentRegisterReport(
+            long companyId,
+            long userId,
+            DateTime? fromDate,
+            DateTime? toDate,
+            string voucherStatus = "Approved",
+            string voucherTypeCodes = "CP,BP,LCP");
     }
 
     public sealed class ReportService : IReportService
@@ -86,6 +94,38 @@ namespace EchoLogyxErp.Accounting.Service.Services
             }
 
             return new List<SupplierLedgerReportRow>(_repository.GetSupplierLedgerReport(companyId, userId, accountId, fromDate, toDate));
+        }
+
+        public IReadOnlyList<PaymentRegisterReportRow> GetPaymentRegisterReport(
+            long companyId,
+            long userId,
+            DateTime? fromDate,
+            DateTime? toDate,
+            string voucherStatus = "Approved",
+            string voucherTypeCodes = "CP,BP,LCP")
+        {
+            if (companyId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(companyId));
+            }
+
+            if (userId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(userId));
+            }
+
+            if (fromDate.HasValue && toDate.HasValue && fromDate.Value.Date > toDate.Value.Date)
+            {
+                throw new ArgumentException("From date cannot be after to date.");
+            }
+
+            return new List<PaymentRegisterReportRow>(_repository.GetPaymentRegisterReport(
+                companyId,
+                userId,
+                fromDate,
+                toDate,
+                voucherStatus,
+                voucherTypeCodes));
         }
     }
 }
