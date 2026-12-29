@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-
 namespace EchoLogyxErp.Accounting.Data.Entities
 {
     public class Voucher
@@ -33,7 +32,13 @@ namespace EchoLogyxErp.Accounting.Data.Entities
 
         public string AccountName { get; set; }
 
-        public string VoucherStatus { get; set; } = "Posted";
+        public string VoucherStatus { get; set; } = "Submitted";
+
+        public long? ApprovedBy { get; set; }
+
+        public DateTime? ApprovedDate { get; set; }
+
+        public string RejectionReason { get; set; }
 
         public long? CreatedBy { get; set; }
 

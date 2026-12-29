@@ -58,6 +58,7 @@
                                 <asp:BoundField DataField="TypeCode" HeaderText="Type" />
                                 <asp:BoundField DataField="PostDate" HeaderText="Date" DataFormatString="{0:yyyy-MM-dd}" />
                                 <asp:BoundField DataField="TotalAmount" HeaderText="Amount" DataFormatString="{0:N2}" />
+                                <asp:BoundField DataField="VoucherStatus" HeaderText="Status" />
                                 <asp:TemplateField HeaderText="Actions" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
                                         <asp:LinkButton runat="server" CommandName="EditVoucher" CommandArgument='<%# Container.DataItemIndex %>' Text="Open" CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
@@ -97,6 +98,10 @@
                             <div class="vp-entry-card">
                                 <div class="vp-card-caption">Voucher Header</div>
                                 <div class="vp-entry-card-body">
+                                    <asp:Panel ID="pnlWorkflowStatus" runat="server" Visible="false" CssClass="alert alert-secondary py-2 mb-3">
+                                        <span class="me-2"><strong>Status:</strong> <asp:Label ID="lblVoucherStatus" runat="server" CssClass="vp-chip" /></span>
+                                        <asp:Label ID="lblRejectionReason" runat="server" Visible="false" CssClass="text-danger" />
+                                    </asp:Panel>
                                     <div class="row g-3">
                                         <div class="col-md-3 col-lg-2">
                                             <asp:Label runat="server" AssociatedControlID="txtPostNo" CssClass="form-label">Voucher ref</asp:Label>

@@ -14,7 +14,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
 
         bool VoucherNoExists(long companyId, long voucherTypeId, string voucherNo, long? excludeVoucherId);
 
-        IEnumerable<VoucherListItem> GetVouchers(long companyId, string searchPostNo, string searchVoucherNo, DateTime? searchDate, int pageNumber, int pageSize);
+        IEnumerable<VoucherListItem> GetVouchers(long companyId, string searchPostNo, string searchVoucherNo, DateTime? searchDate, string voucherStatus, int pageNumber, int pageSize);
 
         Voucher GetVoucherById(long voucherId);
 
@@ -34,6 +34,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
 
         VoucherDeleteResult DeleteVoucher(long voucherId, long companyId);
 
+        VoucherApprovalResult SetVoucherApproval(long voucherId, long companyId, long userId, bool approve, string rejectionReason);
+
         IEnumerable<PendingBillListItem> GetPendingBillVouchers(long companyId, long accountId, DateTime? fromDate, DateTime? toDate);
     }
 
@@ -47,6 +49,13 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
     }
 
     public sealed class VoucherDeleteResult
+    {
+        public bool Success { get; set; }
+
+        public string Message { get; set; }
+    }
+
+    public sealed class VoucherApprovalResult
     {
         public bool Success { get; set; }
 
@@ -78,11 +87,11 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                 commandType: CommandType.StoredProcedure);
         }
 
-        public IEnumerable<VoucherListItem> GetVouchers(long companyId, string searchPostNo, string searchVoucherNo, DateTime? searchDate, int pageNumber, int pageSize)
+        public IEnumerable<VoucherListItem> GetVouchers(long companyId, string searchPostNo, string searchVoucherNo, DateTime? searchDate, string voucherStatus, int pageNumber, int pageSize)
         {
             return _dbContext.DbConnection.Query<VoucherListItem>(
                 VoucherStoredProcedures.GetVouchers,
-                new { CompanyId = companyId, SearchPostNo = searchPostNo, SearchVoucherNo = searchVoucherNo, SearchDate = searchDate, PageNumber = pageNumber, PageSize = pageSize },
+                new { CompanyId = companyId, SearchPostNo = searchPostNo, SearchVoucherNo = searchVoucherNo, SearchDate = searchDate, VoucherStatus = voucherStatus, PageNumber = pageNumber, PageSize = pageSize },
                 commandType: CommandType.StoredProcedure);
         }
 
@@ -188,7 +197,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             parameters.Add("@ChequeDate", voucher.ChequeDate);
             parameters.Add("@PayType", voucher.PayType);
             parameters.Add("@AccountName", voucher.AccountName);
-            parameters.Add("@VoucherStatus", voucher.VoucherStatus ?? "Posted");
+            parameters.Add("@VoucherStatus", voucher.VoucherStatus ?? "Submitted");
             parameters.Add("@Success", dbType: DbType.Boolean, direction: ParameterDirection.Output);
             parameters.Add("@Message", dbType: DbType.String, size: 500, direction: ParameterDirection.Output);
             parameters.Add("@SavedVoucherId", dbType: DbType.Int64, direction: ParameterDirection.Output);
@@ -220,6 +229,29 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                 commandType: CommandType.StoredProcedure);
 
             return new VoucherDeleteResult
+            {
+                Success = parameters.Get<bool>("@Success"),
+                Message = parameters.Get<string>("@Message")
+            };
+        }
+
+        public VoucherApprovalResult SetVoucherApproval(long voucherId, long companyId, long userId, bool approve, string rejectionReason)
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@VoucherId", voucherId);
+            parameters.Add("@CompanyId", companyId);
+            parameters.Add("@UserId", userId);
+            parameters.Add("@Approve", approve);
+            parameters.Add("@RejectionReason", rejectionReason);
+            parameters.Add("@Success", dbType: DbType.Boolean, direction: ParameterDirection.Output);
+            parameters.Add("@Message", dbType: DbType.String, size: 500, direction: ParameterDirection.Output);
+
+            _dbContext.DbConnection.Execute(
+                VoucherStoredProcedures.SetVoucherApproval,
+                parameters,
+                commandType: CommandType.StoredProcedure);
+
+            return new VoucherApprovalResult
             {
                 Success = parameters.Get<bool>("@Success"),
                 Message = parameters.Get<string>("@Message")

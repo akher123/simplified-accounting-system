@@ -101,6 +101,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string DeleteVoucherTempLine = "[accounting].DeleteVoucherTempLine";
         public const string SaveVoucher = "[accounting].SaveVoucher";
         public const string DeleteVoucher = "[accounting].DeleteVoucher";
+        public const string SetVoucherApproval = "[accounting].SetVoucherApproval";
         public const string GetPendingBillVouchers = "[accounting].GetPendingBillVouchers";
     }
 

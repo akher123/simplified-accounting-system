@@ -149,6 +149,7 @@
     <Content Include="PaymentModes.aspx" />
     <Content Include="VoucherPaymentModes.aspx" />
     <Content Include="VoucherPosting.aspx" />
+    <Content Include="VoucherApproval.aspx" />
     <Content Include="TrialBalanceReport.aspx" />
     <Content Include="GeneralLedgerReport.aspx" />
     <Content Include="VoucherReportPdf.aspx" />
@@ -243,6 +244,7 @@
     <Content Include="Scripts\js\suppliers-modal.js" />
     <Content Include="Scripts\js\voucher-types-modal.js" />
     <Content Include="Scripts\js\voucher-posting-modal.js" />
+    <Content Include="Scripts\js\voucher-approval-modal.js" />
     <Content Include="Scripts\js\voucher-posting.js" />
     <Content Include="Scripts\js\general-ledger-report.js" />
     <Content Include="Scripts\js\payment-modes-modal.js" />
@@ -341,6 +343,9 @@
     <Compile Include="SecurePage.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="SeniorExecutivePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="Suppliers.aspx.cs">
       <DependentUpon>Suppliers.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -372,6 +377,13 @@
     <Compile Include="VoucherPosting.aspx.cs">
       <DependentUpon>VoucherPosting.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VoucherApproval.aspx.cs">
+      <DependentUpon>VoucherApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VoucherApproval.aspx.designer.cs">
+      <DependentUpon>VoucherApproval.aspx</DependentUpon>
     </Compile>
     <Compile Include="TrialBalanceReport.aspx.cs">
       <DependentUpon>TrialBalanceReport.aspx</DependentUpon>

@@ -11,7 +11,11 @@ namespace EchoLogyxErp.Accounting.Service.Services
     {
         string GetNextPostNo(long companyId);
 
-        IEnumerable<VoucherListItem> SearchVouchers(long companyId, string searchPostNo, string searchVoucherNo, DateTime? searchDate, int pageNumber, int pageSize);
+        IEnumerable<VoucherListItem> SearchVouchers(long companyId, string searchPostNo, string searchVoucherNo, DateTime? searchDate, string voucherStatus, int pageNumber, int pageSize);
+
+        void ApproveVoucher(long voucherId, long companyId, long userId);
+
+        void RejectVoucher(long voucherId, long companyId, long userId, string rejectionReason);
 
         Voucher GetVoucher(long voucherId);
 
@@ -63,10 +67,49 @@ namespace EchoLogyxErp.Accounting.Service.Services
             return _voucherRepository.GetNextPostNo(companyId);
         }
 
-        public IEnumerable<VoucherListItem> SearchVouchers(long companyId, string searchPostNo, string searchVoucherNo, DateTime? searchDate, int pageNumber, int pageSize)
+        public IEnumerable<VoucherListItem> SearchVouchers(long companyId, string searchPostNo, string searchVoucherNo, DateTime? searchDate, string voucherStatus, int pageNumber, int pageSize)
         {
             ValidateCompanyId(companyId);
-            return _voucherRepository.GetVouchers(companyId, searchPostNo, searchVoucherNo, searchDate, pageNumber, pageSize);
+            return _voucherRepository.GetVouchers(companyId, searchPostNo, searchVoucherNo, searchDate, voucherStatus, pageNumber, pageSize);
+        }
+
+        public void ApproveVoucher(long voucherId, long companyId, long userId)
+        {
+            if (voucherId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(voucherId));
+            }
+
+            ValidateCompanyId(companyId);
+            ValidateUserId(userId);
+
+            var result = _voucherRepository.SetVoucherApproval(voucherId, companyId, userId, approve: true, rejectionReason: null);
+            if (!result.Success)
+            {
+                throw new ArgumentException(result.Message ?? "Voucher could not be approved.");
+            }
+        }
+
+        public void RejectVoucher(long voucherId, long companyId, long userId, string rejectionReason)
+        {
+            if (voucherId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(voucherId));
+            }
+
+            ValidateCompanyId(companyId);
+            ValidateUserId(userId);
+
+            if (string.IsNullOrWhiteSpace(rejectionReason))
+            {
+                throw new ArgumentException("Rejection reason is required.");
+            }
+
+            var result = _voucherRepository.SetVoucherApproval(voucherId, companyId, userId, approve: false, rejectionReason: rejectionReason.Trim());
+            if (!result.Success)
+            {
+                throw new ArgumentException(result.Message ?? "Voucher could not be rejected.");
+            }
         }
 
         public Voucher GetVoucher(long voucherId)

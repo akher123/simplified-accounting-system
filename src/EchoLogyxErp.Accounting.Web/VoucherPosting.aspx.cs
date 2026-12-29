@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Data.Entities;
 using EchoLogyxErp.Accounting.Service.Services;
+using EchoLogyxErp.Accounting.Shared.Helper;
 using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
 using EchoLogyxErp.Accounting.Shared.Models;
 using EchoLogyxErp.Accounting.Web.App_Start;
@@ -218,7 +219,7 @@ namespace EchoLogyxErp.Accounting.Web
                 ChequeDate = chequeDate,
                 PayType = pnlCheque.Visible ? ddlPayType.SelectedValue : null,
                 AccountName = pnlCheque.Visible ? txtAccountName.Text.Trim() : null,
-                VoucherStatus = "Posted"
+                VoucherStatus = VoucherStatusCodes.Submitted
             };
 
             try
@@ -429,6 +430,12 @@ namespace EchoLogyxErp.Accounting.Web
                 return;
             }
 
+            if (string.Equals(voucher.VoucherStatus, VoucherStatusCodes.Approved, StringComparison.OrdinalIgnoreCase))
+            {
+                ShowMessage("Approved vouchers cannot be edited.", isError: true);
+                return;
+            }
+
             BindCurrencies();
             RefreshCompanyScopedLists();
 
@@ -468,6 +475,7 @@ namespace EchoLogyxErp.Accounting.Web
             BindTempGrid();
             ClearLineEntry();
             SetModalTitle(isNew: false, voucher.PostNo);
+            ApplyVoucherWorkflowState(voucher);
             ShowEntryModal();
         }
 
@@ -495,6 +503,7 @@ namespace EchoLogyxErp.Accounting.Web
             BindTempGrid();
             UpdateDeleteVoucherVisibility();
             UpdateLineValueFromInputs();
+            ApplyVoucherWorkflowState(null);
         }
 
         private void RefreshCompanyScopedLists()
@@ -682,6 +691,7 @@ namespace EchoLogyxErp.Accounting.Web
                 txtSearchPostNo.Text.Trim(),
                 txtSearchVoucherNo.Text.Trim(),
                 searchDate,
+                null,
                 1,
                 50).ToList();
 
@@ -824,6 +834,38 @@ namespace EchoLogyxErp.Accounting.Web
         private void UpdateDeleteVoucherVisibility()
         {
             btnDeleteVoucher.Visible = long.TryParse(hfVoucherId.Value, out var id) && id > 0;
+        }
+
+        private void ApplyVoucherWorkflowState(Data.Entities.Voucher voucher)
+        {
+            var isNew = voucher == null || voucher.VoucherId <= 0;
+            if (isNew)
+            {
+                pnlWorkflowStatus.Visible = false;
+                lblRejectionReason.Visible = false;
+                btnAddLine.Enabled = true;
+                ddlVoucherType.Enabled = true;
+                return;
+            }
+
+            var status = voucher.VoucherStatus ?? VoucherStatusCodes.Submitted;
+            pnlWorkflowStatus.Visible = true;
+            lblVoucherStatus.Text = status;
+
+            var hasRejection = string.Equals(status, VoucherStatusCodes.Rejected, StringComparison.OrdinalIgnoreCase)
+                && !string.IsNullOrWhiteSpace(voucher.RejectionReason);
+            lblRejectionReason.Visible = hasRejection;
+            lblRejectionReason.Text = hasRejection
+                ? "Rejection reason: " + voucher.RejectionReason
+                : string.Empty;
+
+            var canEdit = !string.Equals(status, VoucherStatusCodes.Approved, StringComparison.OrdinalIgnoreCase);
+            btnAddLine.Enabled = canEdit;
+            btnDeleteVoucher.Enabled = canEdit;
+            ddlVoucherType.Enabled = canEdit;
+            txtVoucherNo.Enabled = canEdit;
+            txtPostDate.Enabled = canEdit;
+            txtDescription.Enabled = canEdit;
         }
 
         private bool TryGetCompanyId(out long companyId)

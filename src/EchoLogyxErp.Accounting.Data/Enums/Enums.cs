@@ -13,6 +13,8 @@ namespace EchoLogyxErp.Accounting.Data.Enums
     }
     public enum VoucherStatus
     {
-        Posted = 2
+        Submitted = 1,
+        Approved = 2,
+        Rejected = 3
     }
 }

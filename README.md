@@ -28,6 +28,7 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - Voucher types / payment modes / cost centers / currencies scripts under `src/Database/Scripts/` as needed for your environment
    - `src/Database/Scripts/Voucher/01_CreateTables_Voucher.sql`
    - `src/Database/Scripts/Voucher/02_StoredProcedures_Voucher.sql`
+   - `src/Database/Scripts/Voucher/04_AlterTable_Voucher_Approval.sql` (approval columns; re-run `02_StoredProcedures_Voucher.sql` afterward)
    - `src/Database/Scripts/Voucher/03_Seed_VoucherTypes.sql` (if BV/CP/CR types are not already present)
    - `src/Database/Scripts/Reports/01_StoredProcedure_TrialBalanceReport.sql` (trial balance RDLC data)
    - `src/Database/Scripts/Reports/02_fn_amount_in_words.sql`
@@ -52,6 +53,12 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
 3. Set **EchoLogyxErp.Accounting.Web** as startup project and run (IIS Express).
 4. Browse to **Login** — unauthenticated requests redirect to `Login.aspx`.
 5. Sign in as `admin` to manage users under **Users**.
+
+## Voucher approval workflow
+
+- **clerk1** (`VOUCHER_CLERK`) — **Accounting vouchers**: saves vouchers as **Submitted** (awaiting approval).
+- **senior1** (`ACCT_SENIOR`) — **Voucher approval**: approve or reject with a required rejection reason. Approved vouchers appear in trial balance / general ledger; supplier bill payment (when implemented) uses **Approved** bill vouchers only.
+- Existing rows with legacy status `Posted` are migrated to **Approved** by `04_AlterTable_Voucher_Approval.sql`.
 
 ## User management implementation
 

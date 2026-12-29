@@ -31,6 +31,12 @@ namespace EchoLogyxErp.Accounting.Shared.Models
 
         public decimal TotalAmount { get; set; }
 
+        public string VoucherStatus { get; set; }
+
+        public string RejectionReason { get; set; }
+
+        public string ApprovedByDisplayName { get; set; }
+
         public int TotalRecords { get; set; }
     }
 

@@ -47,10 +47,10 @@
                     <td>Create and submit bills from purchase/consumption data.</td>
                     <td class="text-end">—</td>
                 </tr>
-                <tr class="text-muted">
-                    <td>Vouchers &amp; approval <span class="badge bg-secondary erp-soon-badge">Soon</span></td>
+                <tr>
+                    <td><a href="VoucherPosting">Voucher posting</a> · <a href="VoucherApproval">Approval</a></td>
                     <td>Double-entry vouchers and senior executive verification.</td>
-                    <td class="text-end">—</td>
+                    <td class="text-end"><a href="VoucherApproval" class="btn btn-sm btn-outline-primary">Approval</a></td>
                 </tr>
                 <tr class="text-muted">
                     <td>Payments <span class="badge bg-secondary erp-soon-badge">Soon</span></td>

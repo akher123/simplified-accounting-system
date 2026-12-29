@@ -8,6 +8,9 @@ namespace EchoLogyxErp.Accounting.Web
         protected global::System.Web.UI.WebControls.Label lblModalTitle;
         protected global::System.Web.UI.WebControls.Label lblModalSubtitle;
         protected global::System.Web.UI.WebControls.HiddenField hfVoucherId;
+        protected global::System.Web.UI.WebControls.Panel pnlWorkflowStatus;
+        protected global::System.Web.UI.WebControls.Label lblVoucherStatus;
+        protected global::System.Web.UI.WebControls.Label lblRejectionReason;
         protected global::System.Web.UI.WebControls.HiddenField hfEditTempLineId;
         protected global::System.Web.UI.WebControls.HiddenField hfBillReferenceNo;
         protected global::System.Web.UI.WebControls.HiddenField hfBillDetailNo;
