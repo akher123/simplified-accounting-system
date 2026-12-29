@@ -115,6 +115,26 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string GetSupplierLedgerReport = "[accounting].GetSupplierLedgerReport";
     }
 
+    internal static class MaterialReceiveStoredProcedures
+    {
+        public const string GetNextMRRNo = "[inventory].GetNextMRRNo";
+        public const string GetMaterialReceives = "[inventory].GetMaterialReceives";
+        public const string GetMaterialReceiveById = "[inventory].GetMaterialReceiveById";
+        public const string GetMaterialReceiveDetails = "[inventory].GetMaterialReceiveDetails";
+        public const string ClearMaterialReceiveTempDetails = "[inventory].ClearMaterialReceiveTempDetails";
+        public const string LoadMaterialReceiveTempFromMaterialReceive = "[inventory].LoadMaterialReceiveTempFromMaterialReceive";
+        public const string GetMaterialReceiveTempDetails = "[inventory].GetMaterialReceiveTempDetails";
+        public const string SaveMaterialReceiveTempDetail = "[inventory].SaveMaterialReceiveTempDetail";
+        public const string DeleteMaterialReceiveTempDetail = "[inventory].DeleteMaterialReceiveTempDetail";
+        public const string SaveMaterialReceive = "[inventory].SaveMaterialReceive";
+        public const string DeleteMaterialReceive = "[inventory].DeleteMaterialReceive";
+    }
+
+    internal static class ItemStoredProcedures
+    {
+        public const string GetItems = "[inventory].GetItems";
+    }
+
     internal static class ChartOfAccountStoredProcedures
     {
         public const string GetAccountCategories = "[accounting].GetAccountCategories";

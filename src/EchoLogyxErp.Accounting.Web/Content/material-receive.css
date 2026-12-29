@@ -1,0 +1,63 @@
+.mr-toolbar-company {
+    min-width: 12rem;
+}
+
+.mr-entry-dialog {
+    max-width: 1140px;
+}
+
+.mr-entry-split .mr-master-card,
+.mr-entry-split .mr-lines-card {
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius);
+    background: var(--erp-surface);
+    height: 100%;
+}
+
+.mr-card-caption {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--erp-text);
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--erp-border);
+    background: var(--erp-table-header-bg);
+}
+
+.mr-card-body {
+    padding: 0.5rem 0.65rem;
+}
+
+.mr-readonly {
+    background-color: var(--erp-table-header-bg);
+}
+
+.mr-item-search-wrap {
+    position: relative;
+}
+
+.mr-item-suggestions {
+    position: absolute;
+    z-index: 1060;
+    left: 0;
+    right: 0;
+    max-height: 14rem;
+    overflow-y: auto;
+    display: none;
+    border: 1px solid var(--erp-border);
+    border-radius: var(--erp-radius);
+    background: var(--erp-surface);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+}
+
+.mr-item-suggestions.is-open {
+    display: block;
+}
+
+.mr-suggest-code {
+    font-size: 0.75rem;
+    color: var(--erp-text-muted);
+}
+
+.mr-footer-total {
+    font-weight: 600;
+}

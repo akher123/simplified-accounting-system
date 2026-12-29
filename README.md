@@ -24,8 +24,10 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/UserManagement/02_CreateTable_AppUser.sql`
    - `src/Database/Scripts/UserManagement/03_StoredProcedures_UserManagement.sql`
    - `src/Database/Scripts/UserManagement/04_Seed_RolesAndUsers.sql`
-   - `src/Database/Scripts/MaterialReceive/01_CreateTables_MaterialReceive.sql`
+   - `src/Database/Scripts/MaterialReceive/00_CreateSchema_Inventory.sql`
+   - `src/Database/Scripts/MaterialReceive/01_CreateTables_MaterialReceive.sql` (temp table if header/detail already exist)
    - `src/Database/Scripts/MaterialReceive/02_StoredProcedures_MaterialReceive.sql`
+   - `src/Database/Scripts/MaterialReceive/03_StoredProcedure_Item.sql`
    - `src/Database/Scripts/SupplierBill/01_CreateTables_SupplierBill.sql`
    - `src/Database/Scripts/SupplierBill/02_StoredProcedures_SupplierBill.sql`
    - `src/Database/Scripts/MaterialReceive/03_Seed_DemoMaterialReceive.sql` (demo GRN lines for bill preparer)
@@ -73,6 +75,12 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
 - **Security:** `SecurePage` requires login; `AdminPage` requires role `SYS_ADMIN`.
 - **Passwords:** PBKDF2 hashing in `EchoLogyxErp.Accounting.Service.Security.PasswordHasher`.
 - **Audit:** Company create/update uses the signed-in user id for `CreatedBy` / `UpdatedBy`.
+
+## Material receive (MRR)
+
+- Web page: **Material receive** under Operations (`MaterialReceive.aspx`).
+- Inventory GL accounts: dropdown filtered to chart **MapCode 0005** per company.
+- Session temp lines (`inventory.MaterialReceiveTempDetail`) follow the same pattern as voucher posting until Save.
 
 ## Assumptions
 

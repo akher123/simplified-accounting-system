@@ -74,6 +74,9 @@
     <Compile Include="Entities\VoucherTypePaymentMode.cs" />
     <Compile Include="Entities\VoucherTypePaymentModeListItem.cs" />
     <Compile Include="Entities\Role.cs" />
+    <Compile Include="Entities\MaterialReceive.cs" />
+    <Compile Include="Entities\MaterialReceiveDetail.cs" />
+    <Compile Include="Entities\MaterialReceiveListItems.cs" />
     <Compile Include="Entities\Supplier.cs" />
     <Compile Include="Entities\VoucherType.cs" />
     <Compile Include="Enums\Enums.cs" />
@@ -87,6 +90,7 @@
     <Compile Include="Repositry\StoredProcedures.cs" />
     <Compile Include="Repositry\SupplierRepository.cs" />
     <Compile Include="Repositry\UserRepository.cs" />
+    <Compile Include="Repositry\MaterialReceiveRepository.cs" />
     <Compile Include="Repositry\VoucherRepository.cs" />
     <Compile Include="Repositry\VoucherTypeRepository.cs" />
     <Compile Include="Repositry\PaymentModeRepository.cs" />

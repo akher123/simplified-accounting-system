@@ -76,6 +76,33 @@ body.erp-body {
     box-shadow: 0 0 0 0.2rem var(--erp-focus-ring);
 }
 
+/* Compact ERP form density (global default on erp-body) */
+body.erp-body .form-control:not(.form-control-lg) {
+    min-height: calc(1.5em + 0.5rem + 2px);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border-radius: var(--erp-radius);
+}
+
+body.erp-body textarea.form-control:not(.form-control-lg) {
+    min-height: calc(1.5em + 0.5rem + 2px);
+}
+
+body.erp-body .form-select:not(.form-select-lg) {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    padding-left: 0.5rem;
+    padding-right: 2rem;
+    font-size: 0.875rem;
+    border-radius: var(--erp-radius);
+}
+
+body.erp-body .form-label {
+    margin-bottom: 0.2rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
 .erp-brand-accent {
     color: var(--erp-brand);
 }
