@@ -1,7 +1,9 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using EchoLogyxErp.Accounting.Data.Entities;
 using EchoLogyxErp.Accounting.Service.Services;
 using EchoLogyxErp.Accounting.Shared.Helper;
 using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
@@ -17,6 +19,9 @@ namespace EchoLogyxErp.Accounting.Web
 
         [Inject]
         public ICompanyService CompanyService { get; set; }
+
+        [Inject]
+        public IVoucherTypeService VoucherTypeService { get; set; }
 
         protected void Page_Init(object sender, EventArgs e)
         {
@@ -177,6 +182,29 @@ namespace EchoLogyxErp.Accounting.Web
             ShowRejectModal();
         }
 
+        protected string FormatAccountLine(object accountCode, object accountName)
+        {
+            var code = accountCode?.ToString() ?? string.Empty;
+            var name = accountName?.ToString() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(code) && string.IsNullOrWhiteSpace(name))
+            {
+                return "—";
+            }
+
+            if (string.IsNullOrWhiteSpace(code))
+            {
+                return name;
+            }
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return code;
+            }
+
+            return code + " — " + name;
+        }
+
         private void LoadReviewModal(long voucherId, long companyId)
         {
             var voucher = VoucherPostingService.GetVoucher(voucherId);
@@ -186,18 +214,91 @@ namespace EchoLogyxErp.Accounting.Web
                 return;
             }
 
+            var voucherType = voucher.VoucherTypeId > 0
+                ? VoucherTypeService.GetVoucherTypeById(voucher.VoucherTypeId)
+                : null;
+            var lines = VoucherPostingService.GetVoucherLines(voucherId).ToList();
+            var totalDebit = lines.Sum(l => l.DebitAmount);
+
             hfReviewVoucherId.Value = voucherId.ToString();
             lblReviewTitle.Text = "Voucher review — " + voucher.PostNo;
-            lblReviewPostNo.Text = voucher.PostNo;
-            lblReviewVoucherNo.Text = voucher.VoucherNo;
-            lblReviewPostDate.Text = voucher.PostDate.ToString("yyyy-MM-dd");
+            lblReviewSubtitle.Text = BuildReviewSubtitle(voucher, voucherType);
+            lblReviewPostNo.Text = string.IsNullOrWhiteSpace(voucher.PostNo) ? "—" : voucher.PostNo;
+            lblReviewVoucherNo.Text = string.IsNullOrWhiteSpace(voucher.VoucherNo) ? "—" : voucher.VoucherNo;
+            lblReviewPostDate.Text = voucher.PostDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             lblReviewStatus.Text = voucher.VoucherStatus ?? VoucherStatusCodes.Submitted;
-            lblReviewDescription.Text = voucher.Description ?? "—";
+            lblReviewType.Text = FormatVoucherType(voucherType);
+            lblReviewTotal.Text = totalDebit.ToString("N2", CultureInfo.InvariantCulture);
+            lblReviewReferenceNo.Text = string.IsNullOrWhiteSpace(voucher.ReferenceNo) ? "—" : voucher.ReferenceNo;
+            lblReviewCheque.Text = FormatChequeDisplay(voucher);
+            lblReviewPayInfo.Text = FormatPayInfo(voucher);
+            lblReviewDescription.Text = string.IsNullOrWhiteSpace(voucher.Description) ? "—" : voucher.Description;
 
-            gvReviewLines.DataSource = VoucherPostingService.GetVoucherLines(voucherId).ToList();
+            hlReviewPdf.NavigateUrl = ResolveUrl("~/VoucherReportPdf.aspx?voucherId=" + voucherId);
+
+            gvReviewLines.DataSource = lines;
             gvReviewLines.DataBind();
 
             ShowReviewModal();
+        }
+
+        private static string BuildReviewSubtitle(Voucher voucher, VoucherType voucherType)
+        {
+            var typePart = FormatVoucherType(voucherType);
+            var created = voucher.CreatedDate.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+            return typePart + " · Created " + created;
+        }
+
+        private static string FormatVoucherType(VoucherType voucherType)
+        {
+            if (voucherType == null)
+            {
+                return "—";
+            }
+
+            if (string.IsNullOrWhiteSpace(voucherType.TypeCode))
+            {
+                return string.IsNullOrWhiteSpace(voucherType.TypeName) ? "—" : voucherType.TypeName;
+            }
+
+            if (string.IsNullOrWhiteSpace(voucherType.TypeName))
+            {
+                return voucherType.TypeCode;
+            }
+
+            return voucherType.TypeCode + " — " + voucherType.TypeName;
+        }
+
+        private static string FormatChequeDisplay(Voucher voucher)
+        {
+            var hasNo = !string.IsNullOrWhiteSpace(voucher.ChequeNo);
+            var hasDate = voucher.ChequeDate.HasValue;
+
+            if (!hasNo && !hasDate)
+            {
+                return "—";
+            }
+
+            if (hasNo && hasDate)
+            {
+                return voucher.ChequeNo + " · " + voucher.ChequeDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            }
+
+            if (hasNo)
+            {
+                return voucher.ChequeNo;
+            }
+
+            return voucher.ChequeDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        }
+
+        private static string FormatPayInfo(Voucher voucher)
+        {
+            var parts = new[] { voucher.PayType, voucher.AccountName }
+                .Where(p => !string.IsNullOrWhiteSpace(p))
+                .ToList();
+
+            return parts.Count == 0 ? "—" : string.Join(" · ", parts);
         }
 
         private void BindPendingGrid()

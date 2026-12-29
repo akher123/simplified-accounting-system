@@ -2,6 +2,8 @@
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
+<link href="<%= ResolveUrl("~/Content/material-receive.css") %>" rel="stylesheet" />
+<link href="<%= ResolveUrl("~/Content/supplier-bill.css") %>" rel="stylesheet" />
 <link href="<%= ResolveUrl("~/Content/voucher-posting.css") %>" rel="stylesheet" />
 
 <div class="erp-page">
@@ -85,12 +87,8 @@
             <div class="modal fade" id="rejectReasonModal" tabindex="-1" aria-labelledby="rejectReasonModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-scrollable">
                     <div class="modal-content">
-                        <div class="modal-header vp-modal-header">
-                            <div>
-                                <h5 class="modal-title mb-0" id="rejectReasonModalLabel">Reject voucher</h5>
-                                <asp:Label ID="lblRejectSubtitle" runat="server" CssClass="erp-modal-subtitle d-block"
-                                    Text="Provide a reason for the voucher clerk." />
-                            </div>
+                        <div class="modal-header vp-modal-header py-2">
+                            <h5 class="modal-title mb-0" id="rejectReasonModalLabel">Reject voucher</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
@@ -98,20 +96,17 @@
                             <asp:ValidationSummary ID="valRejectSummary" runat="server" Display="None"
                                 CssClass="alert alert-danger mb-3" ValidationGroup="RejectReason"
                                 HeaderText="Please fix the following:" />
-                            <div class="mb-3">
-                                <asp:Label runat="server" AssociatedControlID="txtRejectionReason" CssClass="form-label">
-                                    Rejection reason <span class="text-danger">*</span>
-                                </asp:Label>
-                                <asp:TextBox ID="txtRejectionReason" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="4"
-                                    MaxLength="500" placeholder="Describe what must be corrected." />
-                                <asp:RequiredFieldValidator ID="valRejectionReason" runat="server" ControlToValidate="txtRejectionReason"
-                                    ValidationGroup="RejectReason" CssClass="text-danger small d-block" Display="Dynamic"
-                                    ErrorMessage="Rejection reason is required." />
-                            </div>
+                            <asp:Label ID="lblRejectSubtitle" runat="server" AssociatedControlID="txtRejectionReason" CssClass="form-label"
+                                Text="Rejection reason (for the voucher clerk) *" />
+                            <asp:TextBox ID="txtRejectionReason" runat="server" CssClass="form-control form-control-sm" TextMode="MultiLine" Rows="4"
+                                MaxLength="500" placeholder="Describe what must be corrected." />
+                            <asp:RequiredFieldValidator ID="valRejectionReason" runat="server" ControlToValidate="txtRejectionReason"
+                                ValidationGroup="RejectReason" CssClass="text-danger small d-block" Display="Dynamic"
+                                ErrorMessage="Rejection reason is required." />
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                            <asp:Button ID="btnConfirmReject" runat="server" Text="Reject voucher" CssClass="btn btn-danger"
+                        <div class="modal-footer py-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                            <asp:Button ID="btnConfirmReject" runat="server" Text="Reject voucher" CssClass="btn btn-danger btn-sm"
                                 ValidationGroup="RejectReason" OnClick="btnConfirmReject_Click" />
                         </div>
                     </div>
@@ -119,51 +114,92 @@
             </div>
 
             <div class="modal fade" id="voucherReviewModal" tabindex="-1" aria-labelledby="voucherReviewModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-xl modal-fullscreen-lg-down modal-dialog-scrollable vp-entry-dialog">
+                <div class="modal-dialog modal-xl modal-fullscreen-lg-down modal-dialog-scrollable sb-entry-dialog">
                     <div class="modal-content">
-                        <div class="modal-header vp-modal-header">
-                            <h5 class="modal-title mb-0" id="voucherReviewModalLabel">
-                                <asp:Label ID="lblReviewTitle" runat="server" Text="Voucher review" />
-                            </h5>
+                        <div class="modal-header vp-modal-header py-2">
+                            <div>
+                                <h5 class="modal-title mb-0" id="voucherReviewModalLabel">
+                                    <asp:Label ID="lblReviewTitle" runat="server" Text="Voucher review" />
+                                </h5>
+                                <asp:Label ID="lblReviewSubtitle" runat="server" CssClass="erp-modal-subtitle d-block" />
+                            </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <div class="modal-body">
-                            <div class="vp-entry-card mb-3">
-                                <div class="vp-card-caption">Header</div>
-                                <div class="vp-entry-card-body">
-                                    <div class="row g-2 small">
-                                        <div class="col-md-3"><strong>Ref:</strong> <asp:Label ID="lblReviewPostNo" runat="server" /></div>
-                                        <div class="col-md-3"><strong>Voucher:</strong> <asp:Label ID="lblReviewVoucherNo" runat="server" /></div>
-                                        <div class="col-md-3"><strong>Date:</strong> <asp:Label ID="lblReviewPostDate" runat="server" /></div>
-                                        <div class="col-md-3"><strong>Status:</strong> <asp:Label ID="lblReviewStatus" runat="server" CssClass="vp-chip" /></div>
-                                        <div class="col-12"><strong>Description:</strong> <asp:Label ID="lblReviewDescription" runat="server" /></div>
+                        <div class="modal-body py-2">
+                            <div class="row g-2 mr-entry-split">
+                                <div class="col-lg-4">
+                                    <div class="mr-master-card">
+                                        <div class="mr-card-caption">Voucher summary</div>
+                                        <div class="mr-card-body">
+                                            <dl class="sb-review-dl mb-0">
+                                                <dt>Ref no</dt>
+                                                <dd><asp:Label ID="lblReviewPostNo" runat="server" /></dd>
+                                                <dt>Voucher no</dt>
+                                                <dd><asp:Label ID="lblReviewVoucherNo" runat="server" /></dd>
+                                                <dt>Status</dt>
+                                                <dd><asp:Label ID="lblReviewStatus" runat="server" CssClass="vp-chip" /></dd>
+                                                <dt>Post date</dt>
+                                                <dd><asp:Label ID="lblReviewPostDate" runat="server" /></dd>
+                                                <dt>Type</dt>
+                                                <dd><asp:Label ID="lblReviewType" runat="server" /></dd>
+                                                <dt>Total amount</dt>
+                                                <dd class="sb-review-total"><asp:Label ID="lblReviewTotal" runat="server" /></dd>
+                                                <dt>Reference no</dt>
+                                                <dd><asp:Label ID="lblReviewReferenceNo" runat="server" /></dd>
+                                                <dt>Cheque</dt>
+                                                <dd><asp:Label ID="lblReviewCheque" runat="server" /></dd>
+                                                <dt>Payment</dt>
+                                                <dd><asp:Label ID="lblReviewPayInfo" runat="server" /></dd>
+                                                <dt>Description</dt>
+                                                <dd><asp:Label ID="lblReviewDescription" runat="server" CssClass="sb-review-remarks" /></dd>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="mr-lines-card">
+                                        <div class="mr-card-caption">Journal lines</div>
+                                        <div class="mr-card-body sb-review-lines-wrap">
+                                            <div class="table-responsive">
+                                                <asp:GridView ID="gvReviewLines" runat="server"
+                                                    CssClass="table table-sm table-striped table-hover align-middle mb-0 sb-review-lines"
+                                                    GridLines="None" AutoGenerateColumns="false" EmptyDataText="No lines."
+                                                    HeaderStyle-CssClass="table-light">
+                                                    <Columns>
+                                                        <asp:TemplateField HeaderText="Account">
+                                                            <ItemTemplate>
+                                                                <div class="sb-review-cell-stack">
+                                                                    <span><%# FormatAccountLine(Eval("AccountCode"), Eval("AccountName")) %></span>
+                                                                    <span class="sb-review-cell-muted">Account ID: <%# Eval("AccountId") %></span>
+                                                                </div>
+                                                            </ItemTemplate>
+                                                        </asp:TemplateField>
+                                                        <asp:BoundField DataField="CostCenterName" HeaderText="Cost center" />
+                                                        <asp:BoundField DataField="DebitAmount" HeaderText="Debit" DataFormatString="{0:N2}"
+                                                            ItemStyle-CssClass="text-end fw-semibold" HeaderStyle-CssClass="text-end" />
+                                                        <asp:BoundField DataField="CreditAmount" HeaderText="Credit" DataFormatString="{0:N2}"
+                                                            ItemStyle-CssClass="text-end fw-semibold" HeaderStyle-CssClass="text-end" />
+                                                        <asp:BoundField DataField="Description" HeaderText="Line description" />
+                                                    </Columns>
+                                                </asp:GridView>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="table-responsive">
-                                <asp:GridView ID="gvReviewLines" runat="server"
-                                    CssClass="table table-sm table-striped align-middle mb-0"
-                                    GridLines="None" AutoGenerateColumns="false" EmptyDataText="No lines."
-                                    HeaderStyle-CssClass="table-light">
-                                    <Columns>
-                                        <asp:BoundField DataField="AccountCode" HeaderText="Account" />
-                                        <asp:BoundField DataField="AccountName" HeaderText="Name" />
-                                        <asp:BoundField DataField="CostCenterName" HeaderText="Cost center" />
-                                        <asp:BoundField DataField="DebitAmount" HeaderText="Debit" DataFormatString="{0:N2}" />
-                                        <asp:BoundField DataField="CreditAmount" HeaderText="Credit" DataFormatString="{0:N2}" />
-                                        <asp:BoundField DataField="Description" HeaderText="Line description" />
-                                    </Columns>
-                                </asp:GridView>
-                            </div>
                         </div>
-                        <div class="modal-footer">
+                        <div class="modal-footer sb-review-footer py-2">
                             <asp:HiddenField ID="hfReviewVoucherId" runat="server" Value="0" />
-                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-                            <asp:Button ID="btnReviewApprove" runat="server" Text="Approve" CssClass="btn btn-success"
-                                OnClick="btnReviewApprove_Click" CausesValidation="false"
-                                OnClientClick="return confirm('Approve this voucher?');" />
-                            <asp:Button ID="btnReviewReject" runat="server" Text="Reject…" CssClass="btn btn-outline-danger"
-                                OnClick="btnReviewReject_Click" CausesValidation="false" />
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                            <div class="sb-review-actions">
+                                <asp:HyperLink ID="hlReviewPdf" runat="server" Target="_blank" CssClass="btn btn-outline-primary btn-sm"
+                                    Text="PDF" />
+                                <asp:Button ID="btnReviewReject" runat="server" Text="Reject" CssClass="btn btn-outline-danger btn-sm"
+                                    OnClick="btnReviewReject_Click" CausesValidation="false" />
+                                <asp:Button ID="btnReviewApprove" runat="server" Text="Approve" CssClass="btn btn-success btn-sm"
+                                    OnClick="btnReviewApprove_Click" CausesValidation="false"
+                                    OnClientClick="return confirm('Approve this voucher?');" />
+                            </div>
                         </div>
                     </div>
                 </div>
