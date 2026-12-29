@@ -64,6 +64,9 @@
                                 <asp:BoundField DataField="BillDate" HeaderText="Date" DataFormatString="{0:yyyy-MM-dd}" />
                                 <asp:BoundField DataField="TotalAmount" HeaderText="Amount" DataFormatString="{0:N3}" />
                                 <asp:BoundField DataField="Status" HeaderText="Status" />
+                                <asp:BoundField DataField="VoucherPostNo" HeaderText="BV ref" />
+                                <asp:BoundField DataField="VoucherStatus" HeaderText="Voucher" />
+                                <asp:BoundField DataField="PostedDate" HeaderText="Posted" DataFormatString="{0:yyyy-MM-dd}" />
                                 <asp:TemplateField HeaderText="Actions" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
                                         <asp:LinkButton runat="server" CommandName="OpenBill" CommandArgument='<%# Container.DataItemIndex %>'

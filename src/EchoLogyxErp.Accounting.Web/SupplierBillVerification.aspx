@@ -179,6 +179,33 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="mr-lines-card mt-2">
+                                <div class="mr-card-caption">Proposed journal (BV)</div>
+                                <div class="mr-card-body">
+                                    <p class="small text-muted mb-2">Accept creates this voucher as <strong>Submitted</strong> for senior approval; GL posts after voucher approval.</p>
+                                    <div class="table-responsive sb-review-lines-wrap">
+                                        <asp:GridView ID="gvJournalPreview" runat="server"
+                                            CssClass="table table-sm table-striped align-middle mb-0"
+                                            GridLines="None" AutoGenerateColumns="false" EmptyDataText="Journal preview unavailable."
+                                            HeaderStyle-CssClass="table-light">
+                                            <Columns>
+                                                <asp:BoundField DataField="LineType" HeaderText="Type" />
+                                                <asp:TemplateField HeaderText="Account">
+                                                    <ItemTemplate>
+                                                        <%# Eval("AccountCode") %> — <%# Eval("AccountName") %>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField DataField="DebitAmount" HeaderText="Debit" DataFormatString="{0:N2}" ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />
+                                                <asp:BoundField DataField="CreditAmount" HeaderText="Credit" DataFormatString="{0:N2}" ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />
+                                                <asp:BoundField DataField="BillNo" HeaderText="Bill no" />
+                                                <asp:BoundField DataField="BillDate" HeaderText="Bill date" DataFormatString="{0:yyyy-MM-dd}" />
+                                                <asp:BoundField DataField="SupplierBillDetailId" HeaderText="Detail id" />
+                                                <asp:BoundField DataField="LineDescription" HeaderText="Description" />
+                                            </Columns>
+                                        </asp:GridView>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="modal-footer sb-review-footer py-2">
                             <asp:HiddenField ID="hfReviewBillId" runat="server" Value="0" />
@@ -190,7 +217,7 @@
                                     OnClick="btnReviewReject_Click" CausesValidation="false" />
                                 <asp:Button ID="btnReviewAccept" runat="server" Text="Accept" CssClass="btn btn-success btn-sm"
                                     OnClick="btnReviewAccept_Click" CausesValidation="false"
-                                    OnClientClick="return confirm('Accept this supplier bill?');" />
+                                    OnClientClick="return confirm('Accept and create BV voucher for senior approval?');" />
                             </div>
                         </div>
                     </div>

@@ -40,11 +40,13 @@ namespace EchoLogyxErp.Accounting.Service.Services
 
         void Submit(long supplierBillId, long companyId, long userId);
 
-        void Accept(long supplierBillId, long companyId, long userId);
+        string Accept(long supplierBillId, long companyId, long userId);
 
         void Reject(long supplierBillId, long companyId, long userId, string reason);
 
         void ReturnForCorrection(long supplierBillId, long companyId, long userId, string reason);
+
+        IEnumerable<SupplierBillJournalPreviewLine> GetJournalPreview(long supplierBillId, long companyId);
     }
 
     public class SupplierBillService : ISupplierBillService
@@ -183,9 +185,9 @@ namespace EchoLogyxErp.Accounting.Service.Services
             }
         }
 
-        public void Accept(long supplierBillId, long companyId, long userId)
+        public string Accept(long supplierBillId, long companyId, long userId)
         {
-            Verify(supplierBillId, companyId, userId, "Accept", null);
+            return Verify(supplierBillId, companyId, userId, "Accept", null);
         }
 
         public void Reject(long supplierBillId, long companyId, long userId, string reason)
@@ -203,7 +205,18 @@ namespace EchoLogyxErp.Accounting.Service.Services
             Verify(supplierBillId, companyId, userId, "Return", reason?.Trim());
         }
 
-        private void Verify(long supplierBillId, long companyId, long userId, string action, string reason)
+        public IEnumerable<SupplierBillJournalPreviewLine> GetJournalPreview(long supplierBillId, long companyId)
+        {
+            if (supplierBillId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(supplierBillId));
+            }
+
+            ValidateCompanyId(companyId);
+            return _supplierBillRepository.GetSupplierBillJournalPreview(supplierBillId, companyId);
+        }
+
+        private string Verify(long supplierBillId, long companyId, long userId, string action, string reason)
         {
             if (supplierBillId <= 0)
             {
@@ -227,6 +240,8 @@ namespace EchoLogyxErp.Accounting.Service.Services
             {
                 throw new ArgumentException(result.Message ?? "Verification action failed.");
             }
+
+            return result.Message;
         }
 
         private static bool IsEditableStatus(string status)

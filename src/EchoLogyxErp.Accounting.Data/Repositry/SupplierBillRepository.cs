@@ -46,6 +46,10 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             long userId,
             string action,
             string reason);
+
+        IEnumerable<SupplierBillJournalPreviewLine> GetSupplierBillJournalPreview(
+            long supplierBillId,
+            long companyId);
     }
 
     public class SupplierBillRepository : ISupplierBillRepository
@@ -202,6 +206,16 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                 Success = parameters.Get<bool>("@Success"),
                 Message = parameters.Get<string>("@Message")
             };
+        }
+
+        public IEnumerable<SupplierBillJournalPreviewLine> GetSupplierBillJournalPreview(
+            long supplierBillId,
+            long companyId)
+        {
+            return _dbContext.DbConnection.Query<SupplierBillJournalPreviewLine>(
+                SupplierBillStoredProcedures.GetSupplierBillJournalPreview,
+                new { SupplierBillId = supplierBillId, CompanyId = companyId },
+                commandType: CommandType.StoredProcedure);
         }
 
         private SupplierBillActionResult ExecuteAction(

@@ -30,6 +30,9 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/MaterialReceive/03_StoredProcedure_Item.sql`
    - `src/Database/Scripts/SupplierBill/01_CreateTables_SupplierBill.sql`
    - `src/Database/Scripts/SupplierBill/02_StoredProcedures_SupplierBill.sql`
+   - `src/Database/Scripts/SupplierBill/03_AlterTable_SupplierBill_VoucherLink.sql`
+   - `src/Database/Scripts/SupplierBill/05_StoredProcedure_CreateBvFromSupplierBill.sql` (re-run `02_StoredProcedures_SupplierBill.sql` after)
+   - `src/Database/Scripts/Voucher/04_AlterTable_VoucherLine_BillDate.sql`
    - `src/Database/Scripts/MaterialReceive/03_Seed_DemoMaterialReceive.sql` (demo GRN lines for bill preparer)
    - `src/Database/Scripts/ChartOfAccount/01_CreateTables_ChartOfAccount.sql`
    - `src/Database/Scripts/ChartOfAccount/02_StoredProcedures_ChartOfAccount.sql`
@@ -67,6 +70,11 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
 
 - **clerk1** (`VOUCHER_CLERK`) — **Accounting vouchers**: saves vouchers as **Submitted** (awaiting approval).
 - **senior1** (`ACCT_SENIOR`) — **Voucher approval**: approve or reject with a required rejection reason. Approved vouchers appear in trial balance / general ledger; supplier bill payment (when implemented) uses **Approved** bill vouchers only.
+
+## Supplier bill → BV voucher
+
+- **exec1** accepts a submitted supplier bill on **Bill verification**; the system auto-creates a **BV** voucher (debit store GL per MRR line, credit supplier payable) linked via `SupplierBill.VoucherId`, status **Submitted**.
+- **senior1** approves that BV on **Voucher approval**; `SupplierBill.PostedDate` is set when the voucher is approved (posted to GL reports).
 - Existing rows with legacy status `Posted` are migrated to **Approved** by `04_AlterTable_Voucher_Approval.sql`.
 
 ## User management implementation

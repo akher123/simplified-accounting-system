@@ -90,9 +90,9 @@ namespace EchoLogyxErp.Accounting.Web
 
             try
             {
-                SupplierBillService.Accept(billId, companyId, userId);
+                var acceptMessage = SupplierBillService.Accept(billId, companyId, userId);
                 HideReviewModal();
-                ShowMessage("Supplier bill accepted.", isError: false);
+                ShowMessage(acceptMessage, isError: false);
                 BindPendingGrid();
             }
             catch (ArgumentException ex)
@@ -210,6 +210,10 @@ namespace EchoLogyxErp.Accounting.Web
 
             gvReviewLines.DataSource = lines;
             gvReviewLines.DataBind();
+
+            gvJournalPreview.DataSource = SupplierBillService.GetJournalPreview(billId, companyId).ToList();
+            gvJournalPreview.DataBind();
+
             ShowReviewModal();
         }
 

@@ -125,6 +125,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public const string SaveSupplierBill = "[accounting].SaveSupplierBill";
         public const string SubmitSupplierBill = "[accounting].SubmitSupplierBill";
         public const string VerifySupplierBill = "[accounting].VerifySupplierBill";
+        public const string GetSupplierBillJournalPreview = "[accounting].GetSupplierBillJournalPreview";
+        public const string CreateBvVoucherFromSupplierBill = "[accounting].CreateBvVoucherFromSupplierBill";
     }
 
     internal static class MaterialReceiveStoredProcedures
