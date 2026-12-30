@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>EchoLogyxErp.Accounting.Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{e68ce8f3-78e6-453d-9e07-0cc1a652a17c}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>EchoLogyxErp.Accounting.Database</RootNamespace>
+    <AssemblyName>EchoLogyxErp.Accounting.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="inventory\" />
+    <Folder Include="inventory\Tables\" />
+    <Folder Include="accounting\" />
+    <Folder Include="accounting\Tables\" />
+    <Folder Include="accounting\Functions\" />
+    <Folder Include="inventory\Stored Procedures\" />
+    <Folder Include="accounting\Stored Procedures\" />
+    <Folder Include="accounting\User Defined Types\" />
+    <Folder Include="Security\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="inventory\Tables\Item.sql" />
+    <Build Include="inventory\Tables\MaterialReceiveTempDetail.sql" />
+    <Build Include="inventory\Tables\MaterialReceiveDetail.sql" />
+    <Build Include="inventory\Tables\MaterialReceive.sql" />
+    <Build Include="accounting\Tables\CostCenterGroup.sql" />
+    <Build Include="accounting\Tables\ChartOfAccountTreePreference.sql" />
+    <Build Include="accounting\Tables\SupplierBillDetail.sql" />
+    <Build Include="accounting\Tables\AccountMap.sql" />
+    <Build Include="accounting\Tables\AppUser.sql" />
+    <Build Include="accounting\Tables\AccountMain.sql" />
+    <Build Include="accounting\Tables\SupplierBill.sql" />
+    <Build Include="accounting\Tables\AccountClass.sql" />
+    <Build Include="accounting\Tables\AccountCategory.sql" />
+    <Build Include="accounting\Tables\Currency.sql" />
+    <Build Include="accounting\Tables\VoucherTypePaymentMode.sql" />
+    <Build Include="accounting\Tables\PaymentMode.sql" />
+    <Build Include="accounting\Tables\VoucherType.sql" />
+    <Build Include="accounting\Tables\Company.sql" />
+    <Build Include="accounting\Tables\Role.sql" />
+    <Build Include="accounting\Tables\Supplier.sql" />
+    <Build Include="accounting\Tables\StockClosing.sql" />
+    <Build Include="accounting\Tables\VoucherLine.sql" />
+    <Build Include="accounting\Tables\Voucher.sql" />
+    <Build Include="accounting\Tables\VoucherTempLine.sql" />
+    <Build Include="accounting\Tables\Account.sql" />
+    <Build Include="accounting\Tables\CostCenter.sql" />
+    <Build Include="accounting\Functions\fn_amount_in_words.sql" />
+    <Build Include="inventory\Stored Procedures\GetItems.sql" />
+    <Build Include="inventory\Stored Procedures\DeleteMaterialReceive.sql" />
+    <Build Include="inventory\Stored Procedures\SaveMaterialReceive.sql" />
+    <Build Include="inventory\Stored Procedures\DeleteMaterialReceiveTempDetail.sql" />
+    <Build Include="inventory\Stored Procedures\SaveMaterialReceiveTempDetail.sql" />
+    <Build Include="inventory\Stored Procedures\GetMaterialReceiveTempDetails.sql" />
+    <Build Include="inventory\Stored Procedures\LoadMaterialReceiveTempFromMaterialReceive.sql" />
+    <Build Include="inventory\Stored Procedures\ClearMaterialReceiveTempDetails.sql" />
+    <Build Include="inventory\Stored Procedures\GetMaterialReceiveDetails.sql" />
+    <Build Include="inventory\Stored Procedures\GetMaterialReceiveById.sql" />
+    <Build Include="inventory\Stored Procedures\GetMaterialReceives.sql" />
+    <Build Include="inventory\Stored Procedures\GetNextMRRNo.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteAccount.sql" />
+    <Build Include="accounting\Stored Procedures\GetPaymentRegisterReport.sql" />
+    <Build Include="accounting\Stored Procedures\AccountHasVoucherLines.sql" />
+    <Build Include="accounting\Stored Procedures\GetGlAccountsByAccountMain.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateAccount.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateAccountMap.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateAccountMain.sql" />
+    <Build Include="accounting\Stored Procedures\CreateBvVoucherFromSupplierBill.sql" />
+    <Build Include="accounting\Stored Procedures\CreateAccount.sql" />
+    <Build Include="accounting\Stored Procedures\CreateAccountMap.sql" />
+    <Build Include="accounting\Stored Procedures\GetSupplierBillJournalPreview.sql" />
+    <Build Include="accounting\Stored Procedures\CreateAccountMain.sql" />
+    <Build Include="accounting\Stored Procedures\VerifySupplierBill.sql" />
+    <Build Include="accounting\Stored Procedures\AccountNameExists.sql" />
+    <Build Include="accounting\Stored Procedures\GetBillableMaterialReceives.sql" />
+    <Build Include="accounting\Stored Procedures\AccountMapNameExists.sql" />
+    <Build Include="accounting\Stored Procedures\SubmitSupplierBill.sql" />
+    <Build Include="accounting\Stored Procedures\GetSupplierBillDetails.sql" />
+    <Build Include="accounting\Stored Procedures\AccountMainNameExists.sql" />
+    <Build Include="accounting\Stored Procedures\SaveSupplierBill.sql" />
+    <Build Include="accounting\Stored Procedures\GetSupplierBillById.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccountById.sql" />
+    <Build Include="accounting\Stored Procedures\AddSupplierBillTempLine.sql" />
+    <Build Include="accounting\Stored Procedures\GetSupplierBills.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccountMapByMapCode.sql" />
+    <Build Include="accounting\Stored Procedures\LoadSupplierBillTempFromBill.sql" />
+    <Build Include="accounting\Stored Procedures\GetNextSupplierBillNo.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccountMapById.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccountMainById.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccounts.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccountMaps.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccountMains.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccountClasses.sql" />
+    <Build Include="accounting\Stored Procedures\GetAccountCategories.sql" />
+    <Build Include="accounting\Stored Procedures\GetUnbilledSourceTransactions.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteCurrency.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateCurrency.sql" />
+    <Build Include="accounting\Stored Procedures\CreateCurrency.sql" />
+    <Build Include="accounting\Stored Procedures\GetCurrencyById.sql" />
+    <Build Include="accounting\Stored Procedures\GetCurrencies.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteVoucherTypePaymentMode.sql" />
+    <Build Include="accounting\Stored Procedures\SetVoucherTypePaymentModes.sql" />
+    <Build Include="accounting\Stored Procedures\GetMappedPaymentModeIds.sql" />
+    <Build Include="accounting\Stored Procedures\GetVoucherTypePaymentModes.sql" />
+    <Build Include="accounting\Stored Procedures\DeletePaymentMode.sql" />
+    <Build Include="accounting\Stored Procedures\UpdatePaymentMode.sql" />
+    <Build Include="accounting\Stored Procedures\CreatePaymentMode.sql" />
+    <Build Include="accounting\Stored Procedures\GetPaymentModeById.sql" />
+    <Build Include="accounting\Stored Procedures\GetPaymentModes.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteCostCenter.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateCostCenter.sql" />
+    <Build Include="accounting\Stored Procedures\CreateCostCenter.sql" />
+    <Build Include="accounting\Stored Procedures\GetCostCenterById.sql" />
+    <Build Include="accounting\Stored Procedures\GetCostCenters.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteCostCenterGroup.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateCostCenterGroup.sql" />
+    <Build Include="accounting\Stored Procedures\CreateCostCenterGroup.sql" />
+    <Build Include="accounting\Stored Procedures\GetCostCenterGroupById.sql" />
+    <Build Include="accounting\Stored Procedures\GetCostCenterGroups.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteVoucherType.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateVoucherType.sql" />
+    <Build Include="accounting\Stored Procedures\CreateVoucherType.sql" />
+    <Build Include="accounting\Stored Procedures\GetVoucherTypeById.sql" />
+    <Build Include="accounting\Stored Procedures\GetVoucherTypes.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateUserLastLogin.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateUser.sql" />
+    <Build Include="accounting\Stored Procedures\CreateUser.sql" />
+    <Build Include="accounting\Stored Procedures\GetUserByUserName.sql" />
+    <Build Include="accounting\Stored Procedures\GetUserById.sql" />
+    <Build Include="accounting\Stored Procedures\GetUsers.sql" />
+    <Build Include="accounting\Stored Procedures\GetRoleById.sql" />
+    <Build Include="accounting\Stored Procedures\GetRoles.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteCompany.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateCompany.sql" />
+    <Build Include="accounting\Stored Procedures\CreateCompany.sql" />
+    <Build Include="accounting\Stored Procedures\GetCompanyById.sql" />
+    <Build Include="accounting\Stored Procedures\GetCompanies.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteSupplier.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateSupplier.sql" />
+    <Build Include="accounting\Stored Procedures\CreateSupplier.sql" />
+    <Build Include="accounting\Stored Procedures\GetSupplierById.sql" />
+    <Build Include="accounting\Stored Procedures\GetSuppliers.sql" />
+    <Build Include="accounting\Stored Procedures\GetSupplierLedgerReport.sql" />
+    <Build Include="accounting\Stored Procedures\SetVoucherApproval.sql" />
+    <Build Include="accounting\Stored Procedures\GetGeneralLedgerReport.sql" />
+    <Build Include="accounting\Stored Procedures\GetVoucherReport.sql" />
+    <Build Include="accounting\Stored Procedures\TrialBalanceReport.sql">
+      <QuotedIdentifier>Off</QuotedIdentifier>
+    </Build>
+    <Build Include="accounting\Stored Procedures\GetTrialBalanceReport.sql" />
+    <Build Include="accounting\Stored Procedures\GetPendingBillVouchers.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteVoucher.sql" />
+    <Build Include="accounting\Stored Procedures\SaveVoucher.sql" />
+    <Build Include="accounting\Stored Procedures\DeleteVoucherTempLine.sql" />
+    <Build Include="accounting\Stored Procedures\SaveVoucherTempLine.sql" />
+    <Build Include="accounting\Stored Procedures\GetVoucherTempLines.sql" />
+    <Build Include="accounting\Stored Procedures\LoadVoucherTempFromVoucher.sql" />
+    <Build Include="accounting\Stored Procedures\ClearVoucherTempLines.sql" />
+    <Build Include="accounting\Stored Procedures\GetVoucherLines.sql" />
+    <Build Include="accounting\Stored Procedures\GetVoucherById.sql" />
+    <Build Include="accounting\Stored Procedures\GetVouchers.sql" />
+    <Build Include="accounting\Stored Procedures\VoucherNoExists.sql" />
+    <Build Include="accounting\Stored Procedures\GetNextVoucherPostNo.sql" />
+    <Build Include="accounting\Stored Procedures\GetApAgingGlMovements.sql" />
+    <Build Include="accounting\User Defined Types\SupplierBillMaterialReceiveIdList.sql" />
+    <Build Include="Security\inventory.sql" />
+    <Build Include="Security\accounting.sql" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,9 @@
 <Solution>
   <Project Path="EchoLogyxErp.Accounting.Data/EchoLogyxErp.Accounting.Data.csproj" Id="5ed9bfdc-8e53-430e-bdf7-838330f1c94f" />
+  <Project Path="EchoLogyxErp.Accounting.Database/EchoLogyxErp.Accounting.Database.sqlproj" Id="e68ce8f3-78e6-453d-9e07-0cc1a652a17c">
+    <Build />
+    <Deploy />
+  </Project>
   <Project Path="EchoLogyxErp.Accounting.Service/EchoLogyxErp.Accounting.Service.csproj" Id="af59fbb0-8b7f-425b-a2af-f1319173bf92" />
   <Project Path="EchoLogyxErp.Accounting.Shared/EchoLogyxErp.Accounting.Shared.csproj" Id="bc1c95d5-d6f0-4b4f-8bf3-1475a4d3d12c" />
   <Project Path="EchoLogyxErp.Accounting.Web/EchoLogyxErp.Accounting.Web.csproj" Id="4c6c3551-7f17-4582-a230-4b9b7ca5131e" />
