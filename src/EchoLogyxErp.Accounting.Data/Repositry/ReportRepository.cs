@@ -23,7 +23,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             string voucherStatus,
             string voucherTypeCodes);
 
-        IEnumerable<ApAgingMovementRow> GetApAgingGlMovements(
+        IEnumerable<ApAgingReportRow> GetApAgingReport(
             long companyId,
             long userId,
             DateTime asOfDate,
@@ -103,14 +103,14 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                 commandTimeout: _dbContext.ReportCommandTimeout);
         }
 
-        public IEnumerable<ApAgingMovementRow> GetApAgingGlMovements(
+        public IEnumerable<ApAgingReportRow> GetApAgingReport(
             long companyId,
             long userId,
             DateTime asOfDate,
             int? supplierId)
         {
-            return _dbContext.DbConnection.Query<ApAgingMovementRow>(
-                ReportStoredProcedures.GetApAgingGlMovements,
+            return _dbContext.DbConnection.Query<ApAgingReportRow>(
+                ReportStoredProcedures.GetApAgingReport,
                 new
                 {
                     CompanyId = companyId,

@@ -150,8 +150,7 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 throw new ArgumentOutOfRangeException(nameof(userId));
             }
 
-            var movements = _repository.GetApAgingGlMovements(companyId, userId, asOfDate, supplierId);
-            return ApAgingOpenItemAllocator.BuildReportRows(movements);
+            return new List<ApAgingReportRow>(_repository.GetApAgingReport(companyId, userId, asOfDate, supplierId));
         }
     }
 }

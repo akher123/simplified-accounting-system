@@ -48,7 +48,7 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
    - `src/Database/Scripts/Reports/04_StoredProcedure_GetGeneralLedgerReport.sql` (general ledger RDLC data)
    - `src/Database/Scripts/Reports/05_StoredProcedure_GetSupplierLedgerReport.sql` (supplier ledger RDLC data)
    - `src/Database/Scripts/Reports/06_StoredProcedure_GetPaymentRegisterReport.sql` (payment register RDLC data)
-   - `src/Database/Scripts/Reports/07_StoredProcedure_GetApAgingGlMovements.sql` (AP aging GL movements)
+   - Publish `EchoLogyxErp.Accounting.Database` (includes `accounting.GetApAgingReport` for AP aging RDLC data; replaces former `GetApAgingGlMovements`)
    - `src/Database/Scripts/Performance/01_LedgerAndReportIndexes.sql` (ledger/report performance indexes; re-run `01_StoredProcedure_TrialBalanceReport.sql` and voucher `02_StoredProcedures_Voucher.sql` after pulling performance changes)
 
 ### Demo users (password for all: `Admin@123`)

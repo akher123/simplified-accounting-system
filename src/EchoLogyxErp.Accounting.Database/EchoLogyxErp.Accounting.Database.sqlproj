@@ -204,7 +204,7 @@
     <Build Include="accounting\Stored Procedures\GetVouchers.sql" />
     <Build Include="accounting\Stored Procedures\VoucherNoExists.sql" />
     <Build Include="accounting\Stored Procedures\GetNextVoucherPostNo.sql" />
-    <Build Include="accounting\Stored Procedures\GetApAgingGlMovements.sql" />
+    <Build Include="accounting\Stored Procedures\GetApAgingReport.sql" />
     <Build Include="accounting\User Defined Types\SupplierBillMaterialReceiveIdList.sql" />
     <Build Include="Security\inventory.sql" />
     <Build Include="Security\accounting.sql" />
