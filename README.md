@@ -77,6 +77,7 @@ ASP.NET Core REST API will be added separately for workflow endpoints; **user lo
 
 ## Supplier bill → BV voucher
 
+- Bills are built from **whole material receives (MRRs)** via `accounting.SaveSupplierBill` and `accounting.SupplierBillDetail`. There is no per-line temp workspace in the app.
 - **exec1** accepts a submitted supplier bill on **Bill verification**; the system auto-creates a **BV** voucher (debit store GL per MRR line, credit supplier payable) linked via `SupplierBill.VoucherId`, status **Submitted**.
 - **senior1** approves that BV on **Voucher approval**; `SupplierBill.PostedDate` is set when the voucher is approved (posted to GL reports).
 - Existing rows with legacy status `Posted` are migrated to **Approved** by `04_AlterTable_Voucher_Approval.sql`.

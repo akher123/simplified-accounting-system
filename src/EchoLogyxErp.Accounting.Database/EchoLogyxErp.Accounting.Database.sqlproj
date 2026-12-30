@@ -72,7 +72,6 @@
     <Build Include="inventory\Tables\MaterialReceiveDetail.sql" />
     <Build Include="inventory\Tables\MaterialReceive.sql" />
     <Build Include="accounting\Tables\CostCenterGroup.sql" />
-    <Build Include="accounting\Tables\ChartOfAccountTreePreference.sql" />
     <Build Include="accounting\Tables\SupplierBillDetail.sql" />
     <Build Include="accounting\Tables\AccountMap.sql" />
     <Build Include="accounting\Tables\AppUser.sql" />
@@ -87,7 +86,6 @@
     <Build Include="accounting\Tables\Company.sql" />
     <Build Include="accounting\Tables\Role.sql" />
     <Build Include="accounting\Tables\Supplier.sql" />
-    <Build Include="accounting\Tables\StockClosing.sql" />
     <Build Include="accounting\Tables\VoucherLine.sql" />
     <Build Include="accounting\Tables\Voucher.sql" />
     <Build Include="accounting\Tables\VoucherTempLine.sql" />
@@ -128,10 +126,8 @@
     <Build Include="accounting\Stored Procedures\SaveSupplierBill.sql" />
     <Build Include="accounting\Stored Procedures\GetSupplierBillById.sql" />
     <Build Include="accounting\Stored Procedures\GetAccountById.sql" />
-    <Build Include="accounting\Stored Procedures\AddSupplierBillTempLine.sql" />
     <Build Include="accounting\Stored Procedures\GetSupplierBills.sql" />
     <Build Include="accounting\Stored Procedures\GetAccountMapByMapCode.sql" />
-    <Build Include="accounting\Stored Procedures\LoadSupplierBillTempFromBill.sql" />
     <Build Include="accounting\Stored Procedures\GetNextSupplierBillNo.sql" />
     <Build Include="accounting\Stored Procedures\GetAccountMapById.sql" />
     <Build Include="accounting\Stored Procedures\GetAccountMainById.sql" />
@@ -140,7 +136,6 @@
     <Build Include="accounting\Stored Procedures\GetAccountMains.sql" />
     <Build Include="accounting\Stored Procedures\GetAccountClasses.sql" />
     <Build Include="accounting\Stored Procedures\GetAccountCategories.sql" />
-    <Build Include="accounting\Stored Procedures\GetUnbilledSourceTransactions.sql" />
     <Build Include="accounting\Stored Procedures\DeleteCurrency.sql" />
     <Build Include="accounting\Stored Procedures\UpdateCurrency.sql" />
     <Build Include="accounting\Stored Procedures\CreateCurrency.sql" />
