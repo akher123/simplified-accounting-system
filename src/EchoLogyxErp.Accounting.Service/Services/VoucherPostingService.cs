@@ -54,13 +54,16 @@ namespace EchoLogyxErp.Accounting.Service.Services
 
         private readonly IVoucherRepository _voucherRepository;
         private readonly IChartOfAccountRepository _chartOfAccountRepository;
+        private readonly ICurrencyRepository _currencyRepository;
 
         public VoucherPostingService(
             IVoucherRepository voucherRepository,
-            IChartOfAccountRepository chartOfAccountRepository)
+            IChartOfAccountRepository chartOfAccountRepository,
+            ICurrencyRepository currencyRepository)
         {
             _voucherRepository = voucherRepository;
             _chartOfAccountRepository = chartOfAccountRepository;
+            _currencyRepository = currencyRepository;
         }
 
         public string GetNextPostNo(long companyId)
@@ -318,7 +321,7 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 && PayableAccountPrefixes.Any(p => code.StartsWith(p, StringComparison.OrdinalIgnoreCase));
         }
 
-        private static void ValidateTempLine(VoucherTempLine line)
+        private void ValidateTempLine(VoucherTempLine line)
         {
             if (line.CompanyId <= 0)
             {
@@ -343,6 +346,17 @@ namespace EchoLogyxErp.Accounting.Service.Services
             if (line.CostCenterId <= 0)
             {
                 throw new ArgumentException("Cost center is required.");
+            }
+
+            if (!line.CurrencyId.HasValue || line.CurrencyId.Value <= 0)
+            {
+                throw new ArgumentException("Currency is required. Add BDT in Currencies (Master setup).");
+            }
+
+            var currency = _currencyRepository.GetCurrencyById(line.CurrencyId.Value);
+            if (currency == null || currency.CompanyId != line.CompanyId)
+            {
+                throw new ArgumentException("Invalid currency for this company.");
             }
         }
 

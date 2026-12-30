@@ -25,6 +25,8 @@ BEGIN
     DECLARE @SupplierName NVARCHAR(200);
     DECLARE @VoucherTypeId BIGINT;
     DECLARE @CostCenterId BIGINT;
+    DECLARE @BdtCurrencyId BIGINT;
+    DECLARE @BdtExchangeRate DECIMAL(18, 6);
     DECLARE @TotalDebit DECIMAL(18, 2);
     DECLARE @TotalCredit DECIMAL(18, 2);
     DECLARE @MaxPostNo VARCHAR(10);
@@ -89,14 +91,28 @@ BEGIN
         RETURN;
     END
 
-    SELECT TOP 1 @CostCenterId = c.CostCenterId
-    FROM accounting.CostCenter c
-    WHERE c.CompanyId = @CompanyId
-    ORDER BY c.CostCenterCode;
+    SELECT
+        @BdtCurrencyId = cur.CurrencyId,
+        @BdtExchangeRate = cur.ExchangeRate
+    FROM accounting.Currency cur
+    WHERE cur.CompanyId = @CompanyId
+      AND cur.CurrencyCode = N'BDT';
 
-    IF @CostCenterId IS NULL
+    IF @BdtCurrencyId IS NULL
     BEGIN
-        SET @Message = N'No cost center found for this company.';
+        SET @Message = N'BDT currency is not configured for this company. Add BDT in Currencies master setup.';
+        RETURN;
+    END
+
+    SET @CostCenterId = 1;
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM accounting.CostCenter c
+        WHERE c.CostCenterId = @CostCenterId
+          AND c.CompanyId = @CompanyId)
+    BEGIN
+        SET @Message = N'Cost center 1 is not found for this company.';
         RETURN;
     END
 
@@ -150,16 +166,18 @@ BEGIN
         (
             VoucherId, AccountId, CostCenterId, CurrencyId,
             DebitAmount, CreditAmount, Description,
+            ExchangeRate,
             BillNo, BillDate, BillReferenceNo, BillDetailNo, BillKey
         )
         SELECT
             @VoucherId,
             mr.AccountId,
             @CostCenterId,
-            NULL,
+            @BdtCurrencyId,
             ROUND(d.Amount, 2),
             0,
             LEFT(N'MRR ' + mr.MRRNo, 250),
+            @BdtExchangeRate,
             mr.BillNo,
             mr.BillDate,
             @SupplierBillNo,
@@ -173,6 +191,7 @@ BEGIN
         (
             VoucherId, AccountId, CostCenterId, CurrencyId,
             DebitAmount, CreditAmount, Description,
+            ExchangeRate,
             BillNo, BillDate, BillReferenceNo, BillDetailNo, BillKey
         )
         VALUES
@@ -180,10 +199,11 @@ BEGIN
             @VoucherId,
             @PayableAccountId,
             @CostCenterId,
-            NULL,
+            @BdtCurrencyId,
             0,
             @TotalCredit,
             LEFT(N'AP — ' + ISNULL(@SupplierName, N''), 250),
+            @BdtExchangeRate,
             @SupplierBillNo,
             @BillDate,
             @SupplierBillNo,

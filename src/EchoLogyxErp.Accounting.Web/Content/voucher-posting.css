@@ -1,3 +1,9 @@
+.vp-required::after {
+    content: " *";
+    color: var(--erp-accent, #fa4b00);
+    font-weight: 600;
+}
+
 .vp-toolbar-company {
     min-width: 12rem;
 }

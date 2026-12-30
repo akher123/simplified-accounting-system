@@ -66,10 +66,15 @@ namespace EchoLogyxErp.Accounting.Web
                 return;
             }
 
-            BindCurrencies();
             RefreshCompanyScopedLists();
             StartNewVoucher();
             SetModalTitle(isNew: true);
+            ShowEntryModal();
+        }
+
+        protected void ddlCurrency_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ApplyCurrencyExchangeRate();
             ShowEntryModal();
         }
 
@@ -364,9 +369,14 @@ namespace EchoLogyxErp.Accounting.Web
                 hfEditTempLineId.Value = line.VoucherTempLineId.ToString();
                 ddlAccount.SelectedValue = line.AccountId.ToString();
                 ddlCostCenter.SelectedValue = line.CostCenterId.ToString();
-                if (line.CurrencyId.HasValue)
+                if (line.CurrencyId.HasValue && ddlCurrency.Items.FindByValue(line.CurrencyId.Value.ToString()) != null)
                 {
                     ddlCurrency.SelectedValue = line.CurrencyId.Value.ToString();
+                    ApplyCurrencyExchangeRate();
+                }
+                else
+                {
+                    SelectDefaultCurrency();
                 }
 
                 txtExchangeRate.Text = (line.ExchangeRate ?? 1m).ToString(CultureInfo.InvariantCulture);
@@ -418,7 +428,6 @@ namespace EchoLogyxErp.Accounting.Web
                 return;
             }
 
-            BindCurrencies();
             RefreshCompanyScopedLists();
 
             try
@@ -492,6 +501,7 @@ namespace EchoLogyxErp.Accounting.Web
         {
             BindAccounts();
             BindCostCenters();
+            BindCurrencies();
             BindPaymentModes();
             RefreshTypePanels();
         }
@@ -508,9 +518,9 @@ namespace EchoLogyxErp.Accounting.Web
 
         private void BindCurrencies()
         {
+            var selected = ddlCurrency.SelectedValue;
             ddlCurrency.Items.Clear();
-            ddlCurrency.Items.Add(new ListItem("-- Default --", string.Empty));
-            if (!TryGetCompanyId(out var companyId))
+            if (!TryGetCompanyIdSilent(out var companyId))
             {
                 return;
             }
@@ -518,6 +528,15 @@ namespace EchoLogyxErp.Accounting.Web
             foreach (var currency in CurrencyService.GetCurrencies(companyId))
             {
                 ddlCurrency.Items.Add(new ListItem(currency.CurrencyCode, currency.CurrencyId.ToString()));
+            }
+
+            if (!string.IsNullOrEmpty(selected) && ddlCurrency.Items.FindByValue(selected) != null)
+            {
+                ddlCurrency.SelectedValue = selected;
+            }
+            else
+            {
+                SelectDefaultCurrency();
             }
         }
 
@@ -551,6 +570,8 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 ddlCostCenter.Items.Add(new ListItem(cc.CostCenterName, cc.CostCenterId.ToString()));
             }
+
+            TrySelectDefaultCostCenter();
         }
 
         private void BindPaymentModes()
@@ -690,11 +711,30 @@ namespace EchoLogyxErp.Accounting.Web
                 currencyId = cid;
             }
 
-            decimal? rate = null;
-            if (decimal.TryParse(txtExchangeRate.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsedRate))
+            if (!currencyId.HasValue)
             {
-                rate = parsedRate;
+                if (!TryGetCompanyIdSilent(out var companyId))
+                {
+                    return false;
+                }
+
+                var bdt = GetBdtCurrency(companyId);
+                if (bdt == null)
+                {
+                    ShowMessage("Currency is required. Add BDT in Currencies (Master setup).", isError: true);
+                    return false;
+                }
+
+                currencyId = bdt.CurrencyId;
             }
+
+            if (!decimal.TryParse(txtExchangeRate.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsedRate) || parsedRate <= 0)
+            {
+                ShowMessage("Exchange rate must be greater than zero.", isError: true);
+                return false;
+            }
+
+            var rate = (decimal?)parsedRate;
 
             line.AccountId = accountId;
             line.CostCenterId = costCenterId;
@@ -744,6 +784,10 @@ namespace EchoLogyxErp.Accounting.Web
         private void ClearLineEntry()
         {
             hfEditTempLineId.Value = "0";
+            ddlAccount.SelectedIndex = 0;
+            ddlCostCenter.SelectedIndex = 0;
+            TrySelectDefaultCostCenter();
+            SelectDefaultCurrency();
             txtDebit.Text = string.Empty;
             txtCredit.Text = string.Empty;
             txtLineDescription.Text = string.Empty;
@@ -756,6 +800,7 @@ namespace EchoLogyxErp.Accounting.Web
             txtLineValue.Text = "0";
             btnCancelLineEdit.Visible = false;
             RefreshTypePanels();
+            UpdateLineValueFromInputs();
         }
 
         private void UpdateDeleteVoucherVisibility()
@@ -857,6 +902,75 @@ namespace EchoLogyxErp.Accounting.Web
         private bool TryGetCompanyIdSilent(out long companyId)
         {
             return TryGetSessionCompanyIdSilent(out companyId);
+        }
+
+        private Currency GetBdtCurrency(long companyId)
+        {
+            return CurrencyService.GetCurrencies(companyId)
+                .FirstOrDefault(c => string.Equals(c.CurrencyCode, "BDT", StringComparison.OrdinalIgnoreCase));
+        }
+
+        private void SelectDefaultCurrency()
+        {
+            if (!TryGetCompanyIdSilent(out var companyId))
+            {
+                txtExchangeRate.Text = "1";
+                return;
+            }
+
+            var bdt = GetBdtCurrency(companyId);
+            if (bdt == null)
+            {
+                if (ddlCurrency.Items.Count > 0)
+                {
+                    ddlCurrency.SelectedIndex = 0;
+                    ApplyCurrencyExchangeRate();
+                }
+                else
+                {
+                    txtExchangeRate.Text = "1";
+                }
+
+                return;
+            }
+
+            var value = bdt.CurrencyId.ToString();
+            if (ddlCurrency.Items.FindByValue(value) != null)
+            {
+                ddlCurrency.SelectedValue = value;
+            }
+
+            txtExchangeRate.Text = bdt.ExchangeRate.ToString(CultureInfo.InvariantCulture);
+        }
+
+        private void ApplyCurrencyExchangeRate()
+        {
+            if (!long.TryParse(ddlCurrency.SelectedValue, out var currencyId) || currencyId <= 0)
+            {
+                txtExchangeRate.Text = "1";
+                UpdateLineValueFromInputs();
+                return;
+            }
+
+            try
+            {
+                var currency = CurrencyService.GetCurrencyById(currencyId);
+                txtExchangeRate.Text = currency.ExchangeRate.ToString(CultureInfo.InvariantCulture);
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                txtExchangeRate.Text = "1";
+            }
+
+            UpdateLineValueFromInputs();
+        }
+
+        private void TrySelectDefaultCostCenter()
+        {
+            if (ddlCostCenter.Items.Count == 2)
+            {
+                ddlCostCenter.SelectedIndex = 1;
+            }
         }
     }
 }

@@ -190,14 +190,13 @@
                                             <asp:TextBox ID="txtLineDescription" runat="server" CssClass="form-control" placeholder="Note" />
                                         </div>
                                         <div class="col-lg-3">
-                                            <asp:Label runat="server" AssociatedControlID="ddlCostCenter" CssClass="form-label">Cost center</asp:Label>
-                                            <asp:DropDownList ID="ddlCostCenter" runat="server" CssClass="form-select">
-                                                <asp:ListItem Text="Select cost center..." Value="" />
-                                            </asp:DropDownList>
+                                            <asp:Label runat="server" AssociatedControlID="ddlCostCenter" CssClass="form-label vp-required">Cost center</asp:Label>
+                                            <asp:DropDownList ID="ddlCostCenter" runat="server" CssClass="form-select" />
                                         </div>
                                         <div class="col-lg-2">
-                                            <asp:Label runat="server" AssociatedControlID="ddlCurrency" CssClass="form-label">Currency</asp:Label>
-                                            <asp:DropDownList ID="ddlCurrency" runat="server" CssClass="form-select" />
+                                            <asp:Label runat="server" AssociatedControlID="ddlCurrency" CssClass="form-label vp-required">Currency</asp:Label>
+                                            <asp:DropDownList ID="ddlCurrency" runat="server" CssClass="form-select"
+                                                AutoPostBack="true" OnSelectedIndexChanged="ddlCurrency_SelectedIndexChanged" CausesValidation="false" />
                                         </div>
                                         <div class="col-lg-1">
                                             <asp:Label runat="server" AssociatedControlID="txtExchangeRate" CssClass="form-label">Rate</asp:Label>
