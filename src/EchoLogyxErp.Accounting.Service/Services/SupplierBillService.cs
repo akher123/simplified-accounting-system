@@ -27,7 +27,9 @@ namespace EchoLogyxErp.Accounting.Service.Services
         IEnumerable<BillableMaterialReceiveListItem> GetBillableMaterialReceives(
             long companyId,
             int supplierId,
-            long? supplierBillId);
+            long? supplierBillId,
+            DateTime? receiveDateFrom = null,
+            DateTime? receiveDateTo = null);
 
         long SaveDraft(
             long? supplierBillId,
@@ -108,7 +110,9 @@ namespace EchoLogyxErp.Accounting.Service.Services
         public IEnumerable<BillableMaterialReceiveListItem> GetBillableMaterialReceives(
             long companyId,
             int supplierId,
-            long? supplierBillId)
+            long? supplierBillId,
+            DateTime? receiveDateFrom = null,
+            DateTime? receiveDateTo = null)
         {
             ValidateCompanyId(companyId);
             if (supplierId <= 0)
@@ -116,7 +120,12 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 return Enumerable.Empty<BillableMaterialReceiveListItem>();
             }
 
-            return _supplierBillRepository.GetBillableMaterialReceives(companyId, supplierId, supplierBillId);
+            return _supplierBillRepository.GetBillableMaterialReceives(
+                companyId,
+                supplierId,
+                supplierBillId,
+                receiveDateFrom,
+                receiveDateTo);
         }
 
         public long SaveDraft(

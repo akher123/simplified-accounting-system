@@ -124,11 +124,11 @@
                                                     EnableClientScript="true" ErrorMessage="Receive date is required." />
                                             </div>
                                             <div class="mb-1">
-                                                <asp:Label runat="server" AssociatedControlID="txtBillNo" CssClass="form-label">Bill no</asp:Label>
+                                                <asp:Label runat="server" AssociatedControlID="txtBillNo" CssClass="form-label">Invoice no</asp:Label>
                                                 <asp:TextBox ID="txtBillNo" runat="server" CssClass="form-control" />
                                             </div>
                                             <div class="mb-1">
-                                                <asp:Label runat="server" AssociatedControlID="txtBillDate" CssClass="form-label">Bill date</asp:Label>
+                                                <asp:Label runat="server" AssociatedControlID="txtBillDate" CssClass="form-label">Invoice date</asp:Label>
                                                 <asp:TextBox ID="txtBillDate" runat="server" CssClass="form-control" TextMode="Date" />
                                             </div>
                                             <div class="mb-1">

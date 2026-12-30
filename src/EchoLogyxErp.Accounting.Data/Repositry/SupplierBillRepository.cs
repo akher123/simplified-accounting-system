@@ -27,7 +27,9 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         IEnumerable<BillableMaterialReceiveListItem> GetBillableMaterialReceives(
             long companyId,
             int supplierId,
-            long? supplierBillId);
+            long? supplierBillId,
+            DateTime? receiveDateFrom,
+            DateTime? receiveDateTo);
 
         SupplierBillSaveResult SaveSupplierBill(
             long? supplierBillId,
@@ -112,7 +114,9 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
         public IEnumerable<BillableMaterialReceiveListItem> GetBillableMaterialReceives(
             long companyId,
             int supplierId,
-            long? supplierBillId)
+            long? supplierBillId,
+            DateTime? receiveDateFrom,
+            DateTime? receiveDateTo)
         {
             return _dbContext.DbConnection.Query<BillableMaterialReceiveListItem>(
                 SupplierBillStoredProcedures.GetBillableMaterialReceives,
@@ -120,7 +124,9 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                 {
                     CompanyId = companyId,
                     SupplierId = supplierId,
-                    SupplierBillId = supplierBillId > 0 ? supplierBillId : null
+                    SupplierBillId = supplierBillId > 0 ? supplierBillId : null,
+                    ReceiveDateFrom = receiveDateFrom?.Date,
+                    ReceiveDateTo = receiveDateTo?.Date
                 },
                 commandType: CommandType.StoredProcedure);
         }

@@ -63,6 +63,7 @@ namespace EchoLogyxErp.Accounting.Web
             txtRemarks.Text = string.Empty;
             lblEntryStatus.Text = SupplierBillStatusCodes.Draft;
             lblEntryTotal.Text = "0.000";
+            ClearMrrReceiveDateFilter();
             SetEntryReadOnly(false);
             BindBillableMrrGrid();
             SetModalTitle(isNew: true);
@@ -72,8 +73,31 @@ namespace EchoLogyxErp.Accounting.Web
 
         protected void ddlEntrySupplier_SelectedIndexChanged(object sender, EventArgs e)
         {
+            ClearMrrReceiveDateFilter();
             BindBillableMrrGrid();
             UpdateEntryTotalFromGrid();
+            ShowEntryModal();
+        }
+
+        protected void btnFilterMrr_Click(object sender, EventArgs e)
+        {
+            if (!GetMrrReceiveDateFilterForQuery(out _, out _))
+            {
+                ShowModalMessage("Enter valid receive from and to dates (from cannot be after to).");
+                ShowEntryModal();
+                return;
+            }
+
+            HideModalMessage();
+            BindBillableMrrGrid();
+            ShowEntryModal();
+        }
+
+        protected void btnClearMrrFilter_Click(object sender, EventArgs e)
+        {
+            ClearMrrReceiveDateFilter();
+            HideModalMessage();
+            BindBillableMrrGrid();
             ShowEntryModal();
         }
 
@@ -297,8 +321,16 @@ namespace EchoLogyxErp.Accounting.Web
                 billId = id;
             }
 
+            DateTime? receiveFrom = null;
+            DateTime? receiveTo = null;
+            if (!GetMrrReceiveDateFilterForQuery(out receiveFrom, out receiveTo))
+            {
+                receiveFrom = null;
+                receiveTo = null;
+            }
+
             gvBillableMrr.DataSource = SupplierBillService
-                .GetBillableMaterialReceives(companyId, supplierId, billId)
+                .GetBillableMaterialReceives(companyId, supplierId, billId, receiveFrom, receiveTo)
                 .ToList();
             gvBillableMrr.DataBind();
             UpdateEntryTotalFromGrid();
@@ -340,8 +372,16 @@ namespace EchoLogyxErp.Accounting.Web
                 billId = id;
             }
 
+            DateTime? receiveFrom = null;
+            DateTime? receiveTo = null;
+            if (!GetMrrReceiveDateFilterForQuery(out receiveFrom, out receiveTo))
+            {
+                receiveFrom = null;
+                receiveTo = null;
+            }
+
             var lookup = SupplierBillService
-                .GetBillableMaterialReceives(companyId, supplierId, billId)
+                .GetBillableMaterialReceives(companyId, supplierId, billId, receiveFrom, receiveTo)
                 .ToDictionary(x => x.MaterialReceiveId, x => x.LineTotal);
 
             decimal total = 0;
@@ -420,8 +460,51 @@ namespace EchoLogyxErp.Accounting.Web
             ddlEntrySupplier.Enabled = !readOnly;
             txtBillDate.ReadOnly = readOnly;
             txtRemarks.ReadOnly = readOnly;
+            txtMrrReceiveFrom.ReadOnly = readOnly;
+            txtMrrReceiveTo.ReadOnly = readOnly;
+            btnFilterMrr.Enabled = !readOnly;
+            btnClearMrrFilter.Enabled = !readOnly;
             btnSaveDraft.Visible = !readOnly;
             btnSubmitBill.Visible = !readOnly;
+        }
+
+        private void ClearMrrReceiveDateFilter()
+        {
+            txtMrrReceiveFrom.Text = string.Empty;
+            txtMrrReceiveTo.Text = string.Empty;
+        }
+
+        private bool GetMrrReceiveDateFilterForQuery(out DateTime? receiveFrom, out DateTime? receiveTo)
+        {
+            receiveFrom = null;
+            receiveTo = null;
+
+            if (!string.IsNullOrWhiteSpace(txtMrrReceiveFrom.Text))
+            {
+                if (!DateTime.TryParse(txtMrrReceiveFrom.Text, out var fromDate))
+                {
+                    return false;
+                }
+
+                receiveFrom = fromDate.Date;
+            }
+
+            if (!string.IsNullOrWhiteSpace(txtMrrReceiveTo.Text))
+            {
+                if (!DateTime.TryParse(txtMrrReceiveTo.Text, out var toDate))
+                {
+                    return false;
+                }
+
+                receiveTo = toDate.Date;
+            }
+
+            if (receiveFrom.HasValue && receiveTo.HasValue && receiveFrom.Value > receiveTo.Value)
+            {
+                return false;
+            }
+
+            return true;
         }
 
         private static bool IsEditableStatus(string status)

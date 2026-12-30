@@ -86,7 +86,7 @@
                             <asp:Label ID="lblModalMessage" runat="server" Visible="false" CssClass="alert alert-danger py-2 small d-block mb-2" />
 
                             <div class="row g-2 mr-entry-split">
-                                <div class="col-lg-5">
+                                <div class="col-lg-4">
                                     <div class="mr-master-card">
                                         <div class="mr-card-caption">Bill header</div>
                                         <div class="mr-card-body">
@@ -123,11 +123,22 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-7">
+                                <div class="col-lg-8">
                                     <div class="mr-lines-card">
-                                        <div class="mr-card-caption">Billable MRR lines</div>
+                                        <div class="mr-card-caption sb-mrr-caption">
+                                            <span class="sb-mrr-caption-title">Billable MRR lines</span>
+                                            <div class="sb-mrr-filter">
+                                                <span class="sb-mrr-filter-label">Receive</span>
+                                                <asp:TextBox ID="txtMrrReceiveFrom" runat="server" CssClass="form-control form-control-sm sb-mrr-date" TextMode="Date" title="Receive from" />
+                                                <span class="sb-mrr-filter-label">To</span>
+                                                <asp:TextBox ID="txtMrrReceiveTo" runat="server" CssClass="form-control form-control-sm sb-mrr-date" TextMode="Date" title="Receive to" />
+                                                <asp:Button ID="btnFilterMrr" runat="server" Text="Filter" CssClass="btn btn-outline-primary btn-sm"
+                                                    OnClick="btnFilterMrr_Click" CausesValidation="false" />
+                                                <asp:Button ID="btnClearMrrFilter" runat="server" Text="Clear" CssClass="btn btn-outline-secondary btn-sm"
+                                                    OnClick="btnClearMrrFilter_Click" CausesValidation="false" />
+                                            </div>
+                                        </div>
                                         <div class="mr-card-body sb-mrr-grid">
-                                            <p class="small text-muted mb-2">Filter by supplier, then tick MRRs to include on this bill.</p>
                                             <div class="table-responsive">
                                                 <asp:GridView ID="gvBillableMrr" runat="server"
                                                     CssClass="table table-sm table-striped table-hover align-middle mb-0"

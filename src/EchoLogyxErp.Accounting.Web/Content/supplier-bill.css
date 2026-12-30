@@ -6,6 +6,58 @@
     max-width: 1140px;
 }
 
+.sb-page .sb-entry-dialog {
+    max-width: 1320px;
+}
+
+.sb-mrr-caption {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    overflow-x: auto;
+    min-height: 2.25rem;
+}
+
+.sb-mrr-caption-title {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.sb-mrr-filter {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    margin-left: auto;
+}
+
+.sb-mrr-filter-label {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--erp-text-muted);
+}
+
+.sb-mrr-date.form-control-sm {
+    width: 8.75rem;
+    min-width: 8.75rem;
+    flex-shrink: 0;
+}
+
+.sb-mrr-filter .btn-sm {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.sb-mrr-grid .table {
+    white-space: nowrap;
+}
+
 .sb-mrr-grid .form-check-input {
     cursor: pointer;
 }

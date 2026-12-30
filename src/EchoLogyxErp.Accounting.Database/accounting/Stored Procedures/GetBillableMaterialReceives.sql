@@ -1,8 +1,10 @@
 ﻿
 CREATE   PROCEDURE accounting.GetBillableMaterialReceives
-    @CompanyId      BIGINT,
-    @SupplierId     INT,
-    @SupplierBillId BIGINT = NULL
+    @CompanyId         BIGINT,
+    @SupplierId        INT,
+    @SupplierBillId    BIGINT = NULL,
+    @ReceiveDateFrom   DATE = NULL,
+    @ReceiveDateTo     DATE = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -35,6 +37,14 @@ BEGIN
             OR NOT EXISTS (
                 SELECT 1 FROM accounting.SupplierBillDetail od
                 WHERE od.MaterialReceiveId = mr.MaterialReceiveId)
+          )
+      AND (
+            (@ReceiveDateFrom IS NULL AND @ReceiveDateTo IS NULL)
+            OR d.SupplierBillDetailId IS NOT NULL
+            OR (
+                (@ReceiveDateFrom IS NULL OR mr.ReceiveDate >= @ReceiveDateFrom)
+                AND (@ReceiveDateTo IS NULL OR mr.ReceiveDate <= @ReceiveDateTo)
+            )
           )
     ORDER BY mr.ReceiveDate DESC, mr.MRRNo DESC;
 END
