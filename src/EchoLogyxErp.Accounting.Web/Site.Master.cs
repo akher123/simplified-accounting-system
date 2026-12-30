@@ -25,11 +25,7 @@ namespace EchoLogyxErp.Accounting.Web
             if (lnkLogoutDropdown != null)
             {
                 lnkLogoutDropdown.NavigateUrl = logoutUrl;
-            }
-
-            if (lnkLogoutTop != null)
-            {
-                lnkLogoutTop.NavigateUrl = logoutUrl;
+                lnkLogoutDropdown.Attributes["href"] = logoutUrl;
             }
 
             var user = PortalContext.CurrentUser;
@@ -37,10 +33,18 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 phUserMenu.Visible = true;
                 phGuestMenu.Visible = false;
-                litUserDisplayName.Text = HttpUtility.HtmlEncode(user.DisplayName);
-                litUserRoleBadge.Text = HttpUtility.HtmlEncode(user.RoleName);
-                litUserMenuHeader.Text = HttpUtility.HtmlEncode(user.UserName);
-                erpUserInitials.InnerText = GetInitials(user.DisplayName);
+                var displayName = HttpUtility.HtmlEncode(user.DisplayName);
+                var roleName = HttpUtility.HtmlEncode(user.RoleName);
+                var userName = HttpUtility.HtmlEncode(user.UserName);
+                var initials = GetInitials(user.DisplayName);
+
+                litUserDisplayName.Text = displayName;
+                litUserRoleBadge.Text = roleName;
+                litUserMenuDisplayName.Text = displayName;
+                litUserMenuHeader.Text = userName;
+                litUserRoleBadgeMenu.Text = roleName;
+                litUserMenuInitials.Text = HttpUtility.HtmlEncode(initials);
+                erpUserInitials.InnerText = initials;
             }
             else
             {

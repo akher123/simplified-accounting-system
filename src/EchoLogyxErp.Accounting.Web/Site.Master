@@ -57,33 +57,49 @@
                     </div>
                     <div class="erp-topbar-end d-flex align-items-center gap-2">
                         <asp:PlaceHolder ID="phUserMenu" runat="server" Visible="false">
-                            <asp:HyperLink ID="lnkLogoutTop" runat="server" CssClass="erp-signout-link"
-                                NavigateUrl="~/Logout.aspx" Text="Sign out" />
-                            <div class="dropdown erp-user-dropdown">
+                            <div class="dropdown erp-user-dropdown" data-bs-auto-close="true">
                                 <button class="btn erp-user-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
-                                    aria-expanded="false" id="erpUserMenuButton">
+                                    aria-expanded="false" id="erpUserMenuButton" aria-label="Account menu">
                                     <span class="erp-user-initials" id="erpUserInitials" runat="server"></span>
-                                    <span class="d-none d-sm-inline text-truncate" style="max-width: 8rem;">
-                                        <asp:Literal ID="litUserDisplayName" runat="server" />
-                                    </span>
-                                    <span class="badge rounded-pill erp-role-badge d-none d-md-inline">
-                                        <asp:Literal ID="litUserRoleBadge" runat="server" />
+                                    <span class="erp-user-summary d-none d-sm-flex">
+                                        <span class="erp-user-name text-truncate">
+                                            <asp:Literal ID="litUserDisplayName" runat="server" />
+                                        </span>
+                                        <span class="erp-user-meta text-truncate d-none d-md-block">
+                                            <asp:Literal ID="litUserRoleBadge" runat="server" />
+                                        </span>
                                     </span>
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="erpUserMenuButton">
-                                    <li class="dropdown-header small">
-                                        <asp:Literal ID="litUserMenuHeader" runat="server" />
+                                <ul class="dropdown-menu dropdown-menu-end erp-user-menu shadow-sm" aria-labelledby="erpUserMenuButton">
+                                    <li class="erp-user-menu-identity pointer-events-none">
+                                        <div class="erp-user-menu-identity-inner">
+                                            <span class="erp-user-initials erp-user-initials--menu" aria-hidden="true">
+                                                <asp:Literal ID="litUserMenuInitials" runat="server" />
+                                            </span>
+                                            <div class="erp-user-menu-text">
+                                                <span class="erp-user-menu-display">
+                                                    <asp:Literal ID="litUserMenuDisplayName" runat="server" />
+                                                </span>
+                                                <span class="erp-user-menu-username">
+                                                    <span class="erp-user-menu-label">User name</span>
+                                                    <asp:Literal ID="litUserMenuHeader" runat="server" />
+                                                </span>
+                                                <span class="badge rounded-pill erp-role-badge erp-role-badge--menu mt-1">
+                                                    <asp:Literal ID="litUserRoleBadgeMenu" runat="server" />
+                                                </span>
+                                            </div>
+                                        </div>
                                     </li>
-                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><hr class="dropdown-divider my-0" /></li>
                                     <li>
-                                        <asp:HyperLink ID="lnkLogoutDropdown" runat="server" CssClass="dropdown-item"
-                                            NavigateUrl="~/Logout.aspx" Text="Sign out" />
+                                        <asp:HyperLink ID="lnkLogoutDropdown" runat="server" CssClass="dropdown-item erp-signout-item"
+                                            NavigateUrl="~/Logout.aspx" Text="Sign out" role="menuitem" />
                                     </li>
                                 </ul>
                             </div>
                         </asp:PlaceHolder>
                         <asp:PlaceHolder ID="phGuestMenu" runat="server" Visible="false">
-                            <asp:HyperLink ID="lnkLogin" runat="server" CssClass="btn btn-sm btn-outline-secondary"
+                            <asp:HyperLink ID="lnkLogin" runat="server" CssClass="btn btn-sm btn-outline-primary erp-guest-signin"
                                 NavigateUrl="~/Login.aspx" Text="Sign in" />
                         </asp:PlaceHolder>
                     </div>
@@ -124,9 +140,7 @@
         </div>
 
     </form>
-    <asp:PlaceHolder runat="server">
-        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
-    </asp:PlaceHolder>
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
     <script src="<%= ResolveUrl("~/Scripts/js/erp-sidebar.js") %>"></script>
     <script src="<%= ResolveUrl("~/Scripts/js/erp-nav-tree.js") %>"></script>
     <script src="<%= ResolveUrl("~/Scripts/js/erp-loading.js") %>"></script>

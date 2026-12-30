@@ -144,3 +144,31 @@
     text-align: center;
     margin-top: 1.25rem;
 }
+
+/* Signed-out page (Logout.aspx) */
+.logout-status-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--erp-brand-soft);
+    border: 1px solid var(--erp-brand-soft-border);
+    position: relative;
+}
+
+.logout-status-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 0.45rem;
+    height: 0.75rem;
+    border: solid var(--erp-brand);
+    border-width: 0 2.5px 2.5px 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.logout-message {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    margin-bottom: 0;
+}

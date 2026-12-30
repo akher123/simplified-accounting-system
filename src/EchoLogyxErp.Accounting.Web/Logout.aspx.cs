@@ -7,10 +7,10 @@ namespace EchoLogyxErp.Accounting.Web
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            SessionManager.Clear();
-            var loginUrl = ResolveUrl("~/Login.aspx");
-            Response.Redirect(loginUrl, false);
-            Context.ApplicationInstance.CompleteRequest();
+            if (!IsPostBack)
+            {
+                SessionManager.Clear();
+            }
         }
     }
 }
