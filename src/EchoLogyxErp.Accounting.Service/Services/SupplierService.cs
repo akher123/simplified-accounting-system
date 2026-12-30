@@ -9,6 +9,8 @@ namespace EchoLogyxErp.Accounting.Service.Services
     {
         IEnumerable<Supplier> GetSuppliers(bool includeInactive = false);
 
+        IEnumerable<Supplier> GetSuppliersForCompany(long companyId, bool includeInactive = false);
+
         Supplier GetSupplierById(int supplierId);
 
         int CreateSupplier(Supplier supplier, long companyId);
@@ -30,6 +32,16 @@ namespace EchoLogyxErp.Accounting.Service.Services
         public IEnumerable<Supplier> GetSuppliers(bool includeInactive = false)
         {
             return _supplierRepository.GetSuppliers(includeInactive);
+        }
+
+        public IEnumerable<Supplier> GetSuppliersForCompany(long companyId, bool includeInactive = false)
+        {
+            if (companyId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(companyId));
+            }
+
+            return _supplierRepository.GetSuppliersForCompany(companyId, includeInactive);
         }
 
         public Supplier GetSupplierById(int supplierId)

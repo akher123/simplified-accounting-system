@@ -149,7 +149,7 @@
                                                         <asp:TemplateField HeaderText="Invoice">
                                                             <ItemTemplate>
                                                                 <div class="sb-review-cell-stack">
-                                                                    <span><%# Eval("InvoiceNo") ?? "—" %></span>
+                                                                    <span><%# Eval("InvoiceNo") ?? "-" %></span>
                                                                     <span class="sb-review-cell-muted"><%# Eval("InvoiceDate", "{0:yyyy-MM-dd}") %></span>
                                                                 </div>
                                                             </ItemTemplate>
@@ -185,7 +185,7 @@
                                                 <asp:BoundField DataField="LineType" HeaderText="Type" />
                                                 <asp:TemplateField HeaderText="Account">
                                                     <ItemTemplate>
-                                                        <%# Eval("AccountCode") %> — <%# Eval("AccountName") %>
+                                                        <%# FormatStoreLine(Eval("AccountCode"), Eval("AccountName")) %>
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
                                                 <asp:BoundField DataField="DebitAmount" HeaderText="Debit" DataFormatString="{0:N2}" ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />

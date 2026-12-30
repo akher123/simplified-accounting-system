@@ -15,19 +15,19 @@
               <Width>0.79496in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1.42207in</Width>
+              <Width>0.67675in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1.74893in</Width>
+              <Width>2.14893in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.61441in</Width>
+              <Width>0.85139in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.64912in</Width>
+              <Width>0.82412in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.79496in</Width>
+              <Width>0.85329in</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
@@ -826,7 +826,7 @@
         </TablixRowHierarchy>
         <DataSetName>SupplierLedgerReportDataSet</DataSetName>
         <Height>0.61666in</Height>
-        <Width>7.43417in</Width>
+        <Width>7.55917in</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -837,7 +837,7 @@
     <Height>0.61667in</Height>
     <Style />
   </Body>
-  <Width>7.43417in</Width>
+  <Width>7.58417in</Width>
   <Page>
     <PageHeader>
       <Height>1.28833in</Height>
@@ -1072,7 +1072,7 @@
           </Paragraphs>
           <rd:DefaultName>Textbox2</rd:DefaultName>
           <Top>1.04389in</Top>
-          <Left>6.32716in</Left>
+          <Left>6.45216in</Left>
           <Height>0.175in</Height>
           <Width>1.10701in</Width>
           <ZIndex>5</ZIndex>

@@ -74,7 +74,6 @@ BEGIN
         ON v.VoucherId = vl.VoucherId
        AND v.CompanyId = @CompanyId
     WHERE s.PayableAccountId IS NOT NULL
-      AND (s.IsActive = 1 OR s.IsActive IS NULL)
       AND (@SupplierId IS NULL OR s.SupplierID = @SupplierId)
       AND v.VoucherStatus = N'Approved'
       AND v.PostDate <= @AsOfDate
@@ -110,17 +109,17 @@ BEGIN
         MAX(m.SUPPLIER_NAME),
         SUM(m.DEBIT_AMOUNT),
         SUM(m.CREDIT_AMOUNT),
-        SUM(m.DEBIT_AMOUNT) - SUM(m.CREDIT_AMOUNT)
+        SUM(m.CREDIT_AMOUNT) - SUM(m.DEBIT_AMOUNT)
     FROM #Movements m
     GROUP BY m.SUPPLIER_ID
-    HAVING SUM(m.DEBIT_AMOUNT) - SUM(m.CREDIT_AMOUNT) > 0;
+    HAVING SUM(m.CREDIT_AMOUNT) - SUM(m.DEBIT_AMOUNT) > 0;
 
     IF NOT EXISTS (SELECT 1 FROM #SupplierNet)
     BEGIN
         RETURN;
     END;
 
-    CREATE TABLE #OpenDebits
+    CREATE TABLE #OpenBills
     (
         SUPPLIER_ID     INT            NOT NULL,
         VOUCHER_LINE_ID BIGINT         NOT NULL,
@@ -130,7 +129,7 @@ BEGIN
         PRIMARY KEY (SUPPLIER_ID, VOUCHER_LINE_ID)
     );
 
-    INSERT INTO #OpenDebits
+    INSERT INTO #OpenBills
     (
         SUPPLIER_ID,
         VOUCHER_LINE_ID,
@@ -143,55 +142,11 @@ BEGIN
         m.VOUCHER_LINE_ID,
         m.AGING_DATE,
         m.POST_DATE,
-        m.DEBIT_AMOUNT
+        m.CREDIT_AMOUNT
     FROM #Movements m
     INNER JOIN #SupplierNet sn
         ON sn.SUPPLIER_ID = m.SUPPLIER_ID
-    WHERE m.DEBIT_AMOUNT > 0;
-
-    DECLARE @Sid INT;
-    DECLARE @PaymentPool DECIMAL(18, 2);
-    DECLARE @VoucherLineId BIGINT;
-    DECLARE @Remaining DECIMAL(18, 2);
-    DECLARE @Applied DECIMAL(18, 2);
-
-    DECLARE supplier_cursor CURSOR LOCAL FAST_FORWARD FOR
-        SELECT SUPPLIER_ID, TotalCredit
-        FROM #SupplierNet;
-
-    OPEN supplier_cursor;
-    FETCH NEXT FROM supplier_cursor INTO @Sid, @PaymentPool;
-
-    WHILE @@FETCH_STATUS = 0
-    BEGIN
-        WHILE @PaymentPool > 0
-        BEGIN
-            SELECT TOP (1)
-                @VoucherLineId = od.VOUCHER_LINE_ID,
-                @Remaining = od.Remaining
-            FROM #OpenDebits od
-            WHERE od.SUPPLIER_ID = @Sid
-              AND od.Remaining > 0
-            ORDER BY od.AGING_DATE, od.POST_DATE, od.VOUCHER_LINE_ID;
-
-            IF @@ROWCOUNT = 0
-                BREAK;
-
-            SET @Applied = CASE WHEN @PaymentPool >= @Remaining THEN @Remaining ELSE @PaymentPool END;
-
-            UPDATE #OpenDebits
-            SET Remaining = Remaining - @Applied
-            WHERE SUPPLIER_ID = @Sid
-              AND VOUCHER_LINE_ID = @VoucherLineId;
-
-            SET @PaymentPool = @PaymentPool - @Applied;
-        END;
-
-        FETCH NEXT FROM supplier_cursor INTO @Sid, @PaymentPool;
-    END;
-
-    CLOSE supplier_cursor;
-    DEALLOCATE supplier_cursor;
+    WHERE m.CREDIT_AMOUNT > 0;
 
     CREATE TABLE #SupplierBuckets
     (
@@ -206,6 +161,52 @@ BEGIN
         TOTAL_PAYABLE   DECIMAL(18, 2) NOT NULL
     );
 
+    ;WITH OrderedBills AS
+    (
+        SELECT
+            ob.SUPPLIER_ID,
+            ob.VOUCHER_LINE_ID,
+            ob.AGING_DATE,
+            ob.Remaining,
+            SUM(ob.Remaining) OVER (
+                PARTITION BY ob.SUPPLIER_ID
+                ORDER BY ob.AGING_DATE, ob.POST_DATE, ob.VOUCHER_LINE_ID
+                ROWS UNBOUNDED PRECEDING
+            ) AS CumBill,
+            SUM(ob.Remaining) OVER (
+                PARTITION BY ob.SUPPLIER_ID
+                ORDER BY ob.AGING_DATE, ob.POST_DATE, ob.VOUCHER_LINE_ID
+                ROWS UNBOUNDED PRECEDING
+            ) - ob.Remaining AS PrevCum
+        FROM #OpenBills ob
+    ),
+    AllocatedBills AS
+    (
+        SELECT
+            o.SUPPLIER_ID,
+            o.VOUCHER_LINE_ID,
+            o.AGING_DATE,
+            CASE
+                WHEN sn.TotalDebit <= o.PrevCum THEN CAST(0 AS DECIMAL(18, 2))
+                WHEN sn.TotalDebit >= o.CumBill THEN o.Remaining
+                ELSE sn.TotalDebit - o.PrevCum
+            END AS RemainingAfterFifo
+        FROM OrderedBills o
+        INNER JOIN #SupplierNet sn
+            ON sn.SUPPLIER_ID = o.SUPPLIER_ID
+    ),
+    AgedBills AS
+    (
+        SELECT
+            a.SUPPLIER_ID,
+            a.RemainingAfterFifo,
+            CASE
+                WHEN DATEDIFF(DAY, a.AGING_DATE, @AsOfDate) < 0 THEN 0
+                ELSE DATEDIFF(DAY, a.AGING_DATE, @AsOfDate)
+            END AS DaysPastDue
+        FROM AllocatedBills a
+        WHERE a.RemainingAfterFifo > 0
+    )
     INSERT INTO #SupplierBuckets
     (
         SUPPLIER_ID,
@@ -223,47 +224,19 @@ BEGIN
         sn.SUPPLIER_CODE,
         sn.SUPPLIER_NAME,
         sn.NetPayable,
-        ISNULL(SUM(CASE
-            WHEN od.Remaining <= 0 THEN 0
-            WHEN CASE WHEN DATEDIFF(DAY, od.AGING_DATE, @AsOfDate) < 0 THEN 0 ELSE DATEDIFF(DAY, od.AGING_DATE, @AsOfDate) END <= 30
-                THEN od.Remaining
-            ELSE 0
-        END), 0),
-        ISNULL(SUM(CASE
-            WHEN od.Remaining <= 0 THEN 0
-            WHEN CASE WHEN DATEDIFF(DAY, od.AGING_DATE, @AsOfDate) < 0 THEN 0 ELSE DATEDIFF(DAY, od.AGING_DATE, @AsOfDate) END BETWEEN 31 AND 60
-                THEN od.Remaining
-            ELSE 0
-        END), 0),
-        ISNULL(SUM(CASE
-            WHEN od.Remaining <= 0 THEN 0
-            WHEN CASE WHEN DATEDIFF(DAY, od.AGING_DATE, @AsOfDate) < 0 THEN 0 ELSE DATEDIFF(DAY, od.AGING_DATE, @AsOfDate) END BETWEEN 61 AND 90
-                THEN od.Remaining
-            ELSE 0
-        END), 0),
-        ISNULL(SUM(CASE
-            WHEN od.Remaining <= 0 THEN 0
-            WHEN CASE WHEN DATEDIFF(DAY, od.AGING_DATE, @AsOfDate) < 0 THEN 0 ELSE DATEDIFF(DAY, od.AGING_DATE, @AsOfDate) END > 90
-                THEN od.Remaining
-            ELSE 0
-        END), 0),
-        0
+        ISNULL(SUM(CASE WHEN ab.DaysPastDue <= 30 THEN ab.RemainingAfterFifo ELSE 0 END), 0),
+        ISNULL(SUM(CASE WHEN ab.DaysPastDue BETWEEN 31 AND 60 THEN ab.RemainingAfterFifo ELSE 0 END), 0),
+        ISNULL(SUM(CASE WHEN ab.DaysPastDue BETWEEN 61 AND 90 THEN ab.RemainingAfterFifo ELSE 0 END), 0),
+        ISNULL(SUM(CASE WHEN ab.DaysPastDue > 90 THEN ab.RemainingAfterFifo ELSE 0 END), 0),
+        sn.NetPayable
     FROM #SupplierNet sn
-    LEFT JOIN #OpenDebits od
-        ON od.SUPPLIER_ID = sn.SUPPLIER_ID
+    LEFT JOIN AgedBills ab
+        ON ab.SUPPLIER_ID = sn.SUPPLIER_ID
     GROUP BY
         sn.SUPPLIER_ID,
         sn.SUPPLIER_CODE,
         sn.SUPPLIER_NAME,
         sn.NetPayable;
-
-    UPDATE b
-    SET AMT_OVER_90 = b.AMT_OVER_90 + (b.NetPayable - (b.AMT_0_30 + b.AMT_31_60 + b.AMT_61_90 + b.AMT_OVER_90))
-    FROM #SupplierBuckets b
-    WHERE b.NetPayable > (b.AMT_0_30 + b.AMT_31_60 + b.AMT_61_90 + b.AMT_OVER_90) + 0.005;
-
-    UPDATE #SupplierBuckets
-    SET TOTAL_PAYABLE = AMT_0_30 + AMT_31_60 + AMT_61_90 + AMT_OVER_90;
 
     DELETE FROM #SupplierBuckets
     WHERE TOTAL_PAYABLE <= 0;

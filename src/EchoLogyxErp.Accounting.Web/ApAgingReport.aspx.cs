@@ -114,7 +114,13 @@ namespace EchoLogyxErp.Accounting.Web
             ddlSupplier.Items.Clear();
             ddlSupplier.Items.Add(new System.Web.UI.WebControls.ListItem("All suppliers", string.Empty));
 
-            foreach (var supplier in SupplierService.GetSuppliers().Where(s => s.PayableAccountId.HasValue && s.PayableAccountId.Value > 0))
+            var user = PortalContext.CurrentUser;
+            if (user == null || user.CompanyId <= 0)
+            {
+                return;
+            }
+
+            foreach (var supplier in SupplierService.GetSuppliersForCompany(user.CompanyId))
             {
                 ddlSupplier.Items.Add(new System.Web.UI.WebControls.ListItem(
                     supplier.SupplierName ?? string.Empty,

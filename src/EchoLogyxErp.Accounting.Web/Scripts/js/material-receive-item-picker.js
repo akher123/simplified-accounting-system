@@ -72,7 +72,7 @@
                 button.innerHTML =
                     '<div class="fw-semibold">' + escapeHtml(item.name) + '</div>' +
                     '<div class="mr-suggest-code">' + escapeHtml(item.code) +
-                    (item.uom ? ' · ' + escapeHtml(item.uom) : '') + '</div>';
+                    (item.uom ? ' | ' + escapeHtml(item.uom) : '') + '</div>';
                 button.addEventListener('mousedown', function (e) {
                     e.preventDefault();
                     selectItem(item);

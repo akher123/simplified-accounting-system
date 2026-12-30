@@ -180,25 +180,9 @@ namespace EchoLogyxErp.Accounting.Web
 
         protected string FormatAccountLine(object accountCode, object accountName)
         {
-            var code = accountCode?.ToString() ?? string.Empty;
-            var name = accountName?.ToString() ?? string.Empty;
-
-            if (string.IsNullOrWhiteSpace(code) && string.IsNullOrWhiteSpace(name))
-            {
-                return "—";
-            }
-
-            if (string.IsNullOrWhiteSpace(code))
-            {
-                return name;
-            }
-
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                return code;
-            }
-
-            return code + " — " + name;
+            return UiDisplayText.FormatCodeAndName(
+                accountCode?.ToString(),
+                accountName?.ToString());
         }
 
         private void LoadReviewModal(long voucherId, long companyId)
@@ -217,18 +201,18 @@ namespace EchoLogyxErp.Accounting.Web
             var totalDebit = lines.Sum(l => l.DebitAmount);
 
             hfReviewVoucherId.Value = voucherId.ToString();
-            lblReviewTitle.Text = "Voucher review — " + voucher.PostNo;
+            lblReviewTitle.Text = UiDisplayText.FormatTitle("Voucher review", voucher.PostNo);
             lblReviewSubtitle.Text = BuildReviewSubtitle(voucher, voucherType);
-            lblReviewPostNo.Text = string.IsNullOrWhiteSpace(voucher.PostNo) ? "—" : voucher.PostNo;
-            lblReviewVoucherNo.Text = string.IsNullOrWhiteSpace(voucher.VoucherNo) ? "—" : voucher.VoucherNo;
+            lblReviewPostNo.Text = UiDisplayText.OrEmpty(voucher.PostNo);
+            lblReviewVoucherNo.Text = UiDisplayText.OrEmpty(voucher.VoucherNo);
             lblReviewPostDate.Text = voucher.PostDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             lblReviewStatus.Text = voucher.VoucherStatus ?? VoucherStatusCodes.Submitted;
             lblReviewType.Text = FormatVoucherType(voucherType);
             lblReviewTotal.Text = totalDebit.ToString("N2", CultureInfo.InvariantCulture);
-            lblReviewReferenceNo.Text = string.IsNullOrWhiteSpace(voucher.ReferenceNo) ? "—" : voucher.ReferenceNo;
+            lblReviewReferenceNo.Text = UiDisplayText.OrEmpty(voucher.ReferenceNo);
             lblReviewCheque.Text = FormatChequeDisplay(voucher);
             lblReviewPayInfo.Text = FormatPayInfo(voucher);
-            lblReviewDescription.Text = string.IsNullOrWhiteSpace(voucher.Description) ? "—" : voucher.Description;
+            lblReviewDescription.Text = UiDisplayText.OrEmpty(voucher.Description);
 
             hlReviewPdf.NavigateUrl = ResolveUrl("~/VoucherReportPdf.aspx?voucherId=" + voucherId);
 
@@ -242,27 +226,17 @@ namespace EchoLogyxErp.Accounting.Web
         {
             var typePart = FormatVoucherType(voucherType);
             var created = voucher.CreatedDate.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
-            return typePart + " · Created " + created;
+            return typePart + UiDisplayText.InlinePartSeparator + "Created " + created;
         }
 
         private static string FormatVoucherType(VoucherType voucherType)
         {
             if (voucherType == null)
             {
-                return "—";
+                return UiDisplayText.Empty;
             }
 
-            if (string.IsNullOrWhiteSpace(voucherType.TypeCode))
-            {
-                return string.IsNullOrWhiteSpace(voucherType.TypeName) ? "—" : voucherType.TypeName;
-            }
-
-            if (string.IsNullOrWhiteSpace(voucherType.TypeName))
-            {
-                return voucherType.TypeCode;
-            }
-
-            return voucherType.TypeCode + " — " + voucherType.TypeName;
+            return UiDisplayText.FormatCodeAndName(voucherType.TypeCode, voucherType.TypeName);
         }
 
         private static string FormatChequeDisplay(Voucher voucher)
@@ -272,12 +246,14 @@ namespace EchoLogyxErp.Accounting.Web
 
             if (!hasNo && !hasDate)
             {
-                return "—";
+                return UiDisplayText.Empty;
             }
 
             if (hasNo && hasDate)
             {
-                return voucher.ChequeNo + " · " + voucher.ChequeDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                return UiDisplayText.JoinInlineParts(
+                    voucher.ChequeNo,
+                    voucher.ChequeDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
             }
 
             if (hasNo)
@@ -294,7 +270,7 @@ namespace EchoLogyxErp.Accounting.Web
                 .Where(p => !string.IsNullOrWhiteSpace(p))
                 .ToList();
 
-            return parts.Count == 0 ? "—" : string.Join(" · ", parts);
+            return parts.Count == 0 ? UiDisplayText.Empty : string.Join(UiDisplayText.InlinePartSeparator, parts);
         }
 
         private void BindPendingGrid()

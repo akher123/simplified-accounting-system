@@ -4,6 +4,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Data.Entities;
 using EchoLogyxErp.Accounting.Service.Services;
+using EchoLogyxErp.Accounting.Shared.Helper;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Ninject;
 
@@ -166,7 +167,7 @@ namespace EchoLogyxErp.Accounting.Web
             foreach (var company in CompanyService.GetCompanies())
             {
                 ddlFilterCompany.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", company.CompanyCode, company.CompanyName),
+                    UiDisplayText.FormatCodeAndName(company.CompanyCode, company.CompanyName),
                     company.CompanyId.ToString()));
             }
 
@@ -183,7 +184,7 @@ namespace EchoLogyxErp.Accounting.Web
             foreach (var company in CompanyService.GetCompanies())
             {
                 ddlModalCompany.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", company.CompanyCode, company.CompanyName),
+                    UiDisplayText.FormatCodeAndName(company.CompanyCode, company.CompanyName),
                     company.CompanyId.ToString()));
             }
 

@@ -512,7 +512,9 @@ namespace EchoLogyxErp.Accounting.Web
             ddlVoucherType.Items.Add(new ListItem("-- Select type --", string.Empty));
             foreach (var vt in VoucherTypeService.GetVoucherTypes())
             {
-                ddlVoucherType.Items.Add(new ListItem(string.Format("{0} — {1}", vt.TypeCode, vt.TypeName), vt.VoucherTypeId.ToString()));
+                ddlVoucherType.Items.Add(new ListItem(
+                    UiDisplayText.FormatCodeAndName(vt.TypeCode, vt.TypeName),
+                    vt.VoucherTypeId.ToString()));
             }
         }
 
@@ -552,7 +554,7 @@ namespace EchoLogyxErp.Accounting.Web
             foreach (var account in ChartOfAccountService.GetGlAccounts(companyId))
             {
                 ddlAccount.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", account.AccountCode, account.AccountName),
+                    UiDisplayText.FormatCodeAndName(account.AccountCode, account.AccountName),
                     account.AccountId.ToString()));
             }
         }
@@ -875,7 +877,7 @@ namespace EchoLogyxErp.Accounting.Web
             lblModalTitle.Text = "Voucher Entry";
             if (!isNew && !string.IsNullOrWhiteSpace(postNo))
             {
-                lblModalTitle.Text = "Voucher Entry — " + postNo;
+                lblModalTitle.Text = UiDisplayText.FormatTitle("Voucher Entry", postNo);
             }
         }
 

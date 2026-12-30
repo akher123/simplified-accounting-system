@@ -10,6 +10,8 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
     {
         IEnumerable<Supplier> GetSuppliers(bool includeInactive = false);
 
+        IEnumerable<Supplier> GetSuppliersForCompany(long companyId, bool includeInactive = false);
+
         Supplier GetSupplierById(int supplierId);
 
         int CreateSupplier(Supplier supplier, long companyId);
@@ -33,6 +35,14 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             return _dbContext.DbConnection.Query<Supplier>(
                 SupplierStoredProcedures.GetSuppliers,
                 new { IncludeInactive = includeInactive },
+                commandType: CommandType.StoredProcedure);
+        }
+
+        public IEnumerable<Supplier> GetSuppliersForCompany(long companyId, bool includeInactive = false)
+        {
+            return _dbContext.DbConnection.Query<Supplier>(
+                SupplierStoredProcedures.GetSuppliersForCompany,
+                new { CompanyId = companyId, IncludeInactive = includeInactive },
                 commandType: CommandType.StoredProcedure);
         }
 

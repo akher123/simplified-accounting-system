@@ -183,6 +183,7 @@
     <Build Include="accounting\Stored Procedures\CreateSupplier.sql" />
     <Build Include="accounting\Stored Procedures\GetSupplierById.sql" />
     <Build Include="accounting\Stored Procedures\GetSuppliers.sql" />
+    <Build Include="accounting\Stored Procedures\GetSuppliersForCompany.sql" />
     <Build Include="accounting\Stored Procedures\GetSupplierLedgerReport.sql" />
     <Build Include="accounting\Stored Procedures\SetVoucherApproval.sql" />
     <Build Include="accounting\Stored Procedures\GetGeneralLedgerReport.sql" />

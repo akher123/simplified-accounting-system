@@ -7,6 +7,7 @@ using System.Web.Script.Serialization;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Service.Services;
+using EchoLogyxErp.Accounting.Shared.Helper;
 using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Microsoft.Reporting.WebForms;
@@ -133,7 +134,7 @@ namespace EchoLogyxErp.Accounting.Web
                     id = a.AccountId,
                     code = a.AccountCode ?? string.Empty,
                     name = a.AccountName ?? string.Empty,
-                    label = string.Format(CultureInfo.InvariantCulture, "{0} — {1}", a.AccountCode, a.AccountName)
+                    label = UiDisplayText.FormatCodeAndName(a.AccountCode, a.AccountName)
                 })
                 .ToList();
 

@@ -163,24 +163,9 @@ namespace EchoLogyxErp.Accounting.Web
 
         protected string FormatStoreLine(object accountCode, object accountName)
         {
-            var code = accountCode?.ToString() ?? string.Empty;
-            var name = accountName?.ToString() ?? string.Empty;
-            if (string.IsNullOrWhiteSpace(code) && string.IsNullOrWhiteSpace(name))
-            {
-                return "—";
-            }
-
-            if (string.IsNullOrWhiteSpace(code))
-            {
-                return name;
-            }
-
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                return code;
-            }
-
-            return code + " — " + name;
+            return UiDisplayText.FormatCodeAndName(
+                accountCode?.ToString(),
+                accountName?.ToString());
         }
 
         private void LoadReviewModal(long billId, long companyId)
@@ -195,14 +180,14 @@ namespace EchoLogyxErp.Accounting.Web
             var lines = SupplierBillService.GetSupplierBillDetails(billId).ToList();
 
             hfReviewBillId.Value = billId.ToString();
-            lblReviewTitle.Text = "Supplier bill — " + bill.SupplierBillNo;
+            lblReviewTitle.Text = UiDisplayText.FormatTitle("Supplier bill", bill.SupplierBillNo);
             lblReviewSubtitle.Text = BuildReviewSubtitle(bill);
             lblReviewBillNo.Text = bill.SupplierBillNo;
             lblReviewStatus.Text = bill.Status ?? SupplierBillStatusCodes.Submitted;
             lblReviewBillDate.Text = bill.BillDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             lblReviewTotal.Text = bill.TotalAmount.ToString("N3", CultureInfo.InvariantCulture);
             lblReviewStoreSummary.Text = BuildStoreSummary(lines);
-            lblReviewRemarks.Text = string.IsNullOrWhiteSpace(bill.Remarks) ? "—" : bill.Remarks;
+            lblReviewRemarks.Text = UiDisplayText.OrEmpty(bill.Remarks);
 
             gvReviewLines.DataSource = lines;
             gvReviewLines.DataBind();
@@ -218,7 +203,8 @@ namespace EchoLogyxErp.Accounting.Web
             var supplier = string.IsNullOrWhiteSpace(bill.SupplierName) ? "Supplier" : bill.SupplierName;
             if (bill.SubmittedDate.HasValue)
             {
-                return supplier + " · Submitted " + bill.SubmittedDate.Value.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+                return supplier + UiDisplayText.InlinePartSeparator + "Submitted "
+                    + bill.SubmittedDate.Value.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
             }
 
             return supplier;
@@ -228,7 +214,7 @@ namespace EchoLogyxErp.Accounting.Web
         {
             if (lines == null || lines.Count == 0)
             {
-                return "—";
+                return UiDisplayText.Empty;
             }
 
             var stores = lines
@@ -247,7 +233,7 @@ namespace EchoLogyxErp.Accounting.Web
 
             if (stores.Count == 0)
             {
-                return "—";
+                return UiDisplayText.Empty;
             }
 
             if (stores.Count == 1)
@@ -257,27 +243,17 @@ namespace EchoLogyxErp.Accounting.Web
             }
 
             var codes = string.Join(", ", stores.Select(s => s.Display).Distinct());
-            return string.Format(CultureInfo.InvariantCulture, "Multiple stores ({0} GL accounts) — {1}", stores.Count, codes);
+            return string.Format(
+                CultureInfo.InvariantCulture,
+                "Multiple stores ({0} GL accounts){1}{2}",
+                stores.Count,
+                UiDisplayText.TitleSeparator,
+                codes);
         }
 
         private static string FormatStoreDisplay(string accountCode, string accountName)
         {
-            if (string.IsNullOrWhiteSpace(accountCode) && string.IsNullOrWhiteSpace(accountName))
-            {
-                return "—";
-            }
-
-            if (string.IsNullOrWhiteSpace(accountCode))
-            {
-                return accountName;
-            }
-
-            if (string.IsNullOrWhiteSpace(accountName))
-            {
-                return accountCode;
-            }
-
-            return accountCode + " — " + accountName;
+            return UiDisplayText.FormatCodeAndName(accountCode, accountName);
         }
 
         private void PrepareReasonModal(long billId, string action, string title, string prompt, bool requireReason)

@@ -109,15 +109,15 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             DateTime asOfDate,
             int? supplierId)
         {
+            var parameters = new DynamicParameters();
+            parameters.Add("@CompanyId", companyId);
+            parameters.Add("@UserId", userId);
+            parameters.Add("@AsOfDate", asOfDate.Date, DbType.Date);
+            parameters.Add("@SupplierId", supplierId, DbType.Int32);
+
             return _dbContext.DbConnection.Query<ApAgingReportRow>(
                 ReportStoredProcedures.GetApAgingReport,
-                new
-                {
-                    CompanyId = companyId,
-                    UserId = userId,
-                    AsOfDate = asOfDate.Date,
-                    SupplierId = supplierId
-                },
+                parameters,
                 commandType: CommandType.StoredProcedure,
                 commandTimeout: _dbContext.ReportCommandTimeout);
         }

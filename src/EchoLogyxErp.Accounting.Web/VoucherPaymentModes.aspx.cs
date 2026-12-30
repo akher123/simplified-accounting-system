@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Service.Services;
+using EchoLogyxErp.Accounting.Shared.Helper;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Ninject;
 
@@ -97,7 +98,7 @@ namespace EchoLogyxErp.Accounting.Web
             foreach (var company in CompanyService.GetCompanies())
             {
                 ddlFilterCompany.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", company.CompanyCode, company.CompanyName),
+                    UiDisplayText.FormatCodeAndName(company.CompanyCode, company.CompanyName),
                     company.CompanyId.ToString()));
             }
 
@@ -114,7 +115,7 @@ namespace EchoLogyxErp.Accounting.Web
             foreach (var voucherType in VoucherTypeService.GetVoucherTypes())
             {
                 ddlVoucherType.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", voucherType.TypeCode, voucherType.TypeName),
+                    UiDisplayText.FormatCodeAndName(voucherType.TypeCode, voucherType.TypeName),
                     voucherType.VoucherTypeId.ToString()));
             }
         }
@@ -172,7 +173,7 @@ namespace EchoLogyxErp.Accounting.Web
             foreach (var mode in PaymentModeService.GetPaymentModes(companyId))
             {
                 var item = new ListItem(
-                    string.Format("{0} — {1}", mode.ModeCode, mode.ModeName),
+                    UiDisplayText.FormatCodeAndName(mode.ModeCode, mode.ModeName),
                     mode.PaymentModeId.ToString());
                 item.Selected = mapped.Contains(mode.PaymentModeId);
                 chkPaymentModes.Items.Add(item);

@@ -8,6 +8,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Data.Entities;
 using EchoLogyxErp.Accounting.Service.Services;
+using EchoLogyxErp.Accounting.Shared.Helper;
 using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Ninject;
@@ -265,11 +266,8 @@ namespace EchoLogyxErp.Accounting.Web
                 header.SupplierId.ToString(CultureInfo.InvariantCulture),
                 supplierLabel);
 
-            var accountLabel = string.Format(
-                CultureInfo.InvariantCulture,
-                "{0} — {1}",
-                header.AccountCode ?? string.Empty,
-                header.AccountName ?? string.Empty).Trim(' ', '—');
+            var accountLabel = UiDisplayText.FormatCodeAndName(header.AccountCode, header.AccountName)
+                .Trim(' ', '-');
             if (string.IsNullOrWhiteSpace(accountLabel))
             {
                 accountLabel = string.Format(CultureInfo.InvariantCulture, "Account #{0}", header.AccountId);
@@ -329,7 +327,7 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 hfEditTempLineId.Value = line.MaterialReceiveTempDetailId.ToString();
                 hfItemId.Value = line.ItemId.ToString();
-                mrItemSearch.Text = string.Format(CultureInfo.InvariantCulture, "{0} — {1}", line.ItemCode, line.ItemName);
+                mrItemSearch.Text = UiDisplayText.FormatCodeAndName(line.ItemCode, line.ItemName);
                 txtQuantity.Text = line.Quantity.ToString("G29", CultureInfo.InvariantCulture);
                 txtRate.Text = line.Rate.ToString("G29", CultureInfo.InvariantCulture);
                 txtLineAmount.Text = line.Amount.ToString("N3", CultureInfo.InvariantCulture);
@@ -417,7 +415,7 @@ namespace EchoLogyxErp.Accounting.Web
             foreach (var account in MaterialReceiveService.GetInventoryAccounts(companyId))
             {
                 ddlAccount.Items.Add(new ListItem(
-                    string.Format("{0} — {1}", account.AccountCode, account.AccountName),
+                    UiDisplayText.FormatCodeAndName(account.AccountCode, account.AccountName),
                     account.AccountId.ToString()));
             }
         }
@@ -487,7 +485,7 @@ namespace EchoLogyxErp.Accounting.Web
                     code = i.ItemCode ?? string.Empty,
                     name = i.ItemName ?? string.Empty,
                     uom = i.Uom ?? string.Empty,
-                    label = string.Format(CultureInfo.InvariantCulture, "{0} — {1}", i.ItemCode, i.ItemName)
+                    label = UiDisplayText.FormatCodeAndName(i.ItemCode, i.ItemName)
                 })
                 .OrderBy(i => i.code)
                 .ToList();
@@ -577,7 +575,7 @@ namespace EchoLogyxErp.Accounting.Web
             lblModalTitle.Text = "Material receive";
             if (!isNew && !string.IsNullOrWhiteSpace(mrrNo))
             {
-                lblModalTitle.Text = "Material receive — " + mrrNo;
+                lblModalTitle.Text = UiDisplayText.FormatTitle("Material receive", mrrNo);
             }
         }
 

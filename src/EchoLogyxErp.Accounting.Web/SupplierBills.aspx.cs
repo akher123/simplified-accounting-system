@@ -578,7 +578,7 @@ namespace EchoLogyxErp.Accounting.Web
             lblModalTitle.Text = "Supplier bill";
             if (!isNew && !string.IsNullOrWhiteSpace(billNo))
             {
-                lblModalTitle.Text = "Supplier bill — " + billNo;
+                lblModalTitle.Text = UiDisplayText.FormatTitle("Supplier bill", billNo);
             }
         }
 
