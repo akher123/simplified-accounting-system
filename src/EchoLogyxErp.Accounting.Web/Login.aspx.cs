@@ -24,6 +24,11 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 Response.Redirect(ResolveUrl("~/Default.aspx"));
             }
+
+            if (!IsPostBack)
+            {
+                txtUserName.Attributes["autofocus"] = "autofocus";
+            }
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
