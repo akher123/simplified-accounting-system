@@ -136,3 +136,69 @@
 .vp-modal-xxl .modal-dialog {
     max-width: min(96vw, 1280px);
 }
+
+.vp-list-grid .table-responsive {
+    margin-bottom: 0;
+}
+
+.vp-list-grid table.table > tbody > tr > td.vp-grid-pager,
+.vp-list-grid table.table > tfoot > tr > td.vp-grid-pager {
+    text-align: right;
+    vertical-align: middle;
+    padding: 0.5rem 0 0;
+    border: 0;
+    background: transparent;
+}
+
+.vp-list-grid td.vp-grid-pager > table {
+    margin: 0 0 0 auto;
+    width: auto;
+    border-collapse: separate;
+    border-spacing: 0.2rem;
+}
+
+.vp-list-grid td.vp-grid-pager > table > tbody > tr,
+.vp-list-grid td.vp-grid-pager > table > tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.vp-list-grid td.vp-grid-pager > table td {
+    border: 0;
+    padding: 0;
+    display: inline-block;
+}
+
+.vp-grid-pager a,
+.vp-grid-pager span {
+    display: inline-block;
+    min-width: 2rem;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    text-align: center;
+    border-radius: var(--erp-radius, 0.375rem);
+    white-space: nowrap;
+}
+
+.vp-grid-pager a {
+    color: var(--bs-link-color, #0d6efd);
+    text-decoration: none;
+    border: 1px solid var(--erp-border, #dee2e6);
+    background: var(--erp-surface, #fff);
+}
+
+.vp-grid-pager a:hover {
+    background: var(--erp-table-header-bg, #e9ecef);
+    color: var(--bs-link-hover-color, #0a58ca);
+}
+
+.vp-grid-pager span {
+    font-weight: 600;
+    border: 1px solid var(--bs-primary, #0d6efd);
+    background: var(--bs-primary, #0d6efd);
+    color: #fff;
+}

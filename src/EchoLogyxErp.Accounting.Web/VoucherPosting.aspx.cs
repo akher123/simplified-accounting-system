@@ -255,6 +255,13 @@ namespace EchoLogyxErp.Accounting.Web
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
+            gvVouchers.PageIndex = 0;
+            BindVoucherGrid();
+        }
+
+        protected void gvVouchers_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvVouchers.PageIndex = e.NewPageIndex;
             BindVoucherGrid();
         }
 
@@ -413,8 +420,10 @@ namespace EchoLogyxErp.Accounting.Web
                 return;
             }
 
-            var index = Convert.ToInt32(e.CommandArgument);
-            var voucherId = (long)gvVouchers.DataKeys[index].Value;
+            if (!long.TryParse(e.CommandArgument?.ToString(), out var voucherId) || voucherId <= 0)
+            {
+                return;
+            }
             var voucher = VoucherPostingService.GetVoucher(voucherId);
             if (voucher == null || voucher.CompanyId != companyId)
             {

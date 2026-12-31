@@ -39,12 +39,18 @@
                             </div>
                         </div>
                     </div>
+                    <div class="vp-list-grid">
                     <div class="table-responsive">
                         <asp:GridView ID="gvVouchers" runat="server"
                             CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="VoucherId"
+                            AllowPaging="true" PageSize="20"
+                            OnPageIndexChanging="gvVouchers_PageIndexChanging"
                             OnRowCommand="gvVouchers_RowCommand" EmptyDataText="No vouchers found."
                             HeaderStyle-CssClass="table-light">
+                            <PagerSettings Mode="NumericFirstLast" PageButtonCount="5"
+                                FirstPageText="First" LastPageText="Last" PreviousPageText="Previous" NextPageText="Next" />
+                            <PagerStyle CssClass="vp-grid-pager" HorizontalAlign="Right" />
                             <Columns>
                                 <asp:BoundField DataField="PostNo" HeaderText="Ref" />
                                 <asp:BoundField DataField="VoucherNo" HeaderText="Voucher" />
@@ -54,7 +60,7 @@
                                 <asp:BoundField DataField="VoucherStatus" HeaderText="Status" />
                                 <asp:TemplateField HeaderText="Actions" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
-                                        <asp:LinkButton runat="server" CommandName="EditVoucher" CommandArgument='<%# Container.DataItemIndex %>' Text="Open" CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
+                                        <asp:LinkButton runat="server" CommandName="EditVoucher" CommandArgument='<%# Eval("VoucherId") %>' Text="Open" CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
                                         <asp:HyperLink runat="server"
                                             NavigateUrl='<%# "~/VoucherReportPdf.aspx?voucherId=" + Eval("VoucherId") %>'
                                             Target="_blank"
@@ -64,6 +70,7 @@
                                 </asp:TemplateField>
                             </Columns>
                         </asp:GridView>
+                    </div>
                     </div>
                 </div>
             </div>

@@ -57,6 +57,13 @@ namespace EchoLogyxErp.Accounting.Web
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
+            gvMaterialReceives.PageIndex = 0;
+            BindMaterialReceiveGrid();
+        }
+
+        protected void gvMaterialReceives_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            gvMaterialReceives.PageIndex = e.NewPageIndex;
             BindMaterialReceiveGrid();
         }
 
@@ -237,8 +244,10 @@ namespace EchoLogyxErp.Accounting.Web
                 return;
             }
 
-            var index = Convert.ToInt32(e.CommandArgument);
-            var materialReceiveId = (long)gvMaterialReceives.DataKeys[index].Value;
+            if (!long.TryParse(e.CommandArgument?.ToString(), out var materialReceiveId) || materialReceiveId <= 0)
+            {
+                return;
+            }
             var header = MaterialReceiveService.GetMaterialReceive(materialReceiveId, companyId);
             if (header == null)
             {

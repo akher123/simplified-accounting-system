@@ -45,12 +45,18 @@
                             </div>
                         </div>
                     </div>
+                    <div class="mr-list-grid">
                     <div class="table-responsive">
                         <asp:GridView ID="gvMaterialReceives" runat="server"
                             CssClass="table table-striped table-hover align-middle table-sm"
                             GridLines="None" AutoGenerateColumns="false" DataKeyNames="MaterialReceiveId"
+                            AllowPaging="true" PageSize="20"
+                            OnPageIndexChanging="gvMaterialReceives_PageIndexChanging"
                             OnRowCommand="gvMaterialReceives_RowCommand" EmptyDataText="No material receive records found."
                             HeaderStyle-CssClass="table-light">
+                            <PagerSettings Mode="NumericFirstLast" PageButtonCount="5"
+                                FirstPageText="First" LastPageText="Last" PreviousPageText="Previous" NextPageText="Next" />
+                            <PagerStyle CssClass="mr-grid-pager" HorizontalAlign="Right" />
                             <Columns>
                                 <asp:BoundField DataField="MRRNo" HeaderText="MRR" />
                                 <asp:BoundField DataField="ReceiveNo" HeaderText="Receive no" />
@@ -61,12 +67,13 @@
                                     ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />
                                 <asp:TemplateField HeaderText="Actions" ItemStyle-CssClass="text-nowrap">
                                     <ItemTemplate>
-                                        <asp:LinkButton runat="server" CommandName="EditMRR" CommandArgument='<%# Container.DataItemIndex %>'
+                                        <asp:LinkButton runat="server" CommandName="EditMRR" CommandArgument='<%# Eval("MaterialReceiveId") %>'
                                             Text="Open" CssClass="btn btn-sm btn-outline-primary" CausesValidation="false" />
                                     </ItemTemplate>
                                 </asp:TemplateField>
                             </Columns>
                         </asp:GridView>
+                    </div>
                     </div>
                 </div>
             </div>
