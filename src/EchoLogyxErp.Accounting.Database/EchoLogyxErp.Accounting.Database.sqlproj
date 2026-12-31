@@ -65,6 +65,8 @@
     <Folder Include="accounting\Stored Procedures\" />
     <Folder Include="accounting\User Defined Types\" />
     <Folder Include="Security\" />
+    <Folder Include="Scripts" />
+    <Folder Include="Scripts\Seed" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="inventory\Tables\Item.sql" />
@@ -209,5 +211,6 @@
     <Build Include="accounting\User Defined Types\SupplierBillMaterialReceiveIdList.sql" />
     <Build Include="Security\inventory.sql" />
     <Build Include="Security\accounting.sql" />
+    <Build Include="Scripts\Seed\EchoLogyxErp_Seed.sql" />
   </ItemGroup>
 </Project>
