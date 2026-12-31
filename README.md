@@ -1,21 +1,74 @@
 # Simplified Accounting System
 
-Accounts & Finance module for supplier bills, vouchers, supplier payments, and RDLC financial reporting.
+Simplified **Accounts & Finance** module covering supplier bill management, accounting vouchers, payment processing, and financial reporting.
 
 ## Features and functional requirements
 
-- **Supplier Bill Creation & Submission** — Bill preparer creates supplier bills from posted material receives (MRR), saves drafts, and submits for verification (`SupplierBills.aspx`; `accounting.SaveSupplierBill`, `SubmitSupplierBill`).
-- **Supplier Bill Verification** — Accountant Executive reviews submitted bills (accept, reject, return for correction). On accept, the system auto-creates a linked **BV** (bill voucher) in **Submitted** status (`SupplierBillVerification.aspx`; `CreateBvVoucherFromSupplierBill`).
-- **Voucher Verification** — Senior accountant approves or rejects accounting vouchers (including BV from verified bills) with a required rejection reason. Approved vouchers post to the general ledger and trial balance (`VoucherApproval.aspx`).
-- **Accounting Voucher Management**
-  - **Chart of Accounts** — Company-scoped GL hierarchy maintenance (`ChartOfAccounts.aspx`).
-  - **Supplier account creation** — Supplier master with automatic payable GL account on create (`Suppliers.aspx`; `Supplier/02_StoredProcedures_Supplier.sql`).
-  - **Store integration in MRR** — Material receive records inventory/store lines against chart accounts (MapCode `0005`) before bills reference those receives (`MaterialReceive.aspx`).
-  - **Manual voucher entry** — Voucher clerk creates payment, receipt, and journal vouchers (`VoucherPosting.aspx`).
-- **Supplier Payment Processing** — Cash/payment vouchers (CP/BP/LCP) with bill allocation against **approved** bill vouchers; payments appear in the payment register (`VoucherPosting.aspx`).
-- **Financial Reporting – RDLC** — Microsoft Report Viewer reports backed by SQL stored procedures: Trial Balance, General Ledger, Supplier Ledger, AP Aging, Payment Register, and printable voucher (`Reports/*.rdlc`).
+### 1. Objective
 
-**Typical roles:** `preparer1` (bills) → `exec1` (bill verification) → `clerk1` (voucher entry) → `senior1` (voucher approval).
+Develop a simplified Accounts & Finance module focusing on **Supplier Bill Management**, **Accounting Voucher Management**, **Payment Processing**, and **Financial Reporting**.
+
+The assignment evaluates understanding of accounting fundamentals, business workflows, database design, application development, and financial reporting.
+
+### 2. Functional requirements
+
+#### A. Supplier Bill Creation & Submission
+
+Create a supplier bill management interface that loads predefined demo purchase and consumption data. In production, this data would be sourced by an API; in this solution it comes from seeded material receives (MRR) and related inventory transactions.
+
+Users select relevant transactions and prepare supplier bills for the Accountant Executive, including supplier information, bill reference, date, quantity, rate, amount, and other financial details.
+
+**Implementation:** `SupplierBills.aspx` (Bill Preparer); billable receives from `GetBillableMaterialReceives`; save/submit via `SaveSupplierBill` / `SubmitSupplierBill`. Master data: `Suppliers.aspx`, demo MRR via seed / `MaterialReceive.aspx`.
+
+#### B. Supplier Bill Verification
+
+The Accountant Executive verifies bill information against available purchase/consumption records and may **Accept**, **Reject**, or **Return for Correction**.
+
+**Implementation:** `SupplierBillVerification.aspx` (`exec1`); journal preview before accept; on accept, linked **BV** (bill voucher) is created in **Submitted** status (`CreateBvVoucherFromSupplierBill`).
+
+#### C. Accounting Voucher Management
+
+After bill acceptance, generate an accounting voucher using **double-entry bookkeeping** (debit and credit), with selection of relevant **General Ledger (GL)** accounts. Submit the voucher to the Accountant Senior Executive for verification.
+
+Supporting capabilities include chart of accounts, supplier payable GL creation, store/inventory GL on material receive, and manual voucher entry (payment, receipt, journal).
+
+**Implementation:** Auto **BV** on bill accept; GL lines from MRR store accounts and supplier payable; additional vouchers on `VoucherPosting.aspx`; master GL on `ChartOfAccounts.aspx`. Clerk submits vouchers as **Submitted** (`clerk1`).
+
+#### D. Voucher Verification
+
+The Accountant Senior Executive reviews submitted vouchers with **approval** and **rejection** (rejection requires a reason). Only **approved** vouchers proceed to payment processing and post to ledger reports.
+
+**Implementation:** `VoucherApproval.aspx` (`senior1`); `SetVoucherApproval`; approved BV sets supplier bill `PostedDate`.
+
+#### E. Supplier Payment Processing
+
+Provide an interface for the **Account Manager** to view **approved and outstanding** supplier bills, supporting **full and partial** payments and generating a **Payment Voucher**.
+
+**Implementation:** `VoucherPosting.aspx` — select approved bill vouchers (`GetPendingBillVouchers`), enter payment amount and modes (CP/BP/LCP), submit payment voucher. Intended role: `manager1` (Account Manager); voucher clerk may also post vouchers per seeded roles.
+
+### 3. Financial Reporting – RDLC
+
+RDLC reports (Microsoft Report Viewer) with filters where applicable (date range, supplier, account, voucher reference):
+
+| Report | Page | Typical filters |
+|--------|------|-----------------|
+| Supplier Ledger Statement | `SupplierLedgerReport.aspx` | Date range, supplier (payable account) |
+| Accounts Payable Aging Report | `ApAgingReport.aspx` | As-of date, supplier |
+| General Ledger Report | `GeneralLedgerReport.aspx` | Date range, GL account |
+| Trial Balance | `TrialBalanceReport.aspx` | Date range |
+| Supplier Payment Register | `PaymentRegisterReport.aspx` | Date range |
+
+Report datasets are loaded from `accounting.Get*Report` stored procedures via `ReportService` / `ReportRepository` (`Reports/*.rdlc`).
+
+### Role map (demo seed)
+
+| User | Role | Primary workflow |
+|------|------|------------------|
+| preparer1 | Bill Preparer | A — bill creation & submission |
+| exec1 | Accountant Executive | B — bill verification |
+| clerk1 | Voucher Clerk | C — manual voucher entry |
+| senior1 | Accountant Senior Executive | D — voucher verification |
+| manager1 | Account Manager | E — supplier payment processing |
 
 ## Technologies and frameworks
 
