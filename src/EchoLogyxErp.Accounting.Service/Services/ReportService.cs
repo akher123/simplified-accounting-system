@@ -18,8 +18,7 @@ namespace EchoLogyxErp.Accounting.Service.Services
             long userId,
             DateTime? fromDate,
             DateTime? toDate,
-            string voucherStatus = "Approved",
-            string voucherTypeCodes = "CP,BP,LCP");
+            string voucherStatus = "Approved");
 
         IReadOnlyList<ApAgingReportRow> GetApAgingReport(
             long companyId,
@@ -107,8 +106,7 @@ namespace EchoLogyxErp.Accounting.Service.Services
             long userId,
             DateTime? fromDate,
             DateTime? toDate,
-            string voucherStatus = "Approved",
-            string voucherTypeCodes = "CP,BP,LCP")
+            string voucherStatus = "Approved")
         {
             if (companyId <= 0)
             {
@@ -130,8 +128,7 @@ namespace EchoLogyxErp.Accounting.Service.Services
                 userId,
                 fromDate,
                 toDate,
-                voucherStatus,
-                voucherTypeCodes));
+                voucherStatus));
         }
 
         public IReadOnlyList<ApAgingReportRow> GetApAgingReport(

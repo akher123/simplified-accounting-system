@@ -1,14 +1,17 @@
 ﻿
-CREATE   PROCEDURE accounting.GetPaymentRegisterReport
+CREATE PROCEDURE accounting.GetPaymentRegisterReport
     @CompanyId        BIGINT,
     @UserId           BIGINT,
     @FromDate         DATE = NULL,
     @ToDate           DATE = NULL,
-    @VoucherStatus    NVARCHAR(20) = N'Approved',
-    @VoucherTypeCodes NVARCHAR(100) = N'CP,BP,LCP'
+    @VoucherStatus    NVARCHAR(20) = N'Approved'
 AS
 BEGIN
     SET NOCOUNT ON;
+
+    ------------------------------------------------------------
+    -- 1. VALIDATION
+    ------------------------------------------------------------
 
     IF @CompanyId IS NULL OR @CompanyId <= 0
     BEGIN
@@ -22,7 +25,17 @@ BEGIN
         RETURN;
     END;
 
-  DECLARE @dateRangeLabel NVARCHAR(120) =
+    ------------------------------------------------------------
+    -- 2. VARIABLES AND COMPANY HEADER
+    ------------------------------------------------------------
+
+    DECLARE @PayableAccountMainId BIGINT = 16;
+
+    DECLARE @compName         NVARCHAR(200);
+    DECLARE @compAddr         NVARCHAR(500);
+    DECLARE @dateRangeLabel   NVARCHAR(120);
+
+    SET @dateRangeLabel =
         CASE
             WHEN @FromDate IS NULL AND @ToDate IS NULL THEN N'All dates'
             WHEN @FromDate IS NULL THEN N'Up to ' + CONVERT(NVARCHAR(10), @ToDate, 103)
@@ -31,98 +44,192 @@ BEGIN
         END;
 
     SELECT
-        c.CompanyName                                     AS COMP_NAME,
-        c.Address                                         AS COMP_ADDRESS,
-        @FromDate                                         AS FROM_DATE,
-        @ToDate                                           AS TO_DATE,
-        @dateRangeLabel                                   AS DATE_RANGE_LABEL,
-        v.PostNo                                          AS POST_ID,
-        CAST(v.PostDate AS DATETIME)                      AS POST_DATE,
-        v.VoucherNo                                       AS VOUCHER_NO,
-        vt.TypeCode                                       AS VCH_TYPE,
-        vt.TypeName                                       AS VOUCHER_TYPE_NAME,
-        ISNULL(p.ModeName, N'')                           AS PAYMENT_MODE,
-        COALESCE(
-            NULLIF(LTRIM(RTRIM(v.AccountName)), N''),
-            payee.DebitAccountNames,
-            N'')                                          AS PAYEE_NAME,
-        ISNULL(v.Description, N'')                        AS DESCRIPTION,
-        ISNULL(v.ChequeNo, N'')                           AS CHQ_NO,
-        v.ChequeDate                                      AS CHQ_DATE,
-        ISNULL(paidFrom.AccountCode, N'')                 AS PAID_FROM_CODE,
-        ISNULL(paidFrom.AccountName, N'')                 AS PAID_FROM_NAME,
-        ISNULL(amt.PaymentAmount, 0)                      AS PAYMENT_AMOUNT,
-        v.VoucherStatus                                   AS VOUCHER_STATUS,
-        ISNULL(creator.DisplayName, creator.UserName)     AS PREPARED_BY,
-        ISNULL(approver.DisplayName, approver.UserName)   AS APPROVED_BY,
-        v.ApprovedDate                                    AS APPROVED_DATE,
-        ISNULL(bills.BillReferences, N'')                 AS BILL_REFERENCES,
-        ISNULL(v.ReferenceNo, N'')                        AS REFERENCE_NO,
-        CAST(@UserId AS BIGINT)                           AS USER_ID
+        @compName = c.CompanyName,
+        @compAddr = c.[Address]
+    FROM accounting.Company c
+    WHERE c.CompanyId = @CompanyId;
+
+    ------------------------------------------------------------
+    -- 4. PAYMENT VOUCHERS IN SCOPE
+    ------------------------------------------------------------
+
+    CREATE TABLE #PaymentVoucher
+    (
+        VoucherId       BIGINT         NOT NULL PRIMARY KEY,
+        PostDate        DATE           NOT NULL,
+        VoucherNo       VARCHAR(20)    NOT NULL,
+        VoucherDesc     NVARCHAR(250)  NULL,
+        ChequeNo        VARCHAR(50)    NULL,
+        ReferenceNo     VARCHAR(50)    NULL,
+        PaymentModeId   BIGINT         NULL
+    );
+
+    INSERT INTO #PaymentVoucher
+    (
+        VoucherId,
+        PostDate,
+        VoucherNo,
+        VoucherDesc,
+        ChequeNo,
+        ReferenceNo,
+        PaymentModeId
+    )
+    SELECT
+        v.VoucherId,
+        v.PostDate,
+        v.VoucherNo,
+        v.Description,
+        v.ChequeNo,
+        v.ReferenceNo,
+        v.PaymentModeId
     FROM accounting.Voucher v
-    INNER JOIN accounting.VoucherType vt ON vt.VoucherTypeId = v.VoucherTypeId
-    INNER JOIN accounting.Company c ON c.CompanyId = v.CompanyId
-    LEFT JOIN accounting.PaymentMode p ON p.PaymentModeId = v.PaymentModeId
-    LEFT JOIN accounting.AppUser creator ON creator.UserId = v.CreatedBy
-    LEFT JOIN accounting.AppUser approver ON approver.UserId = v.ApprovedBy
-    INNER JOIN (
-        SELECT LTRIM(RTRIM(value)) AS TypeCode
-        FROM STRING_SPLIT(@VoucherTypeCodes, N',')
-        WHERE LTRIM(RTRIM(value)) <> N''
-    ) typeFilter ON vt.TypeCode = typeFilter.TypeCode
-    OUTER APPLY (
-        SELECT SUM(vl.CreditAmount) AS PaymentAmount
-        FROM accounting.VoucherLine vl
-        INNER JOIN accounting.Account a ON a.AccountId = vl.AccountId AND a.CompanyId = v.CompanyId
-        INNER JOIN accounting.AccountMap m ON m.AccountMapId = a.AccountMapId
-        WHERE vl.VoucherId = v.VoucherId
-          AND vl.CreditAmount > 0
-          AND m.MapCode IN (N'0004', N'0128', N'0129', N'0135')
-    ) amt
-    OUTER APPLY (
-        SELECT TOP (1)
-            a.AccountCode,
-            a.AccountName
-        FROM accounting.VoucherLine vl
-        INNER JOIN accounting.Account a ON a.AccountId = vl.AccountId AND a.CompanyId = v.CompanyId
-        INNER JOIN accounting.AccountMap m ON m.AccountMapId = a.AccountMapId
-        WHERE vl.VoucherId = v.VoucherId
-          AND vl.CreditAmount > 0
-          AND m.MapCode IN (N'0004', N'0128', N'0129', N'0135')
-        ORDER BY vl.CreditAmount DESC, vl.VoucherLineId
-    ) paidFrom
-    OUTER APPLY (
-        SELECT STRING_AGG(x.AccountName, N'; ') WITHIN GROUP (ORDER BY x.AccountName) AS DebitAccountNames
-        FROM (
-            SELECT DISTINCT a.AccountName
-            FROM accounting.VoucherLine vl
-            INNER JOIN accounting.Account a ON a.AccountId = vl.AccountId AND a.CompanyId = v.CompanyId
-            INNER JOIN accounting.AccountMap m ON m.AccountMapId = a.AccountMapId
-            WHERE vl.VoucherId = v.VoucherId
-              AND vl.DebitAmount > 0
-              AND m.MapCode NOT IN (N'0004', N'0128', N'0129', N'0135')
-        ) x
-    ) payee
-    OUTER APPLY (
-        SELECT STRING_AGG(x.RefText, N'; ') WITHIN GROUP (ORDER BY x.RefText) AS BillReferences
-        FROM (
-            SELECT DISTINCT
-                LTRIM(RTRIM(
-                    CASE
-                        WHEN ISNULL(vl.BillNo, N'') <> N'' AND ISNULL(vl.BillReferenceNo, N'') <> N''
-                            THEN vl.BillNo + N' (' + vl.BillReferenceNo + N')'
-                        WHEN ISNULL(vl.BillNo, N'') <> N'' THEN vl.BillNo
-                        ELSE vl.BillReferenceNo
-                    END)) AS RefText
-            FROM accounting.VoucherLine vl
-            WHERE vl.VoucherId = v.VoucherId
-              AND (ISNULL(vl.BillNo, N'') <> N'' OR ISNULL(vl.BillReferenceNo, N'') <> N'')
-        ) x
-        WHERE x.RefText <> N''
-    ) bills
+    INNER JOIN accounting.VoucherType vt
+        ON vt.VoucherTypeId = v.VoucherTypeId
     WHERE v.CompanyId = @CompanyId
       AND (@VoucherStatus IS NULL OR @VoucherStatus = N'' OR v.VoucherStatus = @VoucherStatus)
       AND (@FromDate IS NULL OR v.PostDate >= @FromDate)
       AND (@ToDate IS NULL OR v.PostDate <= @ToDate)
-    ORDER BY v.PostDate, v.PostNo, v.VoucherId;
+      AND vt.TypeCode IN ('CP','BP','LCP')
+
+    IF NOT EXISTS (SELECT 1 FROM #PaymentVoucher)
+        RETURN;
+
+    ------------------------------------------------------------
+    -- 5. BANK / CASH ACCOUNT CREDITED (one row per voucher)
+    ------------------------------------------------------------
+
+    CREATE TABLE #PaidFromAccount
+    (
+        VoucherId    BIGINT        NOT NULL PRIMARY KEY,
+        BankAccount  NVARCHAR(200) NOT NULL
+    );
+
+    INSERT INTO #PaidFromAccount (VoucherId, BankAccount)
+    SELECT
+        ranked.VoucherId,
+        ISNULL(
+            NULLIF(
+                LTRIM(RTRIM(
+                    ranked.AccountCode
+                    + CASE
+                        WHEN NULLIF(LTRIM(RTRIM(ranked.AccountName)), N'') IS NOT NULL
+                            THEN N' - ' + ranked.AccountName
+                        ELSE N''
+                      END)),
+                N''),
+            N'')
+    FROM (
+        SELECT
+            pv.VoucherId,
+            a.AccountCode,
+            a.AccountName,
+            ROW_NUMBER() OVER (
+                PARTITION BY pv.VoucherId
+                ORDER BY vl.CreditAmount DESC, vl.VoucherLineId
+            ) AS LineRank
+        FROM #PaymentVoucher pv
+        INNER JOIN accounting.VoucherLine vl
+            ON vl.VoucherId = pv.VoucherId
+        INNER JOIN accounting.Account a
+            ON a.AccountId = vl.AccountId
+           AND a.CompanyId = @CompanyId
+
+        WHERE vl.CreditAmount > 0 and a.AccountMainId in (9,10)  
+    ) ranked
+    WHERE ranked.LineRank = 1;
+
+    ------------------------------------------------------------
+    -- 6. PAYABLE DEBIT LINES (one report row per line)
+    ------------------------------------------------------------
+
+    CREATE TABLE #PayablePaymentLine
+    (
+        VoucherId       BIGINT          NOT NULL,
+        VoucherLineId   BIGINT          NOT NULL,
+        SupplierCode    NVARCHAR(20)    NOT NULL,
+        SupplierName    NVARCHAR(150)   NOT NULL,
+        InvoiceNo       NVARCHAR(50)    NOT NULL,
+        LineDebitAmount DECIMAL(18, 2)  NOT NULL,
+        LineRemarks     NVARCHAR(250)   NOT NULL,
+        CONSTRAINT PK_PayablePaymentLine PRIMARY KEY (VoucherLineId)
+    );
+
+    INSERT INTO #PayablePaymentLine
+    (
+        VoucherId,
+        VoucherLineId,
+        SupplierCode,
+        SupplierName,
+        InvoiceNo,
+        LineDebitAmount,
+        LineRemarks
+    )
+    SELECT
+        pv.VoucherId,
+        vl.VoucherLineId,
+        ISNULL(a.AccountCode, N''),
+        COALESCE(
+            NULLIF(LTRIM(RTRIM(s.SupplierName)), N''),
+            NULLIF(LTRIM(RTRIM(a.AccountName)), N''),
+            N''),
+        COALESCE(
+            NULLIF(LTRIM(RTRIM(vl.BillNo)), N''),
+            NULLIF(LTRIM(RTRIM(vl.BillReferenceNo)), N''),
+            N''),
+        vl.DebitAmount,
+        COALESCE(
+            NULLIF(LTRIM(RTRIM(vl.Description)), N''),
+            NULLIF(LTRIM(RTRIM(pv.VoucherDesc)), N''),
+            N'')
+    FROM #PaymentVoucher pv
+    INNER JOIN accounting.VoucherLine vl
+        ON vl.VoucherId = pv.VoucherId
+    INNER JOIN accounting.Account a
+        ON a.AccountId = vl.AccountId
+       AND a.CompanyId = @CompanyId
+       AND a.AccountMainId = @PayableAccountMainId
+    LEFT JOIN accounting.Supplier s
+        ON s.PayableAccountId = a.AccountId
+    WHERE vl.DebitAmount > 0;
+
+    IF NOT EXISTS (SELECT 1 FROM #PayablePaymentLine)
+        RETURN;
+
+    ------------------------------------------------------------
+    -- 7. FINAL RESULT
+    ------------------------------------------------------------
+
+    SELECT
+        ROW_NUMBER() OVER (
+            ORDER BY pv.PostDate, pv.VoucherNo, ppl.VoucherLineId
+        )                                             AS SL_NO,
+        CAST(pv.PostDate AS DATETIME)                 AS PAYMENT_DATE,
+        pv.VoucherNo                                  AS VOUCHER_NO,
+        ppl.SupplierCode                              AS SUPPLIER_CODE,
+        ppl.SupplierName                              AS SUPPLIER_NAME,
+        ppl.InvoiceNo                                 AS INVOICE_NO,
+        pm.ModeName                                   AS PAYMENT_METHOD,
+        ISNULL(pfa.BankAccount, N'')                  AS BANK_ACCOUNT,
+        ISNULL(pv.ChequeNo, N'')                      AS CHEQUE_NO,
+        ISNULL(pv.ReferenceNo, N'')                   AS REFERENCE_NO,
+        ppl.LineDebitAmount                           AS PAYMENT_AMOUNT,
+        ppl.LineRemarks                               AS REMARKS,
+        @compName                                     AS COMP_NAME,
+        @compAddr                                     AS COMP_ADDRESS,
+        @FromDate                                     AS FROM_DATE,
+        @ToDate                                       AS TO_DATE,
+        @dateRangeLabel                               AS DATE_RANGE_LABEL,
+        CAST(@UserId AS BIGINT)                       AS USER_ID
+    FROM #PayablePaymentLine ppl
+    INNER JOIN #PaymentVoucher pv
+        ON pv.VoucherId = ppl.VoucherId
+    LEFT JOIN #PaidFromAccount pfa
+        ON pfa.VoucherId = ppl.VoucherId
+    LEFT JOIN accounting.PaymentMode pm
+        ON pm.PaymentModeId = pv.PaymentModeId
+    ORDER BY
+        pv.PostDate,
+        pv.VoucherNo,
+        ppl.VoucherLineId;
 END;
+

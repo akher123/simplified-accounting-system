@@ -78,6 +78,7 @@ namespace EchoLogyxErp.Accounting.Web
 
             AppendNavGroupStart(sb, "master-setup", "Master setup", expanded: true);
             AppendNavTreeLink(sb, "Companies", ResolveUrl("~/Companies"), IsActive(current, "companies"), false);
+            AppendNavTreeLink(sb, "Cost centers", ResolveUrl("~/CostCenters"), IsActive(current, "costcenters"), false);
             AppendNavTreeLink(sb, "Chart of accounts", ResolveUrl("~/ChartOfAccounts"), IsActive(current, "chartofaccounts"), false);
             AppendNavTreeLink(sb, "Suppliers", ResolveUrl("~/Suppliers"), IsActive(current, "suppliers"), false);
             AppendNavTreeLink(sb, "Voucher types", ResolveUrl("~/VoucherTypes"), IsActive(current, "vouchertypes"), false);
@@ -90,7 +91,6 @@ namespace EchoLogyxErp.Accounting.Web
             {
                 AppendNavGroupStart(sb, "administration", "Administration", expanded: adminActive);
                 AppendNavTreeLink(sb, "Users", ResolveUrl("~/Users"), IsActive(current, "users"), false);
-                AppendNavTreeLink(sb, "Cost centers", ResolveUrl("~/CostCenters"), IsActive(current, "costcenters"), false);
                 AppendNavGroupEnd(sb);
             }
 

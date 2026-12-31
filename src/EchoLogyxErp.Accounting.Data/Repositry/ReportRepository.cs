@@ -20,8 +20,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             long userId,
             DateTime? fromDate,
             DateTime? toDate,
-            string voucherStatus,
-            string voucherTypeCodes);
+            string voucherStatus);
 
         IEnumerable<ApAgingReportRow> GetApAgingReport(
             long companyId,
@@ -85,8 +84,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
             long userId,
             DateTime? fromDate,
             DateTime? toDate,
-            string voucherStatus,
-            string voucherTypeCodes)
+            string voucherStatus)
         {
             return _dbContext.DbConnection.Query<PaymentRegisterReportRow>(
                 ReportStoredProcedures.GetPaymentRegisterReport,
@@ -96,8 +94,7 @@ namespace EchoLogyxErp.Accounting.Data.Repositry
                     UserId = userId,
                     FromDate = fromDate?.Date,
                     ToDate = toDate?.Date,
-                    VoucherStatus = voucherStatus,
-                    VoucherTypeCodes = voucherTypeCodes
+                    VoucherStatus = voucherStatus
                 },
                 commandType: CommandType.StoredProcedure,
                 commandTimeout: _dbContext.ReportCommandTimeout);

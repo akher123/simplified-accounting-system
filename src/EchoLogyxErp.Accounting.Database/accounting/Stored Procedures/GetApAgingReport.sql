@@ -1,5 +1,4 @@
-
-CREATE   PROCEDURE accounting.GetApAgingReport
+CREATE PROCEDURE [accounting].[GetApAgingReport]
     @CompanyId   BIGINT,
     @UserId      BIGINT,
     @AsOfDate    DATE,
@@ -7,6 +6,10 @@ CREATE   PROCEDURE accounting.GetApAgingReport
 AS
 BEGIN
     SET NOCOUNT ON;
+
+    ------------------------------------------------------------
+    -- 1. VALIDATION
+    ------------------------------------------------------------
 
     IF @CompanyId IS NULL OR @CompanyId <= 0
     BEGIN
@@ -20,231 +23,242 @@ BEGIN
         RETURN;
     END;
 
+    ------------------------------------------------------------
+    -- 2. VARIABLES
+    ------------------------------------------------------------
+
     DECLARE @PayableAccountMainId BIGINT = 16;
+
     DECLARE @compName NVARCHAR(200);
     DECLARE @compAddr NVARCHAR(500);
-    DECLARE @AsOfLabel NVARCHAR(50) = N'As of ' + FORMAT(@AsOfDate, 'dd MMM yyyy', 'en-US');
+    DECLARE @AsOfLabel NVARCHAR(50);
+
+    SET @AsOfLabel =
+        N'As of ' + FORMAT(@AsOfDate, 'dd MMM yyyy', 'en-US');
 
     SELECT
         @compName = c.CompanyName,
-        @compAddr = c.Address
+        @compAddr = c.[Address]
     FROM accounting.Company c
     WHERE c.CompanyId = @CompanyId;
 
-    CREATE TABLE #Movements
+    ------------------------------------------------------------
+    -- 3. SEED PAYABLE ACCOUNTS
+    ------------------------------------------------------------
+
+    CREATE TABLE #AccountAgingReport
     (
-        SUPPLIER_ID      INT           NOT NULL,
-        SUPPLIER_CODE    NVARCHAR(50)  NULL,
-        SUPPLIER_NAME    NVARCHAR(200) NULL,
-        VOUCHER_LINE_ID  BIGINT        NOT NULL,
-        POST_DATE        DATETIME      NOT NULL,
-        AGING_DATE       DATE          NOT NULL,
-        DEBIT_AMOUNT     DECIMAL(18, 2) NOT NULL,
-        CREDIT_AMOUNT    DECIMAL(18, 2) NOT NULL
+        AccountId       BIGINT          NOT NULL,
+        CompanyId       BIGINT          NOT NULL,
+        AccountMainId   BIGINT          NOT NULL,
+        AccountMapId    BIGINT          NULL,
+        AccountCode     NVARCHAR(50)    NULL,
+        AccountName     NVARCHAR(250)   NULL,
+        LegacyCode      NVARCHAR(50)    NULL,
+        SerialNo        INT             NULL,
+
+        D1              DECIMAL(18, 2)  NOT NULL DEFAULT (0), -- 0-30 Days
+        D2              DECIMAL(18, 2)  NOT NULL DEFAULT (0), -- 31-60 Days
+        D3              DECIMAL(18, 2)  NOT NULL DEFAULT (0), -- 61-90 Days
+        D4              DECIMAL(18, 2)  NOT NULL DEFAULT (0), -- Over 90 Days
+        P1              DECIMAL(18, 2)  NOT NULL DEFAULT (0)  -- Payments within 90 Days
     );
 
-    INSERT INTO #Movements
+    INSERT INTO #AccountAgingReport
     (
-        SUPPLIER_ID,
-        SUPPLIER_CODE,
-        SUPPLIER_NAME,
-        VOUCHER_LINE_ID,
-        POST_DATE,
-        AGING_DATE,
-        DEBIT_AMOUNT,
-        CREDIT_AMOUNT
+        AccountId,
+        CompanyId,
+        AccountMainId,
+        AccountMapId,
+        AccountCode,
+        AccountName,
+        LegacyCode,
+        SerialNo
     )
     SELECT
-        s.SupplierID,
+        a.AccountId,
+        a.CompanyId,
+        a.AccountMainId,
+        a.AccountMapId,
         a.AccountCode,
-        s.SupplierName,
-        vl.VoucherLineId,
-        CAST(v.PostDate AS DATETIME),
-        CAST(COALESCE(vl.BillDate, v.PostDate) AS DATE),
-        ISNULL(vl.DebitAmount, 0),
-        ISNULL(vl.CreditAmount, 0)
-    FROM accounting.Supplier s
-    INNER JOIN accounting.Account a
-        ON a.AccountId = s.PayableAccountId
-       AND a.CompanyId = @CompanyId
-       AND a.AccountMainId = @PayableAccountMainId
-    INNER JOIN accounting.VoucherLine vl
-        ON vl.AccountId = s.PayableAccountId
-    INNER JOIN accounting.Voucher v
-        ON v.VoucherId = vl.VoucherId
-       AND v.CompanyId = @CompanyId
-    WHERE s.PayableAccountId IS NOT NULL
-      AND (@SupplierId IS NULL OR s.SupplierID = @SupplierId)
-      AND v.VoucherStatus = N'Approved'
-      AND v.PostDate <= @AsOfDate
-      AND (vl.DebitAmount <> 0 OR vl.CreditAmount <> 0);
+        a.AccountName,
+        a.LegacyCode,
+        a.SerialNo
+    FROM accounting.Account a
+    WHERE
+        a.CompanyId = @CompanyId
+        AND a.AccountMainId = @PayableAccountMainId
+        AND
+        (
+            @SupplierId IS NULL
+            OR EXISTS
+            (
+                SELECT 1
+                FROM accounting.Supplier s
+                WHERE s.SupplierID = @SupplierId
+                  AND s.PayableAccountId = a.AccountId
+            )
+        );
 
-    IF NOT EXISTS (SELECT 1 FROM #Movements)
-    BEGIN
+    IF NOT EXISTS (SELECT 1 FROM #AccountAgingReport)
         RETURN;
-    END;
 
-    CREATE TABLE #SupplierNet
-    (
-        SUPPLIER_ID    INT            NOT NULL PRIMARY KEY,
-        SUPPLIER_CODE  NVARCHAR(50)   NULL,
-        SUPPLIER_NAME  NVARCHAR(200)  NULL,
-        TotalDebit     DECIMAL(18, 2) NOT NULL,
-        TotalCredit    DECIMAL(18, 2) NOT NULL,
-        NetPayable     DECIMAL(18, 2) NOT NULL
-    );
+    ------------------------------------------------------------
+    -- 4. ROLLING BUCKETS AND FIFO PAYMENT ALLOCATION
+    --    Buckets by voucher PostDate; allocation D4 -> D3 -> D2 -> D1
+    ------------------------------------------------------------
 
-    INSERT INTO #SupplierNet
-    (
-        SUPPLIER_ID,
-        SUPPLIER_CODE,
-        SUPPLIER_NAME,
-        TotalDebit,
-        TotalCredit,
-        NetPayable
-    )
-    SELECT
-        m.SUPPLIER_ID,
-        MAX(m.SUPPLIER_CODE),
-        MAX(m.SUPPLIER_NAME),
-        SUM(m.DEBIT_AMOUNT),
-        SUM(m.CREDIT_AMOUNT),
-        SUM(m.CREDIT_AMOUNT) - SUM(m.DEBIT_AMOUNT)
-    FROM #Movements m
-    GROUP BY m.SUPPLIER_ID
-    HAVING SUM(m.CREDIT_AMOUNT) - SUM(m.DEBIT_AMOUNT) > 0;
-
-    IF NOT EXISTS (SELECT 1 FROM #SupplierNet)
-    BEGIN
-        RETURN;
-    END;
-
-    CREATE TABLE #OpenBills
-    (
-        SUPPLIER_ID     INT            NOT NULL,
-        VOUCHER_LINE_ID BIGINT         NOT NULL,
-        AGING_DATE      DATE           NOT NULL,
-        POST_DATE       DATETIME       NOT NULL,
-        Remaining       DECIMAL(18, 2) NOT NULL,
-        PRIMARY KEY (SUPPLIER_ID, VOUCHER_LINE_ID)
-    );
-
-    INSERT INTO #OpenBills
-    (
-        SUPPLIER_ID,
-        VOUCHER_LINE_ID,
-        AGING_DATE,
-        POST_DATE,
-        Remaining
-    )
-    SELECT
-        m.SUPPLIER_ID,
-        m.VOUCHER_LINE_ID,
-        m.AGING_DATE,
-        m.POST_DATE,
-        m.CREDIT_AMOUNT
-    FROM #Movements m
-    INNER JOIN #SupplierNet sn
-        ON sn.SUPPLIER_ID = m.SUPPLIER_ID
-    WHERE m.CREDIT_AMOUNT > 0;
-
-    CREATE TABLE #SupplierBuckets
-    (
-        SUPPLIER_ID     INT            NOT NULL PRIMARY KEY,
-        SUPPLIER_CODE   NVARCHAR(50)   NULL,
-        SUPPLIER_NAME   NVARCHAR(200)  NULL,
-        NetPayable      DECIMAL(18, 2) NOT NULL,
-        AMT_0_30        DECIMAL(18, 2) NOT NULL,
-        AMT_31_60       DECIMAL(18, 2) NOT NULL,
-        AMT_61_90       DECIMAL(18, 2) NOT NULL,
-        AMT_OVER_90     DECIMAL(18, 2) NOT NULL,
-        TOTAL_PAYABLE   DECIMAL(18, 2) NOT NULL
-    );
-
-    ;WITH OrderedBills AS
+    ;WITH RawAging AS
     (
         SELECT
-            ob.SUPPLIER_ID,
-            ob.VOUCHER_LINE_ID,
-            ob.AGING_DATE,
-            ob.Remaining,
-            SUM(ob.Remaining) OVER (
-                PARTITION BY ob.SUPPLIER_ID
-                ORDER BY ob.AGING_DATE, ob.POST_DATE, ob.VOUCHER_LINE_ID
-                ROWS UNBOUNDED PRECEDING
-            ) AS CumBill,
-            SUM(ob.Remaining) OVER (
-                PARTITION BY ob.SUPPLIER_ID
-                ORDER BY ob.AGING_DATE, ob.POST_DATE, ob.VOUCHER_LINE_ID
-                ROWS UNBOUNDED PRECEDING
-            ) - ob.Remaining AS PrevCum
-        FROM #OpenBills ob
+            vl.AccountId,
+            v.CompanyId,
+
+             -- D1: Bills 0-30 days
+            SUM(CASE
+                WHEN v.PostDate >= DATEADD(DAY, -30, @AsOfDate)
+                 AND v.PostDate < DATEADD(DAY, 1, @AsOfDate)
+                THEN ISNULL(vl.CreditAmount, 0)
+                ELSE 0
+            END) AS BillD1,
+
+             -- D2: Bills 31-60 days
+            SUM(CASE
+                WHEN v.PostDate >= DATEADD(DAY, -60, @AsOfDate)
+                 AND v.PostDate < DATEADD(DAY, -30, @AsOfDate)
+                THEN ISNULL(vl.CreditAmount, 0)
+                ELSE 0
+            END) AS BillD2,
+
+             -- D3: Bills 61-90 days
+            SUM(CASE
+                WHEN v.PostDate >= DATEADD(DAY, -90, @AsOfDate)
+                 AND v.PostDate < DATEADD(DAY, -60, @AsOfDate)
+                THEN ISNULL(vl.CreditAmount, 0)
+                ELSE 0
+            END) AS BillD3,
+
+              -- D4: Historical balance older than 90 days
+            SUM(CASE
+                WHEN v.PostDate < DATEADD(DAY, -90, @AsOfDate)
+                THEN ISNULL(vl.CreditAmount, 0)
+                   - ISNULL(vl.DebitAmount, 0)
+                ELSE 0
+            END) AS BillD4,
+
+             -- P1: Payments within last 90 days
+            SUM(CASE
+                WHEN v.PostDate >= DATEADD(DAY, -90, @AsOfDate)
+                 AND v.PostDate < DATEADD(DAY, 1, @AsOfDate)
+                THEN ISNULL(vl.DebitAmount, 0)
+                ELSE 0
+            END) AS P1
+
+        FROM accounting.VoucherLine vl
+        INNER JOIN accounting.Voucher v
+            ON v.VoucherId = vl.VoucherId
+        INNER JOIN #AccountAgingReport ar
+            ON ar.AccountId = vl.AccountId
+           AND ar.CompanyId = v.CompanyId
+        WHERE
+            v.CompanyId = @CompanyId
+            AND v.VoucherStatus = N'Approved'
+            AND v.PostDate < DATEADD(DAY, 1, @AsOfDate)
+        GROUP BY
+            vl.AccountId,
+            v.CompanyId
     ),
-    AllocatedBills AS
+
+    PaymentAllocation AS
     (
         SELECT
-            o.SUPPLIER_ID,
-            o.VOUCHER_LINE_ID,
-            o.AGING_DATE,
+            *,
+
             CASE
-                WHEN sn.TotalDebit <= o.PrevCum THEN CAST(0 AS DECIMAL(18, 2))
-                WHEN sn.TotalDebit >= o.CumBill THEN o.Remaining
-                ELSE sn.TotalDebit - o.PrevCum
-            END AS RemainingAfterFifo
-        FROM OrderedBills o
-        INNER JOIN #SupplierNet sn
-            ON sn.SUPPLIER_ID = o.SUPPLIER_ID
+                WHEN P1 > BillD4
+                THEN P1 - BillD4
+                ELSE 0
+            END AS PayAfterD4,
+
+            CASE
+                WHEN BillD4 > P1
+                THEN BillD4 - P1
+                ELSE 0
+            END AS FinalD4
+
+        FROM RawAging
     ),
-    AgedBills AS
+
+    AllocationD3 AS
     (
         SELECT
-            a.SUPPLIER_ID,
-            a.RemainingAfterFifo,
+            *,
+
             CASE
-                WHEN DATEDIFF(DAY, a.AGING_DATE, @AsOfDate) < 0 THEN 0
-                ELSE DATEDIFF(DAY, a.AGING_DATE, @AsOfDate)
-            END AS DaysPastDue
-        FROM AllocatedBills a
-        WHERE a.RemainingAfterFifo > 0
-    )
-    INSERT INTO #SupplierBuckets
+                WHEN PayAfterD4 > BillD3
+                THEN PayAfterD4 - BillD3
+                ELSE 0
+            END AS PayAfterD3,
+
+            CASE
+                WHEN BillD3 > PayAfterD4
+                THEN BillD3 - PayAfterD4
+                ELSE 0
+            END AS FinalD3
+
+        FROM PaymentAllocation
+    ),
+
+    AllocationD2 AS
     (
-        SUPPLIER_ID,
-        SUPPLIER_CODE,
-        SUPPLIER_NAME,
-        NetPayable,
-        AMT_0_30,
-        AMT_31_60,
-        AMT_61_90,
-        AMT_OVER_90,
-        TOTAL_PAYABLE
+        SELECT
+            *,
+
+            CASE
+                WHEN PayAfterD3 > BillD2
+                THEN PayAfterD3 - BillD2
+                ELSE 0
+            END AS PayAfterD2,
+
+            CASE
+                WHEN BillD2 > PayAfterD3
+                THEN BillD2 - PayAfterD3
+                ELSE 0
+            END AS FinalD2
+
+        FROM AllocationD3
+    ),
+
+    FinalCalculation AS
+    (
+        SELECT
+            *,
+
+            CASE
+                WHEN BillD1 > PayAfterD2
+                THEN BillD1 - PayAfterD2
+                ELSE 0
+            END AS FinalD1
+
+        FROM AllocationD2
     )
-    SELECT
-        sn.SUPPLIER_ID,
-        sn.SUPPLIER_CODE,
-        sn.SUPPLIER_NAME,
-        sn.NetPayable,
-        ISNULL(SUM(CASE WHEN ab.DaysPastDue <= 30 THEN ab.RemainingAfterFifo ELSE 0 END), 0),
-        ISNULL(SUM(CASE WHEN ab.DaysPastDue BETWEEN 31 AND 60 THEN ab.RemainingAfterFifo ELSE 0 END), 0),
-        ISNULL(SUM(CASE WHEN ab.DaysPastDue BETWEEN 61 AND 90 THEN ab.RemainingAfterFifo ELSE 0 END), 0),
-        ISNULL(SUM(CASE WHEN ab.DaysPastDue > 90 THEN ab.RemainingAfterFifo ELSE 0 END), 0),
-        sn.NetPayable
-    FROM #SupplierNet sn
-    LEFT JOIN AgedBills ab
-        ON ab.SUPPLIER_ID = sn.SUPPLIER_ID
-    GROUP BY
-        sn.SUPPLIER_ID,
-        sn.SUPPLIER_CODE,
-        sn.SUPPLIER_NAME,
-        sn.NetPayable;
 
-    DELETE FROM #SupplierBuckets
-    WHERE TOTAL_PAYABLE <= 0;
+    UPDATE AR
+    SET
+        AR.D1 = ISNULL(FC.FinalD1, 0),
+        AR.D2 = ISNULL(FC.FinalD2, 0),
+        AR.D3 = ISNULL(FC.FinalD3, 0),
+        AR.D4 = ISNULL(FC.FinalD4, 0),
+        AR.P1 = ISNULL(FC.P1, 0)
+    FROM #AccountAgingReport AR
+    LEFT JOIN FinalCalculation FC
+        ON FC.AccountId = AR.AccountId
+       AND FC.CompanyId = AR.CompanyId
+    WHERE AR.CompanyId = @CompanyId;
 
-    IF NOT EXISTS (SELECT 1 FROM #SupplierBuckets)
-    BEGIN
-        RETURN;
-    END;
+    ------------------------------------------------------------
+    -- 5. RETURN REPORT (detail rows + grand total)
+    ------------------------------------------------------------
 
     SELECT
         r.COMP_NAME,
@@ -262,38 +276,64 @@ BEGIN
     FROM
     (
         SELECT
-            @compName                    AS COMP_NAME,
-            @compAddr                    AS COMP_ADDRESS,
-            CAST(@AsOfDate AS DATETIME)  AS AS_OF_DATE,
-            @AsOfLabel                   AS AS_OF_LABEL,
-            CAST(@UserId AS BIGINT)      AS USER_ID,
-            b.SUPPLIER_CODE              AS SUPPLIER_CODE,
-            b.SUPPLIER_NAME              AS SUPPLIER_NAME,
-            b.AMT_0_30                   AS AMT_0_30,
-            b.AMT_31_60                  AS AMT_31_60,
-            b.AMT_61_90                  AS AMT_61_90,
-            b.AMT_OVER_90                AS AMT_OVER_90,
-            b.TOTAL_PAYABLE              AS TOTAL_PAYABLE
-        FROM #SupplierBuckets b
+            @compName AS COMP_NAME,
+            @compAddr AS COMP_ADDRESS,
+            CAST(@AsOfDate AS DATETIME) AS AS_OF_DATE,
+            @AsOfLabel AS AS_OF_LABEL,
+            CAST(@UserId AS BIGINT) AS USER_ID,
+            ar.AccountCode AS SUPPLIER_CODE,
+            s.SupplierName AS SUPPLIER_NAME,
+            CAST(ar.D1 AS DECIMAL(18, 2)) AS AMT_0_30,
+            CAST(ar.D2 AS DECIMAL(18, 2)) AS AMT_31_60,
+            CAST(ar.D3 AS DECIMAL(18, 2)) AS AMT_61_90,
+            CAST(ar.D4 AS DECIMAL(18, 2)) AS AMT_OVER_90,
+            CAST(ar.D1 + ar.D2 + ar.D3 + ar.D4 AS DECIMAL(18, 2)) AS TOTAL_PAYABLE,
+            0 AS SortOrder,
+            ar.SerialNo,
+            ar.AccountCode
+        FROM #AccountAgingReport ar
+        INNER JOIN accounting.Supplier s
+            ON s.PayableAccountId = ar.AccountId
+        WHERE
+            ar.CompanyId = @CompanyId
+            AND ar.AccountMainId = @PayableAccountMainId
+            AND (@SupplierId IS NULL OR s.SupplierID = @SupplierId)
+            AND ar.D1 + ar.D2 + ar.D3 + ar.D4 > 0
 
         UNION ALL
 
         SELECT
-            @compName                    AS COMP_NAME,
-            @compAddr                    AS COMP_ADDRESS,
-            CAST(@AsOfDate AS DATETIME)  AS AS_OF_DATE,
-            @AsOfLabel                   AS AS_OF_LABEL,
-            CAST(@UserId AS BIGINT)      AS USER_ID,
-            N'TOTAL'                     AS SUPPLIER_CODE,
-            N''                          AS SUPPLIER_NAME,
-            SUM(b.AMT_0_30)              AS AMT_0_30,
-            SUM(b.AMT_31_60)             AS AMT_31_60,
-            SUM(b.AMT_61_90)             AS AMT_61_90,
-            SUM(b.AMT_OVER_90)           AS AMT_OVER_90,
-            SUM(b.TOTAL_PAYABLE)         AS TOTAL_PAYABLE
-        FROM #SupplierBuckets b
+            @compName,
+            @compAddr,
+            CAST(@AsOfDate AS DATETIME),
+            @AsOfLabel,
+            CAST(@UserId AS BIGINT),
+            N'TOTAL',
+            N'',
+            CAST(SUM(ar.D1) AS DECIMAL(18, 2)),
+            CAST(SUM(ar.D2) AS DECIMAL(18, 2)),
+            CAST(SUM(ar.D3) AS DECIMAL(18, 2)),
+            CAST(SUM(ar.D4) AS DECIMAL(18, 2)),
+            CAST(SUM(ar.D1 + ar.D2 + ar.D3 + ar.D4) AS DECIMAL(18, 2)),
+            1 AS SortOrder,
+            NULL,
+            NULL
+        FROM #AccountAgingReport ar
+        INNER JOIN accounting.Supplier s
+            ON s.PayableAccountId = ar.AccountId
+        WHERE
+            ar.CompanyId = @CompanyId
+            AND ar.AccountMainId = @PayableAccountMainId
+            AND (@SupplierId IS NULL OR s.SupplierID = @SupplierId)
+            AND ar.D1 + ar.D2 + ar.D3 + ar.D4 > 0
+        HAVING COUNT(*) > 0
     ) AS r
     ORDER BY
-        CASE WHEN r.SUPPLIER_CODE = N'TOTAL' THEN 1 ELSE 0 END,
-        r.SUPPLIER_CODE;
+        r.SortOrder,
+        r.SerialNo,
+        r.AccountCode;
+
+    DROP TABLE #AccountAgingReport;
+
 END;
+GO
