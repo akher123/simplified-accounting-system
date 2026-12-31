@@ -27,31 +27,45 @@ Accounts & Finance module for supplier bills, vouchers, supplier payments, and R
 | Database | SQL Server, Dapper, stored procedures (`accounting`, `inventory` schemas) |
 | DI | Ninject |
 | Security | Session-based login, role-specific page bases (`SecurePage`), PBKDF2 password hashing |
-| Database project (optional) | `EchoLogyxErp.Accounting.Database` (SSDT publish for procs such as AP aging) |
+| Database project (SSDT) | `EchoLogyxErp.Accounting.Database` — primary deploy for schema, tables, and stored procedures |
 
 Authentication and user master data use Web Forms and session, not a separate REST API.
 
 ## Database setup
 
-1. Create or use database **EchoLogyxErp** and align the connection string `EchoLogyxErpAccounting` in `src/EchoLogyxErp.Accounting.Web/Web.config`.
-2. Execute scripts under `src/Database/Scripts/` in this order (re-run dependent procedure scripts when a script header says so):
+**Prerequisites:** SQL Server (or LocalDB), Visual Studio with **SQL Server Data Tools (SSDT)** for the database project (SQL170 provider).
 
-   | Step | Scripts |
-   |------|---------|
-   | 1 | `Company/00_CreateSchema_Accounting.sql`, `01_CreateTable_Company.sql`, `02_StoredProcedures_Company.sql` |
-   | 2 | `UserManagement/01` → `04` (tables, procedures, seed roles and users) |
-   | 3 | `MaterialReceive/00` → `03` (inventory schema, MRR tables and procs; optional `03_Seed_DemoMaterialReceive.sql`) |
-   | 4 | `Supplier/01_CreateTable_Supplier.sql`, `03_AlterTable_Supplier_PayableAccount.sql`, `02_StoredProcedures_Supplier.sql` |
-   | 5 | `ChartOfAccount/01`, `02`, `03` |
-   | 6 | `SupplierBill/01`, `03`, `02`, `05` (re-run `02` after `05` if instructed in scripts) |
-   | 7 | Root: `accounting.VoucherType.*`, `accounting.PaymentMode.*`, `accounting.CostCenter*.sql`, `accounting.Currency.Procedures.sql` as needed |
-   | 8 | `Voucher/01`, `04`, `02`, `04_AlterTable_VoucherLine_BillDate.sql`, `03_Seed_VoucherTypes.sql` |
-   | 9 | `Reports/01` → `06`, `02_fn_amount_in_words.sql` |
-   | 10 | Optional: `Performance/01_LedgerAndReportIndexes.sql` (then refresh trial balance and voucher procs per script notes) |
+### 1. Publish the database project (schema and procedures)
 
-3. Optional: publish `src/EchoLogyxErp.Accounting.Database` to deploy report procedures (e.g. `GetApAgingReport`).
+1. Open `src/EchoLogyxErp.slnx` in Visual Studio.
+2. Right-click **EchoLogyxErp.Accounting.Database** → **Publish**.
+3. Configure the **target connection** (for example `localhost` or `(localdb)\MSSQLLocalDB`) and set **Database name** to `EchoLogyxErp`.
+4. Click **Publish** (or **Generate Script** first, then run the script). This creates or updates `EchoLogyxErp` with `accounting` and `inventory` tables, functions, and stored procedures from `src/EchoLogyxErp.Accounting.Database/`.
 
-### Demo users (password for all: `Admin@123`)
+After building the project, you can also publish the dacpac with SqlPackage, for example:
+
+`SqlPackage /Action:Publish /SourceFile:"src\EchoLogyxErp.Accounting.Database\bin\Debug\EchoLogyxErp.Accounting.Database.dacpac" /TargetConnectionString:"Data Source=localhost;Initial Catalog=EchoLogyxErp;Integrated Security=True;TrustServerCertificate=True"`
+
+### 2. Run the seed script (reference data)
+
+Execute against `EchoLogyxErp` **after** a successful publish:
+
+- **Script:** `src/EchoLogyxErp.Accounting.Database/Scripts/Seed/EchoLogyxErp_Seed.sql`
+- **SSMS:** Open the file, select database `EchoLogyxErp`, execute.
+- **sqlcmd:**  
+  `sqlcmd -S localhost -d EchoLogyxErp -E -i "src\EchoLogyxErp.Accounting.Database\Scripts\Seed\EchoLogyxErp_Seed.sql"`
+
+The seed file is not part of the dacpac build; it loads demo/reference data (roles, users, companies, chart setup, voucher types, optional MRR demo, and similar). Replace the placeholder seed file with your full script when ready.
+
+### 3. Web application connection string
+
+Set connection string `EchoLogyxErpAccounting` in `src/EchoLogyxErp.Accounting.Web/Web.config` to the same server and database used in step 1.
+
+### Legacy incremental scripts
+
+`src/Database/Scripts/` remains for historical or one-off development alters. **Assignment and fresh environments:** use SSDT publish + `EchoLogyxErp_Seed.sql` only.
+
+### Demo users (password for all: `Admin@123`, when included in seed)
 
 | User | Role |
 |------|------|
@@ -78,3 +92,4 @@ Authentication and user master data use Web Forms and session, not a separate RE
 - **MRR → bill → GL:** Bills are built from whole material receives (no per-line bill workspace). Bill verification creates a BV voucher (debit store/inventory GL per MRR line, credit supplier payable) linked on `SupplierBill.VoucherId`. Senior approval of BV sets bill `PostedDate` and exposes amounts on ledger reports.
 - **Payments:** Payment vouchers reference approved bill vouchers; reporting procs aggregate CP/BP/LCP for the payment register and AP aging.
 - **RDLC:** Report pages load `.rdlc` definitions; datasets are populated from dedicated `accounting.Get*Report` stored procedures through `ReportService` / `ReportRepository`.
+- **Database deployment:** The SSDT project is the source of truth for schema and procedures; `EchoLogyxErp_Seed.sql` loads demo/reference data after publish.
