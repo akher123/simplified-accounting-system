@@ -9,25 +9,25 @@
               <Width>0.78107in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.62865in</Width>
+              <Width>0.81579in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.79496in</Width>
+              <Width>1.02536in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>1.42207in</Width>
+              <Width>0.93786in</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>1.74893in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.61441in</Width>
+              <Width>0.77274in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.64912in</Width>
+              <Width>0.92412in</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.79496in</Width>
+              <Width>0.92829in</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
@@ -826,7 +826,7 @@
         </TablixRowHierarchy>
         <DataSetName>LedgerReportDataSet</DataSetName>
         <Height>0.61666in</Height>
-        <Width>7.43417in</Width>
+        <Width>7.93417in</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -837,7 +837,7 @@
     <Height>0.61667in</Height>
     <Style />
   </Body>
-  <Width>7.43417in</Width>
+  <Width>7.93417in</Width>
   <Page>
     <PageHeader>
       <Height>1.28833in</Height>
@@ -1072,7 +1072,7 @@
           </Paragraphs>
           <rd:DefaultName>Textbox2</rd:DefaultName>
           <Top>1.04389in</Top>
-          <Left>6.32716in</Left>
+          <Left>6.82716in</Left>
           <Height>0.175in</Height>
           <Width>1.10701in</Width>
           <ZIndex>5</ZIndex>

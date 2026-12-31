@@ -42,7 +42,7 @@ BEGIN
     )
     SELECT *
     FROM Filtered
-    ORDER BY BillDate DESC, SupplierBillId DESC
+    ORDER BY [Status] DESC, BillDate DESC
     OFFSET (@PageNumber - 1) * @PageSize ROWS
     FETCH NEXT @PageSize ROWS ONLY;
 END
