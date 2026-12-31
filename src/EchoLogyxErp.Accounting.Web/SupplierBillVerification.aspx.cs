@@ -192,10 +192,33 @@ namespace EchoLogyxErp.Accounting.Web
             gvReviewLines.DataSource = lines;
             gvReviewLines.DataBind();
 
-            gvJournalPreview.DataSource = SupplierBillService.GetJournalPreview(billId, companyId).ToList();
+            var journalLines = SupplierBillService.GetJournalPreview(billId, companyId).ToList();
+            gvJournalPreview.DataSource = journalLines;
             gvJournalPreview.DataBind();
+            BindJournalPreviewTotals(journalLines);
 
             ShowReviewModal();
+        }
+
+        private void BindJournalPreviewTotals(IList<SupplierBillJournalPreviewLine> journalLines)
+        {
+            if (journalLines == null || journalLines.Count == 0)
+            {
+                lblJournalDebitTotal.Text = "0.00";
+                lblJournalCreditTotal.Text = "0.00";
+                lblJournalBalanceStatus.Visible = false;
+                return;
+            }
+
+            var debitTotal = Math.Round(journalLines.Sum(l => l.DebitAmount), 2);
+            var creditTotal = Math.Round(journalLines.Sum(l => l.CreditAmount), 2);
+            var isBalanced = debitTotal == creditTotal && debitTotal > 0;
+
+            lblJournalDebitTotal.Text = debitTotal.ToString("N2", CultureInfo.InvariantCulture);
+            lblJournalCreditTotal.Text = creditTotal.ToString("N2", CultureInfo.InvariantCulture);
+            lblJournalBalanceStatus.Text = isBalanced ? "Balanced" : "Out of balance";
+            lblJournalBalanceStatus.CssClass = isBalanced ? "vp-chip vp-balance-ok" : "vp-chip vp-balance-bad";
+            lblJournalBalanceStatus.Visible = true;
         }
 
         private static string BuildReviewSubtitle(SupplierBill bill)

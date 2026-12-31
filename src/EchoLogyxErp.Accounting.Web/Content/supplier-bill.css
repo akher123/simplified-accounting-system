@@ -104,6 +104,12 @@
     overflow-y: auto;
 }
 
+.sb-journal-totals {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--erp-border);
+}
+
 .sb-review-cell-stack {
     display: flex;
     flex-direction: column;

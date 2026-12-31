@@ -107,7 +107,7 @@
             </div>
 
             <div class="modal fade" id="voucherReviewModal" tabindex="-1" aria-labelledby="voucherReviewModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-xl modal-fullscreen-lg-down modal-dialog-scrollable sb-entry-dialog">
+                <div class="modal-dialog modal-xl modal-fullscreen-lg-down modal-dialog-scrollable vp-entry-dialog">
                     <div class="modal-content">
                         <div class="modal-header vp-modal-header py-2">
                             <div>
@@ -119,65 +119,86 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body py-2">
-                            <div class="row g-2 mr-entry-split">
-                                <div class="col-lg-4">
-                                    <div class="mr-master-card">
-                                        <div class="mr-card-caption">Voucher summary</div>
-                                        <div class="mr-card-body">
-                                            <dl class="sb-review-dl mb-0">
-                                                <dt>Ref no</dt>
-                                                <dd><asp:Label ID="lblReviewPostNo" runat="server" /></dd>
-                                                <dt>Voucher no</dt>
-                                                <dd><asp:Label ID="lblReviewVoucherNo" runat="server" /></dd>
-                                                <dt>Status</dt>
-                                                <dd><asp:Label ID="lblReviewStatus" runat="server" CssClass="vp-chip" /></dd>
-                                                <dt>Post date</dt>
-                                                <dd><asp:Label ID="lblReviewPostDate" runat="server" /></dd>
-                                                <dt>Type</dt>
-                                                <dd><asp:Label ID="lblReviewType" runat="server" /></dd>
-                                                <dt>Total amount</dt>
-                                                <dd class="sb-review-total"><asp:Label ID="lblReviewTotal" runat="server" /></dd>
-                                                <dt>Reference no</dt>
-                                                <dd><asp:Label ID="lblReviewReferenceNo" runat="server" /></dd>
-                                                <dt>Cheque</dt>
-                                                <dd><asp:Label ID="lblReviewCheque" runat="server" /></dd>
-                                                <dt>Payment</dt>
-                                                <dd><asp:Label ID="lblReviewPayInfo" runat="server" /></dd>
-                                                <dt>Description</dt>
-                                                <dd><asp:Label ID="lblReviewDescription" runat="server" CssClass="sb-review-remarks" /></dd>
-                                            </dl>
+                            <div class="vp-entry-card">
+                                <div class="vp-card-caption">Voucher header</div>
+                                <div class="vp-entry-card-body">
+                                    <div class="mb-2">
+                                        <span class="form-label d-inline me-1">Status</span>
+                                        <asp:Label ID="lblReviewStatus" runat="server" CssClass="vp-chip" />
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-md-3 col-lg-2">
+                                            <asp:Label runat="server" CssClass="form-label">Voucher ref</asp:Label>
+                                            <div class="form-control vp-readonly py-2"><asp:Label ID="lblReviewPostNo" runat="server" /></div>
+                                        </div>
+                                        <div class="col-md-3 col-lg-2">
+                                            <asp:Label runat="server" CssClass="form-label">Voucher no</asp:Label>
+                                            <div class="form-control vp-readonly py-2"><asp:Label ID="lblReviewVoucherNo" runat="server" /></div>
+                                        </div>
+                                        <div class="col-md-3 col-lg-2">
+                                            <asp:Label runat="server" CssClass="form-label">Date</asp:Label>
+                                            <div class="form-control vp-readonly py-2"><asp:Label ID="lblReviewPostDate" runat="server" /></div>
+                                        </div>
+                                        <div class="col-md-3 col-lg-3">
+                                            <asp:Label runat="server" CssClass="form-label">Voucher type</asp:Label>
+                                            <div class="form-control vp-readonly py-2"><asp:Label ID="lblReviewType" runat="server" /></div>
+                                        </div>
+                                    </div>
+                                    <div class="row g-3 mt-1">
+                                        <asp:Panel ID="pnlReviewPayment" runat="server" Visible="false" CssClass="col-md-4">
+                                            <asp:Label runat="server" CssClass="form-label">Payment</asp:Label>
+                                            <div class="form-control vp-readonly py-2"><asp:Label ID="lblReviewPayInfo" runat="server" /></div>
+                                        </asp:Panel>
+                                        <asp:Panel ID="pnlReviewCheque" runat="server" Visible="false" CssClass="col-md-4">
+                                            <asp:Label runat="server" CssClass="form-label">Cheque</asp:Label>
+                                            <div class="form-control vp-readonly py-2"><asp:Label ID="lblReviewCheque" runat="server" /></div>
+                                        </asp:Panel>
+                                        <div class="col-md-4">
+                                            <asp:Label runat="server" CssClass="form-label">Reference</asp:Label>
+                                            <div class="form-control vp-readonly py-2"><asp:Label ID="lblReviewReferenceNo" runat="server" /></div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-8">
-                                    <div class="mr-lines-card">
-                                        <div class="mr-card-caption">Journal lines</div>
-                                        <div class="mr-card-body sb-review-lines-wrap">
-                                            <div class="table-responsive">
-                                                <asp:GridView ID="gvReviewLines" runat="server"
-                                                    CssClass="table table-sm table-striped table-hover align-middle mb-0 sb-review-lines"
-                                                    GridLines="None" AutoGenerateColumns="false" EmptyDataText="No lines."
-                                                    HeaderStyle-CssClass="table-light">
-                                                    <Columns>
-                                                        <asp:TemplateField HeaderText="Account">
-                                                            <ItemTemplate>
-                                                                <div class="sb-review-cell-stack">
-                                                                    <span><%# FormatAccountLine(Eval("AccountCode"), Eval("AccountName")) %></span>
-                                                                    <span class="sb-review-cell-muted">Account ID: <%# Eval("AccountId") %></span>
-                                                                </div>
-                                                            </ItemTemplate>
-                                                        </asp:TemplateField>
-                                                        <asp:BoundField DataField="CostCenterName" HeaderText="Cost center" />
-                                                        <asp:BoundField DataField="DebitAmount" HeaderText="Debit" DataFormatString="{0:N2}"
-                                                            ItemStyle-CssClass="text-end fw-semibold" HeaderStyle-CssClass="text-end" />
-                                                        <asp:BoundField DataField="CreditAmount" HeaderText="Credit" DataFormatString="{0:N2}"
-                                                            ItemStyle-CssClass="text-end fw-semibold" HeaderStyle-CssClass="text-end" />
-                                                        <asp:BoundField DataField="Description" HeaderText="Line description" />
-                                                    </Columns>
-                                                </asp:GridView>
-                                            </div>
-                                        </div>
+                            </div>
+
+                            <div class="vp-entry-card">
+                                <div class="vp-card-caption">Journal lines</div>
+                                <div class="vp-entry-card-body">
+                                    <div class="table-responsive vp-lines-wrap">
+                                        <asp:GridView ID="gvReviewLines" runat="server"
+                                            CssClass="table table-sm table-striped table-hover align-middle mb-0 vp-grid"
+                                            GridLines="None" AutoGenerateColumns="false" EmptyDataText="No lines."
+                                            HeaderStyle-CssClass="table-light">
+                                            <Columns>
+                                                <asp:BoundField DataField="CostCenterName" HeaderText="Cost center" />
+                                                <asp:TemplateField HeaderText="Account head">
+                                                    <ItemTemplate>
+                                                        <%# FormatAccountLine(Eval("AccountCode"), Eval("AccountName")) %>
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:BoundField DataField="BillNo" HeaderText="Bill no" />
+                                                <asp:BoundField DataField="Description" HeaderText="Note" />
+                                                <asp:BoundField DataField="DebitAmount" HeaderText="DR" DataFormatString="{0:N3}"
+                                                    ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />
+                                                <asp:BoundField DataField="CreditAmount" HeaderText="CR" DataFormatString="{0:N3}"
+                                                    ItemStyle-CssClass="text-end" HeaderStyle-CssClass="text-end" />
+                                            </Columns>
+                                        </asp:GridView>
                                     </div>
+                                </div>
+                            </div>
+
+                            <div class="vp-entry-footer">
+                                <div class="vp-narration">
+                                    <span class="form-label d-block">Narration</span>
+                                    <div class="form-control vp-readonly vp-narration-text">
+                                        <asp:Label ID="lblReviewDescription" runat="server" />
+                                    </div>
+                                </div>
+                                <div class="vp-balance-chips">
+                                    <span class="vp-chip">Debit <asp:Label ID="lblReviewDebitTotal" runat="server" Text="0.000" /></span>
+                                    <span class="vp-chip">Credit <asp:Label ID="lblReviewCreditTotal" runat="server" Text="0.000" /></span>
+                                    <asp:Label ID="lblReviewBalanceStatus" runat="server" CssClass="vp-chip vp-balance-bad" Text="Out of balance" Visible="false" />
                                 </div>
                             </div>
                         </div>

@@ -197,6 +197,11 @@
                                             </Columns>
                                         </asp:GridView>
                                     </div>
+                                    <div class="sb-journal-totals d-flex justify-content-end vp-balance-chips">
+                                        <span class="vp-chip">Debit <asp:Label ID="lblJournalDebitTotal" runat="server" Text="0.00" /></span>
+                                        <span class="vp-chip">Credit <asp:Label ID="lblJournalCreditTotal" runat="server" Text="0.00" /></span>
+                                        <asp:Label ID="lblJournalBalanceStatus" runat="server" CssClass="vp-chip vp-balance-bad" Text="Out of balance" Visible="false" />
+                                    </div>
                                 </div>
                             </div>
                         </div>

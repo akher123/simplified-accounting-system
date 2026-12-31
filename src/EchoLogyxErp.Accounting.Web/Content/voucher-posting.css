@@ -74,6 +74,18 @@
     background-color: var(--erp-table-header-bg);
 }
 
+.vp-narration {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+.vp-narration-text {
+    min-height: 2.5rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 0;
+}
+
 .vp-entry-footer {
     display: flex;
     flex-wrap: wrap;

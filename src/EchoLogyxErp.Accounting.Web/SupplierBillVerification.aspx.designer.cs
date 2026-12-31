@@ -27,6 +27,9 @@ namespace EchoLogyxErp.Accounting.Web
         protected global::System.Web.UI.WebControls.Label lblReviewRemarks;
         protected global::System.Web.UI.WebControls.GridView gvReviewLines;
         protected global::System.Web.UI.WebControls.GridView gvJournalPreview;
+        protected global::System.Web.UI.WebControls.Label lblJournalDebitTotal;
+        protected global::System.Web.UI.WebControls.Label lblJournalCreditTotal;
+        protected global::System.Web.UI.WebControls.Label lblJournalBalanceStatus;
         protected global::System.Web.UI.WebControls.HiddenField hfReviewBillId;
         protected global::System.Web.UI.WebControls.Button btnReviewAccept;
         protected global::System.Web.UI.WebControls.Button btnReviewReject;

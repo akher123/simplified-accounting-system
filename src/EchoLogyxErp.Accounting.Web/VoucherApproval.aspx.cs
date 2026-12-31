@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Web.UI;
@@ -6,6 +7,7 @@ using System.Web.UI.WebControls;
 using EchoLogyxErp.Accounting.Data.Entities;
 using EchoLogyxErp.Accounting.Service.Services;
 using EchoLogyxErp.Accounting.Shared.Helper;
+using EchoLogyxErp.Accounting.Shared.Models;
 using EchoLogyxErp.Accounting.Shared.Helper.SessionHelper;
 using EchoLogyxErp.Accounting.Web.App_Start;
 using Ninject;
@@ -198,7 +200,6 @@ namespace EchoLogyxErp.Accounting.Web
                 ? VoucherTypeService.GetVoucherTypeById(voucher.VoucherTypeId)
                 : null;
             var lines = VoucherPostingService.GetVoucherLines(voucherId).ToList();
-            var totalDebit = lines.Sum(l => l.DebitAmount);
 
             hfReviewVoucherId.Value = voucherId.ToString();
             lblReviewTitle.Text = UiDisplayText.FormatTitle("Voucher review", voucher.PostNo);
@@ -208,18 +209,46 @@ namespace EchoLogyxErp.Accounting.Web
             lblReviewPostDate.Text = voucher.PostDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             lblReviewStatus.Text = voucher.VoucherStatus ?? VoucherStatusCodes.Submitted;
             lblReviewType.Text = FormatVoucherType(voucherType);
-            lblReviewTotal.Text = totalDebit.ToString("N2", CultureInfo.InvariantCulture);
             lblReviewReferenceNo.Text = UiDisplayText.OrEmpty(voucher.ReferenceNo);
-            lblReviewCheque.Text = FormatChequeDisplay(voucher);
-            lblReviewPayInfo.Text = FormatPayInfo(voucher);
+
+            var chequeDisplay = FormatChequeDisplay(voucher);
+            lblReviewCheque.Text = chequeDisplay;
+            pnlReviewCheque.Visible = !string.IsNullOrWhiteSpace(chequeDisplay);
+
+            var payInfo = FormatPayInfo(voucher);
+            lblReviewPayInfo.Text = payInfo;
+            pnlReviewPayment.Visible = !string.IsNullOrWhiteSpace(payInfo);
+
             lblReviewDescription.Text = UiDisplayText.OrEmpty(voucher.Description);
 
             hlReviewPdf.NavigateUrl = ResolveUrl("~/VoucherReportPdf.aspx?voucherId=" + voucherId);
 
             gvReviewLines.DataSource = lines;
             gvReviewLines.DataBind();
+            BindReviewLineTotals(lines);
 
             ShowReviewModal();
+        }
+
+        private void BindReviewLineTotals(IList<VoucherLineListItem> lines)
+        {
+            if (lines == null || lines.Count == 0)
+            {
+                lblReviewDebitTotal.Text = "0.000";
+                lblReviewCreditTotal.Text = "0.000";
+                lblReviewBalanceStatus.Visible = false;
+                return;
+            }
+
+            var debitTotal = Math.Round(lines.Sum(l => l.DebitAmount), 2);
+            var creditTotal = Math.Round(lines.Sum(l => l.CreditAmount), 2);
+            var isBalanced = debitTotal == creditTotal && debitTotal > 0;
+
+            lblReviewDebitTotal.Text = debitTotal.ToString("N3", CultureInfo.InvariantCulture);
+            lblReviewCreditTotal.Text = creditTotal.ToString("N3", CultureInfo.InvariantCulture);
+            lblReviewBalanceStatus.Text = isBalanced ? "Balanced" : "Out of balance";
+            lblReviewBalanceStatus.CssClass = isBalanced ? "vp-chip vp-balance-ok" : "vp-chip vp-balance-bad";
+            lblReviewBalanceStatus.Visible = true;
         }
 
         private static string BuildReviewSubtitle(Voucher voucher, VoucherType voucherType)
