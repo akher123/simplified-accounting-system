@@ -54,10 +54,18 @@ BEGIN
         RETURN;
     END
 
+    -- A bill returned after its voucher was rejected rewrites that voucher, keeping its numbers.
     IF @ExistingVoucherId IS NOT NULL
     BEGIN
-        SET @Message = N'Supplier bill already has a voucher.';
-        RETURN;
+        SELECT @PostNo = PostNo
+        FROM accounting.Voucher
+        WHERE VoucherId = @ExistingVoucherId AND CompanyId = @CompanyId AND VoucherStatus = N'Rejected';
+
+        IF @PostNo IS NULL
+        BEGIN
+            SET @Message = N'Supplier bill already has a voucher.';
+            RETURN;
+        END
     END
 
     SELECT @PayableAccountId = s.PayableAccountId, @SupplierName = s.SupplierName
@@ -128,6 +136,9 @@ BEGIN
         RETURN;
     END
 
+    IF @ExistingVoucherId IS NULL
+    BEGIN
+
     SELECT @MaxPostNo = ISNULL(MAX(PostNo), N'0000000000')
     FROM accounting.Voucher WITH (TABLOCKX)
     WHERE CompanyId = @CompanyId;
@@ -145,8 +156,13 @@ BEGIN
         SET @VoucherNo = @PostNo;
     END
 
+    END
+
     BEGIN TRY
         BEGIN TRANSACTION;
+
+        IF @ExistingVoucherId IS NULL
+        BEGIN
 
         INSERT INTO accounting.Voucher
         (
@@ -161,6 +177,22 @@ BEGIN
         );
 
         SET @VoucherId = SCOPE_IDENTITY();
+        END
+        ELSE
+        BEGIN
+            SET @VoucherId = @ExistingVoucherId;
+
+            UPDATE accounting.Voucher
+            SET PostDate = @BillDate,
+                Description = LEFT(N'BV — ' + ISNULL(@SupplierName, N'') + N' — ' + @SupplierBillNo, 250),
+                VoucherStatus = N'Submitted',
+                RejectionReason = NULL,
+                UpdatedBy = @UserId,
+                UpdatedDate = SYSUTCDATETIME()
+            WHERE VoucherId = @VoucherId;
+
+            DELETE FROM accounting.VoucherLine WHERE VoucherId = @VoucherId;
+        END
 
         INSERT INTO accounting.VoucherLine
         (

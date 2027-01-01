@@ -22,6 +22,12 @@ BEGIN
         RETURN;
     END
 
+    IF EXISTS (SELECT 1 FROM accounting.SupplierBill WHERE VoucherId = @VoucherId AND CompanyId = @CompanyId)
+    BEGIN
+        SET @Message = N'This voucher comes from a supplier bill and cannot be deleted';
+        RETURN;
+    END
+
     DELETE FROM accounting.Voucher
     WHERE VoucherId = @VoucherId AND CompanyId = @CompanyId;
 

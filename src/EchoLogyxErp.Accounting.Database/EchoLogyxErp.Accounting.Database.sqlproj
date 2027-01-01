@@ -168,6 +168,7 @@
     <Build Include="accounting\Stored Procedures\GetVoucherTypeById.sql" />
     <Build Include="accounting\Stored Procedures\GetVoucherTypes.sql" />
     <Build Include="accounting\Stored Procedures\UpdateUserLastLogin.sql" />
+    <Build Include="accounting\Stored Procedures\UpdateUserPassword.sql" />
     <Build Include="accounting\Stored Procedures\UpdateUser.sql" />
     <Build Include="accounting\Stored Procedures\CreateUser.sql" />
     <Build Include="accounting\Stored Procedures\GetUserByUserName.sql" />

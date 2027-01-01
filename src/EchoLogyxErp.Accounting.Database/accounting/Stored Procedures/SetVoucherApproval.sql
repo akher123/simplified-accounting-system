@@ -31,6 +31,19 @@ BEGIN
         RETURN;
     END
 
+    -- Nobody approves their own entry, including the supplier bill behind the voucher.
+    IF @Approve = 1 AND (
+        EXISTS (
+            SELECT 1 FROM accounting.Voucher
+            WHERE VoucherId = @VoucherId AND @UserId IN (CreatedBy, UpdatedBy))
+        OR EXISTS (
+            SELECT 1 FROM accounting.SupplierBill
+            WHERE VoucherId = @VoucherId AND @UserId IN (CreatedBy, SubmittedBy, VerifiedBy)))
+    BEGIN
+        SET @Message = N'You cannot approve your own entry. Another approver must do it.';
+        RETURN;
+    END
+
     IF @Approve = 1
     BEGIN
         UPDATE accounting.Voucher
@@ -67,5 +80,11 @@ BEGIN
     WHERE VoucherId = @VoucherId AND CompanyId = @CompanyId;
 
     SET @Success = 1;
+    -- A rejected bill voucher goes back to the preparer through its bill.
+    UPDATE accounting.SupplierBill
+    SET Status = N'Returned',
+        RejectionReason = @RejectionReason
+    WHERE VoucherId = @VoucherId AND CompanyId = @CompanyId;
+
     SET @Message = N'Voucher rejected';
 END

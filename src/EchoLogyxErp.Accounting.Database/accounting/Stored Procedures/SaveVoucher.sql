@@ -61,8 +61,65 @@ BEGIN
         RETURN;
     END
 
+    IF EXISTS (SELECT 1 FROM accounting.SupplierBill WHERE VoucherId = @VoucherId AND CompanyId = @CompanyId)
+    BEGIN
+        SET @Message = N'This voucher comes from a supplier bill and cannot be edited';
+        RETURN;
+    END
+
     BEGIN TRY
         BEGIN TRANSACTION;
+
+        -- A payment may not be more than what is still due on its bill.
+        IF NOT EXISTS (SELECT 1 FROM accounting.VoucherType WHERE VoucherTypeId = @VoucherTypeId AND TypeCode = N'BV')
+        BEGIN
+            -- Holds other payments of the same bills until this one is saved.
+            DECLARE @LockedBills INT;
+            SELECT @LockedBills = COUNT(*)
+            FROM accounting.Voucher WITH (UPDLOCK)
+            WHERE CompanyId = @CompanyId
+              AND PostNo IN (SELECT BillReferenceNo FROM accounting.VoucherTempLine
+                             WHERE CompanyId = @CompanyId AND UserId = @UserId);
+
+            IF EXISTS (
+                SELECT 1
+                FROM accounting.Voucher v
+                INNER JOIN accounting.VoucherType vt ON vt.VoucherTypeId = v.VoucherTypeId AND vt.TypeCode = N'BV'
+                INNER JOIN accounting.VoucherLine d ON d.VoucherId = v.VoucherId AND d.CreditAmount > 0
+                CROSS APPLY
+                (
+                    SELECT SUM(t.DebitAmount) AS Amount
+                    FROM accounting.VoucherTempLine t
+                    WHERE t.CompanyId = @CompanyId AND t.UserId = @UserId
+                      AND t.BillReferenceNo = v.PostNo AND t.AccountId = d.AccountId
+                      AND (t.BillDetailNo = CAST(d.VoucherLineId AS VARCHAR(50))
+                        OR (t.BillDetailNo IS NULL AND t.BillKey = v.PostNo + N'|' + CAST(d.AccountId AS VARCHAR(20)) + N'|' + CAST(d.VoucherLineId AS VARCHAR(20))))
+                ) paying
+                OUTER APPLY
+                (
+                    SELECT SUM(pl.DebitAmount) AS Amount
+                    FROM accounting.VoucherLine pl
+                    INNER JOIN accounting.Voucher pm ON pm.VoucherId = pl.VoucherId
+                    INNER JOIN accounting.VoucherType pvt ON pvt.VoucherTypeId = pm.VoucherTypeId
+                    WHERE pm.CompanyId = @CompanyId AND pvt.TypeCode <> N'BV'
+                      AND pm.VoucherStatus <> N'Rejected'
+                      AND pm.VoucherId <> ISNULL(@VoucherId, 0)
+                      AND pl.BillReferenceNo = v.PostNo AND pl.AccountId = d.AccountId
+                      AND (pl.BillDetailNo = CAST(d.VoucherLineId AS VARCHAR(50))
+                        OR (pl.BillDetailNo IS NULL AND pl.BillKey = v.PostNo + N'|' + CAST(d.AccountId AS VARCHAR(20)) + N'|' + CAST(d.VoucherLineId AS VARCHAR(20))))
+                ) paid
+                WHERE v.CompanyId = @CompanyId
+                  AND paying.Amount > 0
+                  -- Nothing is due on a bill voucher that is not approved.
+                  AND paying.Amount > CASE WHEN v.VoucherStatus = N'Approved'
+                                           THEN d.CreditAmount - ISNULL(paid.Amount, 0) ELSE 0 END
+            )
+            BEGIN
+                ROLLBACK TRANSACTION;
+                SET @Message = N'A payment is more than the amount still due on its bill';
+                RETURN;
+            END
+        END
 
         IF ISNULL(@VoucherId, 0) > 0
         BEGIN

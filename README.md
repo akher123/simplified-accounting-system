@@ -118,7 +118,11 @@ Set connection string `EchoLogyxErpAccounting` in `src/EchoLogyxErp.Accounting.W
 
 `src/Database/Scripts/` remains for historical or one-off development alters. **Assignment and fresh environments:** use SSDT publish + `EchoLogyxErp_Seed.sql` only.
 
-### Demo users (password for all: `Admin@123`, when included in seed)
+### Demo users (when included in seed)
+
+The seed gives these users a starting password, which is not published here. Give every user a different password before real use.
+
+Role rules for the API and the React app are listed under **Access by role** in `simplified-accounting-dotnetcore/README.md`. The API role checks do not protect the Web Forms pages, so restrict or retire that app separately.
 
 | User | Role |
 |------|------|

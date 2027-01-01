@@ -31,6 +31,14 @@ BEGIN
         RETURN;
     END
 
+    IF EXISTS (
+        SELECT 1 FROM accounting.SupplierBill
+        WHERE SupplierBillId = @SupplierBillId AND @UserId IN (CreatedBy, SubmittedBy))
+    BEGIN
+        SET @Message = N'You cannot verify a bill that you created or submitted.';
+        RETURN;
+    END
+
     SET @Action = UPPER(LTRIM(RTRIM(@Action)));
 
     IF @Action = N'ACCEPT'

@@ -34,6 +34,7 @@ BEGIN
         INNER JOIN accounting.VoucherType pvt ON pvt.VoucherTypeId = pm.VoucherTypeId
         WHERE pm.CompanyId = @CompanyId
           AND pvt.TypeCode <> N'BV'
+          AND pm.VoucherStatus <> N'Rejected'
           AND pl.BillReferenceNo = v.PostNo
           AND pl.AccountId = d.AccountId
           AND (
